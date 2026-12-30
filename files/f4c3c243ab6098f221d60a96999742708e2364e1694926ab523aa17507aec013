@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DanDelDur: the clearing</title>
+<meta name="claude:search" content="A 3D forest clearing that runs in the browser, an early test scene for a fantasy game. A playable sword duel against an armoured opponent. Walk a hooded figure around a great old tree with sunlight and mist falling through its leaves, grass, daisies and the ribs of a dead giant. A menu sets the graphics quality and a counter shows frames per second.">
+<style>html,body{color:#fff;background:#c9d0d0;height:100%;margin:0;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#end{text-align:center;color:#fff;text-shadow:0 2px 16px #000;opacity:0;pointer-events:none;background:radial-gradient(#000c,#0000 62%);place-content:center;font:700 max(34px,3.4rem) Alegreya SC,Georgia,serif;transition:opacity .9s;display:grid;position:fixed;inset:0}#end small{margin-top:10px;font:500 max(15px,1.25rem) Alegreya Sans,system-ui,sans-serif;display:block}#hurt{pointer-events:none;opacity:0;position:fixed;inset:0;box-shadow:inset 0 0 160px 30px #7a0d0d}[hidden]{display:none!important}#load{color:#2b3330;text-align:center;place-items:center;padding:20px;font-size:18px;display:grid;position:fixed;inset:0}</style>
+  <script type="module" crossorigin src="./assets/index-CYHsVuid.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ChrkglGM.css">
+</head>
+<body>
+<div id="load" role="status">Growing the clearing…</div>
+<div id="friends"></div>
+<div id="hurt"></div>
+<div id="end" role="status"></div>
+<div id="ui" hidden></div>
+</body>
+</html>

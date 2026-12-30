@@ -1,0 +1,45 @@
+// Runs before the host's game: fetches whatever has changed since last time, checks every file, then starts the game.
+// Anything that goes wrong leaves the version already here untouched. NO_UPDATE=1 skips it; UPDATE_FROM is only for tests.
+import { createHash } from 'node:crypto'; import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'; import { createServer } from 'node:net'; import { dirname, join } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+export const STARTER = 1; // raised when the .bat itself has to change, which only a new zip can do
+const HOME = 'https://github.com/louisntt/DanDelDur-downloads', FROM = 'https://raw.githubusercontent.com/louisntt/DanDelDur-downloads/main/';
+const sum = (b) => createHash('sha256').update(b).digest('hex'), read = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
+// Only plain names inside the game's own folder are ever written.
+export const tidy = (p) => typeof p === 'string' && p.length < 200 && p.split('/').every((s) => /^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(s) && !s.endsWith('.'));
+const good = (m) => m && Number.isInteger(m.build) && m.files && typeof m.files === 'object' && Object.entries(m.files).every(([p, h]) => tidy(p) && /^[0-9a-f]{64}$/.test(h));
+
+// Puts a finished download in place. If the window is closed halfway, the next start carries on from here.
+export function settle(root) {
+  const fresh = join(root, 'new'), next = read(join(fresh, 'ready.json')); if (!good(next)) { rmSync(fresh, { recursive: true, force: true }); return null; }
+  const old = read(join(root, 'version.json')); for (const p of Object.keys(next.files)) { const a = join(fresh, 'files', p), b = join(root, p); if (existsSync(a)) { mkdirSync(dirname(b), { recursive: true }); renameSync(a, b); } }
+  writeFileSync(join(root, 'version.json'), JSON.stringify(next)); if (good(old)) for (const p of Object.keys(old.files)) if (!next.files[p]) rmSync(join(root, p), { force: true });
+  rmSync(fresh, { recursive: true, force: true }); return next;
+}
+
+export async function update(root, from = FROM, say = () => {}) {
+  const old = settle(root) || read(join(root, 'version.json')), get = async (p, wait) => { const r = await fetch(new URL(p, from), { signal: AbortSignal.timeout(wait), cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return Buffer.from(await r.arrayBuffer()); };
+  let next; try { next = JSON.parse(await get('latest.json', 8000)); } catch { return { state: 'offline', build: old?.build }; }
+  if (!good(next)) return { state: 'offline', build: old?.build }; if (next.starter > STARTER) return { state: 'starter', build: old?.build };
+  const whole = good(old) && Object.keys(old.files).every((p) => existsSync(join(root, p))); if (whole && next.build <= old.build) return { state: 'current', build: old.build };
+  const fresh = join(root, 'new'), want = Object.entries(next.files).filter(([p, h]) => !(good(old) && old.files[p] === h && existsSync(join(root, p)))); let done = 0;
+  try {
+    rmSync(fresh, { recursive: true, force: true }); mkdirSync(fresh, { recursive: true }); const line = [...want];
+    await Promise.all([1, 2, 3, 4].map(async () => { for (let w; (w = line.shift());) {
+      const [p, h] = w; let b = null; for (let go = 0; go < 3 && !b; go++) try { const got = await get('files/' + h, 90000); if (sum(got) === h) b = got; } catch {}
+      if (!b) { line.length = 0; throw new Error('could not fetch ' + p); } const to = join(fresh, 'files', p); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, b); say(++done, want.length);
+    } }));
+    writeFileSync(join(fresh, 'ready.json'), JSON.stringify(next)); settle(root); return { state: 'updated', build: next.build, files: want.length };
+  } catch (e) { if (!existsSync(join(fresh, 'ready.json'))) try { rmSync(fresh, { recursive: true, force: true }); } catch {} return { state: 'failed', build: old?.build, why: e.message }; }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const root = dirname(fileURLToPath(import.meta.url)), play = join(root, 'server', 'play.mjs'), port = Number(process.env.PORT) || 2567, print = (t) => console.log('  ' + t);
+  // Never change files under a session that is already running in another window.
+  const free = await new Promise((d) => { const s = createServer().once('error', () => d(false)).once('listening', () => s.close(() => d(true))).listen(port, '127.0.0.1'); });
+  if (free && !process.env.NO_UPDATE) {
+    print('DanDelDur: looking for a newer version...'); const r = await update(root, process.env.UPDATE_FROM || FROM, (n, of) => process.stdout.write(`\r  Downloading ${n} of ${of}   `)); if (r.files) console.log('');
+    const note = { updated: `Updated to version ${r.build}.`, current: `Version ${r.build} is the newest.`, offline: 'Could not look for updates, so this starts the version you have.', failed: 'The update did not finish, so this starts the version you have. It will try again next time.', starter: `There is a new zip to download by hand this once: ${HOME}` }[r.state]; print(note); process.env.UPDATE_NOTE = note;
+  }
+  if (!existsSync(play)) { print('The game could not be downloaded. Check your internet connection and start this again.'); process.exit(1); }
+  await import(pathToFileURL(play).href);
+}

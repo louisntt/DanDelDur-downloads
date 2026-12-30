@@ -1,0 +1,82 @@
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { randomBytes } from "node:crypto";
+// server/play.js
+const PORT = Number(process.env.PORT) || 2567, HOME = `http://localhost:${PORT}`, LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = [...randomBytes(8)].map((v) => LETTERS[v % 31]).join(""), tool = process.argv[2], say = (...l) => console.log(l.map((t) => "  " + t).join("\n") + "\n");
+if (!await new Promise((done) => {
+	const s = createServer().once("error", () => done(false)).once("listening", () => s.close(() => done(true))).listen(PORT, "127.0.0.1");
+})) {
+	say("The game is already being hosted on this computer.", "Close the other window first, then start this again.");
+	process.exit(1);
+}
+process.env.HOST = "127.0.0.1";
+const { share } = await import("./server.mjs");
+console.clear();
+const note = process.env.UPDATE_NOTE ? [process.env.UPDATE_NOTE, ""] : [];
+say("DanDelDur", "", ...note, "Starting your session...");
+const open = () => {
+	if (process.env.NO_BROWSER) return;
+	const [c, a] = process.platform === "win32" ? ["cmd", [
+		"/c",
+		"start",
+		"",
+		`${HOME}/?party=${code}`
+	]] : [process.platform === "darwin" ? "open" : "xdg-open", [`${HOME}/?party=${code}`]];
+	spawn(c, a, { stdio: "ignore" }).on("error", () => {});
+};
+let tunnel = null, closing = false, shown = false;
+const start = () => {
+	let url = "", log = "";
+	tunnel = spawn(tool, [
+		"tunnel",
+		"--no-autoupdate",
+		"--url",
+		`http://127.0.0.1:${PORT}`
+	], { stdio: [
+		"ignore",
+		"pipe",
+		"pipe"
+	] });
+	const read = (b) => {
+		log = (log + b).slice(-6e3);
+		url ||= log.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/)?.[0] || "";
+		if (!url || share.url === url || !/Registered tunnel connection/.test(log)) return;
+		share.url = url;
+		console.clear();
+		say(shown ? "The connection dropped, so there is a NEW link." : "DanDelDur is ready.", ...shown ? [] : note.slice(0, 1), "", "Send this link to your friends (up to 4):", "", `${url}/?party=${code}`, "", "If it does not open for them at once, try again after half a minute.", `You play here: ${HOME}/?party=${code}`, "", "Keep this window open while you play. Closing it ends the session.");
+		if (!shown) open();
+		shown = true;
+	};
+	tunnel.stdout.on("data", read);
+	tunnel.stderr.on("data", read);
+	let ended = false;
+	const end = () => {
+		if (ended || closing) return;
+		ended = true;
+		share.url = null;
+		if (!shown) {
+			say("The link for friends could not be made. Check your internet connection and start this again.", `You can still play alone here: ${HOME}`, "", "What the tunnel said last:", ...log.trim().split("\n").slice(-3));
+			return;
+		}
+		say("The connection to friends dropped. Trying again...");
+		setTimeout(start, 5e3);
+	};
+	tunnel.on("error", end);
+	tunnel.on("exit", end);
+};
+const stop = () => {
+	closing = true;
+	tunnel?.kill();
+};
+process.on("exit", stop);
+for (const s of [
+	"SIGINT",
+	"SIGTERM",
+	"SIGHUP"
+]) process.on(s, () => {
+	stop();
+	setTimeout(() => process.exit(0), 300);
+});
+if (tool) start();
+else say("No tunnel tool was given, so friends cannot join.", `You can play here: ${HOME}`);
+export {};

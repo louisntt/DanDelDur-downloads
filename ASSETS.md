@@ -1,0 +1,72 @@
+# Assets and licences
+| Used for | Asset | Source | Licence |
+| --- | --- | --- | --- |
+| Great tree and background trees | Island Tree 02 | https://polyhaven.com/a/island_tree_02 | CC0 |
+| Grass-covered soil | Forrest Ground 01 | https://polyhaven.com/a/forrest_ground_01 | CC0 |
+| Path | Forest Ground 04 | https://polyhaven.com/a/forest_ground_04 | CC0 |
+| Ferns | Fern 02 | https://polyhaven.com/a/fern_02 | CC0 |
+| Dandelions | Dandelion 01 | https://polyhaven.com/a/dandelion_01 | CC0 |
+| Broad-leaved weeds | Weed Plant 02 | https://polyhaven.com/a/weed_plant_02 | CC0 |
+| Nettles | Nettle Plant | https://polyhaven.com/a/nettle_plant | CC0 |
+| Slender background trees | Tree Small 02 | https://polyhaven.com/a/tree_small_02 | CC0 |
+| The giant's bones | Rock Pitted Mossy | https://polyhaven.com/a/rock_pitted_mossy | CC0 |
+| Stones | Rock Moss Set 02 | https://polyhaven.com/a/rock_moss_set_02 | CC0 |
+| Fallen branches | Dry Branches Medium 01 | https://polyhaven.com/a/dry_branches_medium_01 | CC0 |
+
+Grass blades, flowers, the giant's bones, sky and terrain are generated in code.
+
+## Fighters
+Built by `tools/build-fighters.mjs`. Everything below is CC0.
+- Body, joints and weights: MakeHuman base mesh, github.com/makehumancommunity/makehuman (assets are CC0; none of its AGPL code is used)
+- Boots: "male_boots" by culturalibre, MakeHuman asset pack Shoes 01
+- Sword of the Duellist: made in code (`src/world/fighter.js`)
+- Cloth and leather: "Caban", "Rough Linen", "Fabric Leather 02", Poly Haven
+- Mail: "Chainmail002", ambientCG
+- Clothes, armour, hood, cloaks, the wanderer's sword: our own
+
+## Movement
+Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
+- Universal Animation Library 1 and 2 (Standard), Quaternius, https://quaternius.com/packs/universalanimationlibrary.html
+
+## Sounds
+Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freesound. No sound is generated in code.
+- Sword swings and clashes: "20 Sword Sound Effects", StarNinjas, https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+- Body blows: "37 hits/punches", Independent.nu, https://opengameart.org/content/37-hitspunches
+- Knocks: "Thwack Sounds", https://opengameart.org/content/thwack-sounds
+- Footsteps: "Fantozzi's Footsteps (Grass/Sand & Stone)", https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+- Armour and stones: "80 CC0 RPG SFX", https://opengameart.org/content/80-cc0-rpg-sfx
+- Birds and leaves: "Forest Ambience", https://opengameart.org/content/forest-ambience
+- From Freesound (preview quality; each page checked as CC0 on 2026-12-30):
+  - "Combat Whooshes", EminYILDIRIM, https://freesound.org/s/535359/
+  - "Weapon Swings - Variations", SecureSubset, https://freesound.org/s/784302/
+  - "Arrow Impact", Twisted_Euphoria, https://freesound.org/s/205938/
+  - "Arrow Impact", omerbhatti34, https://freesound.org/s/521552/
+  - "Bow Impact", EminYILDIRIM, https://freesound.org/s/536066/
+  - "Arrow_Hit_1", Mythmazter, https://freesound.org/s/708223/
+  - "ARROW_WOOD_IMPACT_SINGLE_ARCHERY_01", JoeDinesSound, https://freesound.org/s/534956/
+  - "Whoosh (Clothing Drag)", JonasTisell, https://freesound.org/s/496188/
+  - "Jacket/Cloth Rustle 9", brandondelehoy, https://freesound.org/s/494797/
+  - "Whoosh Bamboo 1", Sadiquecat, https://freesound.org/s/706676/
+  - "iron whoosh", squidge316, https://freesound.org/s/443466/
+  - "Short Wind/Air Woosh", NIKOKnecht, https://freesound.org/s/569109/
+  - "Whip woosh", ErikCruzDev, https://freesound.org/s/735907/
+  - "Sword Unsheathe", SecureSubset, https://freesound.org/s/788532/
+  - "unsheath_sword.wav", Qat, https://freesound.org/s/107589/
+  - "Sword Tap", Foxfire-, https://freesound.org/s/844258/
+  - "LASTING DEEP METALLIC BOOM", ROHHSADOTCOM, https://freesound.org/s/826217/
+  - "singing bowl strike sound", inoshirodesign, https://freesound.org/s/271370/
+  - "ESE - WHOOSH - CALM - Fire Flame", EpicSoundEffects, https://freesound.org/s/475879/
+  - "Deep Boom Hit", Ontrar-dd, https://freesound.org/s/882994/
+  - "Collision", qubodup, https://freesound.org/s/812593/
+  - "AAD SWORD FALL ON DIRT", AwenAudio, https://freesound.org/s/815415/
+  - "Swords Clash - High Quality #2", Christopherderp, https://freesound.org/s/364530/
+  - "Single Sword Clash", FunWithSound, https://freesound.org/s/361482/
+  - "Sword clash 1", spycrah, https://freesound.org/s/471095/
+  - "Middle Ages War Cry 3", joelcarrsound, https://freesound.org/s/521831/
+  - "Creature Roar", Jofae, https://freesound.org/s/354182/
+  - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
+
+## Interface
+- Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
+- Lettering: Alegreya Sans and Alegreya SC by Juan Pablo del Peral, SIL Open Font License 1.1 (npm `@fontsource`)
+- Portraits: painted by the game from its own models
