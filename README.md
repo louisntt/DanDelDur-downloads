@@ -1,6 +1,6 @@
 # DanDelDur
 
-**Play on Windows:** download [DanDelDur-Windows.zip](https://github.com/louisntt/DanDelDur-downloads/releases/latest/download/DanDelDur-Windows.zip), unzip the whole folder and open **DanDelDur**. It fetches every newer version by itself when it starts.
+**Play on Windows:** download [DanDelDur-Windows.zip](https://github.com/louisntt/DanDelDur-downloads/raw/main/DanDelDur-Windows.zip), unzip it and open **Install DanDelDur**. After that, start the game from the icon on your desktop. It fetches every newer version by itself.
 
 ## Play with friends
 
