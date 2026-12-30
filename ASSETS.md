@@ -79,3 +79,5 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Portraits: painted by the game from its own models
 
 The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg inside it; their licences travel in its folder. Its title picture is a view of our own city. Its icon is the dandelion from game-icons.net (CC BY 3.0), recoloured.
+
+- Sharpening method: AMD FidelityFX RCAS (MIT), rewritten in `src/world/sharpen.js`. Loading pictures: shots of the game itself.
