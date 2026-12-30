@@ -28,6 +28,13 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
 - Universal Animation Library 1 and 2 (Standard), Quaternius, https://quaternius.com/packs/universalanimationlibrary.html
 
+## Corrow
+All CC0, from Poly Haven (https://polyhaven.com/a/ and the name). Prepared by `tools/build-city.mjs`.
+- Stone, ground and wood: medieval_blocks_03, castle_wall_slates, cobblestone_floor_04, monastery_stone_floor, roof_slates_03, weathered_planks, raw_plank_wall, clay_plaster, marble_cliff_05
+- Things: wooden_lantern_01, wine_barrel_01, wooden_crate_01, wooden_bucket_01, wicker_basket_01, large_castle_door, wooden_stool_02, stone_fire_pit, wooden_table_02, fir_sapling_medium
+- Houses, keep, lift, bell, stalls and banners: made in code (`src/world/corrow/`)
+- Townspeople: 29 people built by `tools/build-folk.mjs` from `src/data/folk.json`. Bodies, ages and faces: MakeHuman base mesh and targets (CC0). Boots: "male_boots" as above. Clothes, armour, hair, beards and the cloth weaves (`weaves.webp`), the painted hair strands and skin pores (`strands.webp`, `pores.webp`), the shopkeepers' fitted clothes, boots and tools (`tools/keeper.mjs`): our own. Moved by the Universal Animation Library
+
 ## Sounds
 Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freesound. No sound is generated in code.
 - Sword swings and clashes: "20 Sword Sound Effects", StarNinjas, https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
@@ -70,3 +77,5 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
 - Lettering: Alegreya Sans and Alegreya SC by Juan Pablo del Peral, SIL Open Font License 1.1 (npm `@fontsource`)
 - Portraits: painted by the game from its own models
+
+The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg inside it; their licences travel in its folder. Its title picture is a view of our own city. Its icon is the dandelion from game-icons.net (CC BY 3.0), recoloured.

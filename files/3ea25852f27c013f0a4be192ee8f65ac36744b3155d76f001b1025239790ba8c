@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>DanDelDur</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<style>
+@font-face{font-family:SC;src:url(title.woff2)}@font-face{font-family:Sans;src:url(text.woff2)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#14110e;color:#e9dfc9;font:500 17px/1.4 Sans,system-ui,sans-serif;user-select:none;overflow:hidden}
+body{background:linear-gradient(#0000 38%,#100d0af2 78%),url(back.jpg) center/cover}
+h1{position:absolute;left:48px;top:30px;margin:0;font:58px/1 SC,Georgia,serif;color:#f3e7cc;text-shadow:0 2px 14px #000a}
+main{position:absolute;inset:auto 48px 36px;display:grid;grid-template-columns:1fr auto;gap:18px 40px;align-items:end}
+#note{font-size:19px;min-height:1.4em}#bar{height:6px;margin-top:10px;background:#0009;border:1px solid #6b5a3f;visibility:hidden}#bar i{display:block;height:100%;width:0;background:#d8a24a}
+#play{font:30px/1 SC,Georgia,serif;padding:18px 64px 21px;color:#1a140c;background:#dcb469;border:1px solid #f3dca6;border-radius:3px;cursor:pointer}#play:hover:enabled{background:#ecc77d}#play:disabled{background:#4b4335;border-color:#5f5543;color:#9b8f78;cursor:default}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;border-top:1px solid #6b5a3f88;padding-top:14px;font-size:16px;color:#c3b69b}
+label{display:flex;gap:8px;align-items:center}select,footer button{font:inherit;color:#e9dfc9;background:#241d15;border:1px solid #6b5a3f;border-radius:3px;padding:4px 8px}input{accent-color:#d8a24a;width:17px;height:17px}:focus-visible{outline:2px solid #f3dca6;outline-offset:2px}
+</style></head>
+<body><h1>DanDelDur</h1>
+<main><div><div id="note" role="status">Looking for a newer version…</div><div id="bar"><i></i></div></div><button id="play" disabled>Play</button>
+<footer><label><input type="checkbox" id="full" checked> Full screen</label><label>Start in <select id="place"><option value="clearing">The clearing</option><option value="corrow">Corrow, the city</option></select></label><label>Graphics engine <select id="engine"><option value="standard">Standard</option><option value="new">New (being tested)</option></select></label><button id="again">Check for updates</button><span id="info"></span><span id="last"></span></footer></main>
+<script src="launcher.js"></script></body></html>

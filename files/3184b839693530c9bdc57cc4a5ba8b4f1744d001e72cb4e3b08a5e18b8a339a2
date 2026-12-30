@@ -10,7 +10,7 @@ if (!await new Promise((done) => {
 	process.exit(1);
 }
 process.env.HOST = "127.0.0.1";
-const { share } = await import("./server.mjs");
+const { share } = await import("./server.mjs"), { ready } = await import("./ready.mjs");
 console.clear();
 const note = process.env.UPDATE_NOTE ? [process.env.UPDATE_NOTE, ""] : [];
 say("DanDelDur", "", ...note, "Starting your session...");
@@ -26,7 +26,7 @@ const open = () => {
 };
 let tunnel = null, closing = false, shown = false;
 const start = () => {
-	let url = "", log = "";
+	let url = "", log = "", checking = false, ended = false;
 	tunnel = spawn(tool, [
 		"tunnel",
 		"--no-autoupdate",
@@ -40,16 +40,22 @@ const start = () => {
 	const read = (b) => {
 		log = (log + b).slice(-6e3);
 		url ||= log.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/)?.[0] || "";
-		if (!url || share.url === url || !/Registered tunnel connection/.test(log)) return;
-		share.url = url;
+		if (!url || checking || !/Registered tunnel connection/.test(log)) return;
+		checking = true;
+		const mine = `${HOME}/?party=${code}`;
 		console.clear();
-		say(shown ? "The connection dropped, so there is a NEW link." : "DanDelDur is ready.", ...shown ? [] : note.slice(0, 1), "", "Send this link to your friends (up to 4):", "", `${url}/?party=${code}`, "", "If it does not open for them at once, try again after half a minute.", `You play here: ${HOME}/?party=${code}`, "", "Keep this window open while you play. Closing it ends the session.");
+		say(shown ? "The connection dropped, so there will be a NEW link." : "DanDelDur is running.", ...shown ? [] : note.slice(0, 1), "", "YOU play here (it opens by itself):", "", mine, "", "Getting the link for your friends ready. This can take up to a minute...");
 		if (!shown) open();
 		shown = true;
+		ready(new URL(url).hostname).then((sure) => {
+			if (ended || closing) return;
+			share.url = url;
+			console.clear();
+			say("DanDelDur is ready.", "", "YOU play here:", "", mine, "", "Send THIS link to your friends (up to 4):", "", `${url}/?party=${code}`, "", sure === "ready" ? "If it does not open for a friend, they should wait a minute and reload." : "The link could not be checked from here. If it does not open for a friend, they should wait two minutes and reload.", "", "Keep this window open while you play. Closing it ends the session.");
+		});
 	};
 	tunnel.stdout.on("data", read);
 	tunnel.stderr.on("data", read);
-	let ended = false;
 	const end = () => {
 		if (ended || closing) return;
 		ended = true;

@@ -1,0 +1,35 @@
+import { Resolver, promises } from "node:dns";
+// server/ready.js
+const own = async (zone) => {
+	const r = new Resolver({
+		timeout: 1500,
+		tries: 1
+	}), names = (await promises.resolveNs(zone)).slice(0, 2), ips = (await Promise.all(names.map((n) => promises.resolve4(n)))).map((l) => l[0]);
+	r.setServers(ips);
+	return (host) => new Promise((yes, no) => r.resolve4(host, (e, l) => e ? no(e) : yes(l)));
+};
+const NOT_YET = ["ENOTFOUND", "ENODATA"];
+async function ready(host, { ask, every = 1500, blind = 2e4, most = 6e4 } = {}) {
+	const began = Date.now(), rest = (ms) => new Promise((r) => setTimeout(r, ms));
+	let deaf = 0;
+	try {
+		ask ||= await own(host.split(".").slice(-2).join("."));
+	} catch {
+		await rest(blind);
+		return "unsure";
+	}
+	while (Date.now() - began < most) {
+		try {
+			if ((await ask(host)).length) return "ready";
+		} catch (e) {
+			deaf = NOT_YET.includes(e.code) ? 0 : deaf + 1;
+			if (deaf >= 3) {
+				await rest(Math.max(0, blind - (Date.now() - began)));
+				return "unsure";
+			}
+		}
+		await rest(every);
+	}
+	return "unsure";
+}
+export { ready };
