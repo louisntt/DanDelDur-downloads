@@ -26,9 +26,9 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 
 ## Worn gear
 Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
-- Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bone: "White Oak Veneer"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
+- Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
 - Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
-- Fur, skin and creases: our own
+- Bone, hammer marks, fur, skin and creases: our own
 
 ## Movement
 Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
@@ -78,26 +78,39 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
 - Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
+  - "Multi-Swing Bamboo Staff Weapon Attack", qubodup, https://freesound.org/s/60010/
   - "Raven.mp3", Bidone, https://freesound.org/s/66763/
+  - "tree_creak_06.wav", Department64, https://freesound.org/s/95264/
   - "wade", nathanaelj83, https://freesound.org/s/145242/
   - "Metal Lever 1.aif", timgormly, https://freesound.org/s/151271/
+  - "Machetes hit 1.wav", bellick, https://freesound.org/s/151465/
   - "woodpecker3.flac", wjoojoo, https://freesound.org/s/187862/
+  - "Knife throw 2.aif", kylepyke, https://freesound.org/s/196563/
+  - "Church Clock Strikes 3.wav", JarredGibb, https://freesound.org/s/219050/
   - "wings2.wav", Godowan, https://freesound.org/s/240469/
   - "Corbeau 1.wav", trouxel, https://freesound.org/s/250095/
   - "irongate2.WAV", viaaico2013, https://freesound.org/s/263532/
   - "pigeon.wav", squashy555, https://freesound.org/s/319512/
   - "Twig Snap 05.wav", Glitchedtones, https://freesound.org/s/322416/
+  - "Leather Jacket Wooshes", jtnewlin13, https://freesound.org/s/349863/
   - "Frog croaking sound effect", betterchinese, https://freesound.org/s/354132/
+  - "Paper Fold.MP3", FunWithSound, https://freesound.org/s/367683/
+  - "wglass2.wav", tkimura9, https://freesound.org/s/368775/
   - "Carnarvon 3.wav", franeknflute, https://freesound.org/s/379909/
   - "Footsteps_On_Dirt.wav", lzmraul, https://freesound.org/s/389454/
   - "Frogs croaking.wav", Kamix0, https://freesound.org/s/391520/
+  - "Wine Glass Ringing/Singing", BJCurlee, https://freesound.org/s/396293/
   - "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre", LampEight, https://freesound.org/s/402465/
+  - "Katana sword.wav", crawfordjohnb@bellsouth.net, https://freesound.org/s/403235/
   - "Metal Door.mp3", Yin_Yang_Jake007, https://freesound.org/s/411884/
   - "short pigeon wing flap", zouzmusic, https://freesound.org/s/414671/
   - "Summer afternoon Meadow ATM birds and crickets.wav", DanGasior, https://freesound.org/s/414907/
+  - "Swinging staff whoosh (strong) 04.wav", Nightflame, https://freesound.org/s/422513/
   - "Water_Spashing_One_Shot.wav", IPaddeh, https://freesound.org/s/422872/
   - "The Knights Hall IR.wav", johnnyguitar01, https://freesound.org/s/423712/
+  - "Short Whoosh, 13x", Kinoton, https://freesound.org/s/427979/
   - "Rustling leaves", giddster, https://freesound.org/s/437356/
+  - "G26-12a-Wood Splinters.wav", craigsmith, https://freesound.org/s/438331/
   - "branch breaking forest twig snap crunch.wav", kyles, https://freesound.org/s/452570/
   - "metal crank groan.flac", kyles, https://freesound.org/s/453333/
   - "wind steady distant forest roar air tone active.flac", kyles, https://freesound.org/s/454367/
@@ -110,27 +123,47 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Footsteps_Mud_02.wav", BenDrain, https://freesound.org/s/488069/
   - "CrowOrRaven2.wav", iwanPlays, https://freesound.org/s/512780/
   - "CrowOrRaven1.wav", iwanPlays, https://freesound.org/s/512781/
+  - "impact-stone-heavy.wav", kasparsj, https://freesound.org/s/513694/
+  - "pouring sand and salt 2.mp3", mariethompson, https://freesound.org/s/516920/
   - "Water Drip 7", magnuswaker, https://freesound.org/s/524221/
+  - "Knife throw wood hits", shtran, https://freesound.org/s/531877/
+  - "Leather impacts .wav", 200221-WeanBekker, https://freesound.org/s/543698/
+  - "machete on wood cabinet metal clank clunk.wav", rsellick, https://freesound.org/s/545548/
+  - "Sword drawn", colorsCrimsonTears, https://freesound.org/s/545695/
+  - "FXSaSc Wood Tree Trunk Impact Ground Forest 5 Variants", Profispiesser, https://freesound.org/s/550918/
+  - "Foley_Impact_Stones_Strong_Debris_Stereo_DS.wav", Nox_Sound, https://freesound.org/s/554148/
   - "owl_hooting_000102_0145S3 002-070 000-002 068-074.wav", Gerent, https://freesound.org/s/558396/
   - "owl_hooting_000102_0145S3 002-070 000-002 007-015.wav", Gerent, https://freesound.org/s/558398/
+  - "sword against sword.wav", Fenodyrie, https://freesound.org/s/568790/
   - "Birds at dawn.wav", AntonioZozobra, https://freesound.org/s/579834/
   - "Wood Pigeon Call", D4XX, https://freesound.org/s/607224/
   - "2022-02-06 wood creak 4.wav", sit_walk, https://freesound.org/s/618082/
   - "2022-02-06 wood creak 1.wav", sit_walk, https://freesound.org/s/618085/
+  - "swoosh.wav", FuSioN408, https://freesound.org/s/641741/
   - "Tawny Owl", faxfaxfax, https://freesound.org/s/655380/
   - "winch and metallic chain.wav", vestibule-door, https://freesound.org/s/669695/
+  - "Machete cuts a branch in the forest, foliage shaking, knife blade and traffic hum", felix.blume, https://freesound.org/s/672030/
   - "Meadow prairie atmosphere at dusk with frogs, cricket, quiet atmosphere, distant water flow, river, in Amazon rainforest", felix.blume, https://freesound.org/s/672327/
   - "spring brook in beech tree forest.wav", anskun, https://freesound.org/s/680652/
   - "Walking footsteps on wood.WAV", thomasanthony321, https://freesound.org/s/682774/
+  - "Fabric Flapping", IENBA, https://freesound.org/s/701647/
+  - "Chopping a tree trunk with an Axe. OWI.wav", JesterWhoo, https://freesound.org/s/706978/
   - "chains_whipAndTighten", C_Sander, https://freesound.org/s/733608/
+  - "Leather - Fraternal pats, brotherhood", Vrymaa, https://freesound.org/s/734550/
+  - "Body - Fall, heavy dangerous", Vrymaa, https://freesound.org/s/734629/
+  - "Parchment - Unroll", Vrymaa, https://freesound.org/s/753282/
+  - "Axe chopping wood", xkeril, https://freesound.org/s/753925/
+  - "WGSH_Whoosh_ODIMog_OWISFX", OMogadime, https://freesound.org/s/766759/
   - "WOODBrk_Twig Snap_ODIMog_OWISFX", OMogadime, https://freesound.org/s/766760/
   - "Footsteps Moss - Forest, walk, jog & run", Vrymaa, https://freesound.org/s/770095/
+  - "wood_tear", loganzsound, https://freesound.org/s/774268/
   - "IR_In The Forest.Distance 40m.Front 1_EM", newlocknew, https://freesound.org/s/779206/
   - "tree_creak_1", Comradar, https://freesound.org/s/797991/
   - "tree_creak_2", Comradar, https://freesound.org/s/797992/
   - "tree_creak_3", Comradar, https://freesound.org/s/797993/
   - "tree_creak_4", Comradar, https://freesound.org/s/797994/
   - "tree_creak_5", Comradar, https://freesound.org/s/797995/
+  - "Harness Armour straps - Baldric or military equipment", Vrymaa, https://freesound.org/s/805470/
   - "WINDVege_Macclesfield Forest, Morning, Medium Wind, Trees, Recording 4_JW Audio", JW_Audio, https://freesound.org/s/819351/
   - "BIRDSong_Macclesfield Forest, Morning, Wren, Siskan, Chiffchaff, Blackcap, Robin, Coal Tit, Great Tit, Recording 7_JW Audio", JW_Audio, https://freesound.org/s/819352/
   - "old elevator door", _sinny_, https://freesound.org/s/822412/
@@ -139,19 +172,31 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "wade", Robo9418, https://freesound.org/s/841834/
   - "wade", coffeemakessounds, https://freesound.org/s/849638/
   - "Footsteps on the Dirt", Ismode, https://freesound.org/s/853198/
+  - "A body falling to the ground, with leaf crush", Wigglesworth, https://freesound.org/s/853591/
   - "Vegetation, grass, moss, foliage, handling, rustling, bushes, light_footsteps", Oldome, https://freesound.org/s/853612/
   - "IR balloon under-mic - Art exhibit courtyard chimney - (NT5o)", Sadiquecat, https://freesound.org/s/862006/
+  - "Flag Rustle 2, Foley, Med Distance", CHallSmith, https://freesound.org/s/870602/
+  - "Whooshes", IENBA, https://freesound.org/s/875462/
 
 ## Interface
 - Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
 - Lettering: Alegreya Sans and Alegreya SC by Juan Pablo del Peral, SIL Open Font License 1.1 (npm `@fontsource`)
 - Portraits: painted by the game from its own models
+- Pictures of items (`public/assets/items`): taken from our own models by `tools/build-item-pictures.mjs`; materials, trinkets and the purse are small models of our own in `tools/item-pictures.html`, some with the Poly Haven CC0 bark, moss, root and bone surfaces listed here
+- Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
+- Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
 - The Bladesworn's seven swords: our own shapes, built in `src/world/swords.js`
 
 The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg inside it; their licences travel in its folder. Its title picture is a view of our own city. Its icon is the dandelion from game-icons.net (CC BY 3.0), recoloured.
 
 - Sharpening method: AMD FidelityFX RCAS (MIT), rewritten in `src/world/sharpen.js`. Loading pictures: shots of the game itself.
+
+## Music
+A sample for the owner; not in the game yet. All CC0, each page or licence file checked on 2026-12-31. The tune is our own.
+- Guitar: "GuitarDandCWithLONGERFade", played by Kevin Boucher (kvgarlic; asks to be named), https://freesound.org/s/209334/
+- Kantele: "5-string kantele soundscape+ fx 2", Aanimaisema-tiimi, https://freesound.org/s/725729/
+- Celli and violas: single recorded notes from "VSCO 2 Community Edition", Versilian Studios, https://github.com/sgossner/VSCO-2-CE
 
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
@@ -213,3 +258,4 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
 
 ## Code
 - `src/world/taau.js`: three.js's TAAUNode (MIT, Copyright three.js authors), changed in one place
+- `launcher/art` and `launcher/forged.woff2`: copies of the game's own interface art (made with `tools/art`) and of Grenze Gotisch (SIL OFL 1.1).
