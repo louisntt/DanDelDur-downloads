@@ -24,6 +24,12 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 - Mail: "Chainmail002", ambientCG
 - Clothes, armour, hood, cloaks, the wanderer's sword: our own
 
+## Worn gear
+Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
+- Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bone: "White Oak Veneer"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
+- Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
+- Fur, skin and creases: our own
+
 ## Movement
 Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
 - Universal Animation Library 1 and 2 (Standard), Quaternius, https://quaternius.com/packs/universalanimationlibrary.html
@@ -42,7 +48,6 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Knocks: "Thwack Sounds", https://opengameart.org/content/thwack-sounds
 - Footsteps: "Fantozzi's Footsteps (Grass/Sand & Stone)", https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
 - Armour and stones: "80 CC0 RPG SFX", https://opengameart.org/content/80-cc0-rpg-sfx
-- Birds and leaves: "Forest Ambience", https://opengameart.org/content/forest-ambience
 - From Freesound (preview quality; each page checked as CC0 on 2026-12-30):
   - "Combat Whooshes", EminYILDIRIM, https://freesound.org/s/535359/
   - "Weapon Swings - Variations", SecureSubset, https://freesound.org/s/784302/
@@ -72,6 +77,70 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Middle Ages War Cry 3", joelcarrsound, https://freesound.org/s/521831/
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
+- Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
+  - "Raven.mp3", Bidone, https://freesound.org/s/66763/
+  - "wade", nathanaelj83, https://freesound.org/s/145242/
+  - "Metal Lever 1.aif", timgormly, https://freesound.org/s/151271/
+  - "woodpecker3.flac", wjoojoo, https://freesound.org/s/187862/
+  - "wings2.wav", Godowan, https://freesound.org/s/240469/
+  - "Corbeau 1.wav", trouxel, https://freesound.org/s/250095/
+  - "irongate2.WAV", viaaico2013, https://freesound.org/s/263532/
+  - "pigeon.wav", squashy555, https://freesound.org/s/319512/
+  - "Twig Snap 05.wav", Glitchedtones, https://freesound.org/s/322416/
+  - "Frog croaking sound effect", betterchinese, https://freesound.org/s/354132/
+  - "Carnarvon 3.wav", franeknflute, https://freesound.org/s/379909/
+  - "Footsteps_On_Dirt.wav", lzmraul, https://freesound.org/s/389454/
+  - "Frogs croaking.wav", Kamix0, https://freesound.org/s/391520/
+  - "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre", LampEight, https://freesound.org/s/402465/
+  - "Metal Door.mp3", Yin_Yang_Jake007, https://freesound.org/s/411884/
+  - "short pigeon wing flap", zouzmusic, https://freesound.org/s/414671/
+  - "Summer afternoon Meadow ATM birds and crickets.wav", DanGasior, https://freesound.org/s/414907/
+  - "Water_Spashing_One_Shot.wav", IPaddeh, https://freesound.org/s/422872/
+  - "The Knights Hall IR.wav", johnnyguitar01, https://freesound.org/s/423712/
+  - "Rustling leaves", giddster, https://freesound.org/s/437356/
+  - "branch breaking forest twig snap crunch.wav", kyles, https://freesound.org/s/452570/
+  - "metal crank groan.flac", kyles, https://freesound.org/s/453333/
+  - "wind steady distant forest roar air tone active.flac", kyles, https://freesound.org/s/454367/
+  - "door wood old slow creaks open close or ship hull list2.flac", kyles, https://freesound.org/s/455757/
+  - "Footsteps on hollow wood", florianreichelt, https://freesound.org/s/459970/
+  - "Water Drip", spanrucker, https://freesound.org/s/466559/
+  - "Wind over chimney (closed stove)", richwise, https://freesound.org/s/482288/
+  - "R27-47-Drawbridge Opens.wav", craigsmith, https://freesound.org/s/483228/
+  - "Footsteps_Mud_03.wav", BenDrain, https://freesound.org/s/487875/
+  - "Footsteps_Mud_02.wav", BenDrain, https://freesound.org/s/488069/
+  - "CrowOrRaven2.wav", iwanPlays, https://freesound.org/s/512780/
+  - "CrowOrRaven1.wav", iwanPlays, https://freesound.org/s/512781/
+  - "Water Drip 7", magnuswaker, https://freesound.org/s/524221/
+  - "owl_hooting_000102_0145S3 002-070 000-002 068-074.wav", Gerent, https://freesound.org/s/558396/
+  - "owl_hooting_000102_0145S3 002-070 000-002 007-015.wav", Gerent, https://freesound.org/s/558398/
+  - "Birds at dawn.wav", AntonioZozobra, https://freesound.org/s/579834/
+  - "Wood Pigeon Call", D4XX, https://freesound.org/s/607224/
+  - "2022-02-06 wood creak 4.wav", sit_walk, https://freesound.org/s/618082/
+  - "2022-02-06 wood creak 1.wav", sit_walk, https://freesound.org/s/618085/
+  - "Tawny Owl", faxfaxfax, https://freesound.org/s/655380/
+  - "winch and metallic chain.wav", vestibule-door, https://freesound.org/s/669695/
+  - "Meadow prairie atmosphere at dusk with frogs, cricket, quiet atmosphere, distant water flow, river, in Amazon rainforest", felix.blume, https://freesound.org/s/672327/
+  - "spring brook in beech tree forest.wav", anskun, https://freesound.org/s/680652/
+  - "Walking footsteps on wood.WAV", thomasanthony321, https://freesound.org/s/682774/
+  - "chains_whipAndTighten", C_Sander, https://freesound.org/s/733608/
+  - "WOODBrk_Twig Snap_ODIMog_OWISFX", OMogadime, https://freesound.org/s/766760/
+  - "Footsteps Moss - Forest, walk, jog & run", Vrymaa, https://freesound.org/s/770095/
+  - "IR_In The Forest.Distance 40m.Front 1_EM", newlocknew, https://freesound.org/s/779206/
+  - "tree_creak_1", Comradar, https://freesound.org/s/797991/
+  - "tree_creak_2", Comradar, https://freesound.org/s/797992/
+  - "tree_creak_3", Comradar, https://freesound.org/s/797993/
+  - "tree_creak_4", Comradar, https://freesound.org/s/797994/
+  - "tree_creak_5", Comradar, https://freesound.org/s/797995/
+  - "WINDVege_Macclesfield Forest, Morning, Medium Wind, Trees, Recording 4_JW Audio", JW_Audio, https://freesound.org/s/819351/
+  - "BIRDSong_Macclesfield Forest, Morning, Wren, Siskan, Chiffchaff, Blackcap, Robin, Coal Tit, Great Tit, Recording 7_JW Audio", JW_Audio, https://freesound.org/s/819352/
+  - "old elevator door", _sinny_, https://freesound.org/s/822412/
+  - "20250906- night Gergueil - D104 Combe du milieu H1n Best-of", Sadiquecat, https://freesound.org/s/825821/
+  - "Industrial Lever", Autobot8299, https://freesound.org/s/835550/
+  - "wade", Robo9418, https://freesound.org/s/841834/
+  - "wade", coffeemakessounds, https://freesound.org/s/849638/
+  - "Footsteps on the Dirt", Ismode, https://freesound.org/s/853198/
+  - "Vegetation, grass, moss, foliage, handling, rustling, bushes, light_footsteps", Oldome, https://freesound.org/s/853612/
+  - "IR balloon under-mic - Art exhibit courtyard chimney - (NT5o)", Sadiquecat, https://freesound.org/s/862006/
 
 ## Interface
 - Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
@@ -87,6 +156,7 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
 - Trees, roots, cottage, camp: made in code (`src/world/underwood/`)
+- Creatures of the Underwood, and the wings of the Veilmoth (`veilmoth_wing.webp`, `veilmoth_mask.webp`): sculpted and painted in code (`tools/beasts.py`)
 - Barkhound, Reacher, Lampwick, the Hollow Hart: our own, sculpted by `tools/beasts.py` and packed by `tools/build-beasts.mjs`. All movement is made in code
 - Sounds: cut and packed by `tools/build-wood-sounds.mjs`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
   - nickyg11p, https://freesound.org/s/390851/
@@ -137,10 +207,7 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
   - squareal, https://freesound.org/s/237391/
   - HunteR4708, https://freesound.org/s/256799/
   - NickTayloe, https://freesound.org/s/813328/
-  - gis_sweden, https://freesound.org/s/425141/
-  - PKCubed, https://freesound.org/s/826092/
   - Danjocross, https://freesound.org/s/546237/
-  - marc.om, https://freesound.org/s/804853/
   - georgesavic, https://freesound.org/s/593472/
   - Magnesus, https://freesound.org/s/729440/
 
