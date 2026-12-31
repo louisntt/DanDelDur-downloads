@@ -192,6 +192,12 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
 
 - Sharpening method: AMD FidelityFX RCAS (MIT), rewritten in `src/world/sharpen.js`. Loading pictures: shots of the game itself.
 
+## Music
+A sample for the owner; not in the game yet. All CC0, each page or licence file checked on 2026-12-31. The tune is our own.
+- Guitar: "GuitarDandCWithLONGERFade", played by Kevin Boucher (kvgarlic; asks to be named), https://freesound.org/s/209334/
+- Kantele: "5-string kantele soundscape+ fx 2", Aanimaisema-tiimi, https://freesound.org/s/725729/
+- Celli and violas: single recorded notes from "VSCO 2 Community Edition", Versilian Studios, https://github.com/sgossner/VSCO-2-CE
+
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
 - Trees, roots, cottage, camp: made in code (`src/world/underwood/`)
@@ -252,3 +258,4 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
 
 ## Code
 - `src/world/taau.js`: three.js's TAAUNode (MIT, Copyright three.js authors), changed in one place
+- `launcher/art` and `launcher/forged.woff2`: copies of the game's own interface art (made with `tools/art`) and of Grenze Gotisch (SIL OFL 1.1).
