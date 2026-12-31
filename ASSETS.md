@@ -26,9 +26,9 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 
 ## Worn gear
 Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
-- Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bone: "White Oak Veneer"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
+- Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
 - Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
-- Fur, skin and creases: our own
+- Bone, hammer marks, fur, skin and creases: our own
 
 ## Movement
 Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
@@ -146,6 +146,9 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
 - Lettering: Alegreya Sans and Alegreya SC by Juan Pablo del Peral, SIL Open Font License 1.1 (npm `@fontsource`)
 - Portraits: painted by the game from its own models
+- Pictures of items (`public/assets/items`): taken from our own models by `tools/build-item-pictures.mjs`; materials, trinkets and the purse are small models of our own in `tools/item-pictures.html`, some with the Poly Haven CC0 bark, moss, root and bone surfaces listed here
+- Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
+- Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
 - The Bladesworn's seven swords: our own shapes, built in `src/world/swords.js`
 
