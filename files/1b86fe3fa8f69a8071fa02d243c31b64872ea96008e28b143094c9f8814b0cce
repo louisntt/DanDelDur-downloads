@@ -50611,6 +50611,776 @@ var WebSocketTransport = class extends Transport {
 		}
 	}
 };
+// src/data/tree.json
+var tree_default = {
+	_: "The tree in the Stillwater. fx: [path into the hero's numbers in duel.json, x or + or push, value]; * means every entry of a list. Rare gear can use the same fx. Each bough: first, second, then one of two.",
+	motes: {
+		"start": 3,
+		"most": 12
+	},
+	cost: [
+		1,
+		1,
+		2
+	],
+	blade: {
+		"body": {
+			"health": [{
+				"name": "Deeper Well",
+				"text": "10 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					10
+				]]
+			}, {
+				"name": "Deepest Well",
+				"text": "15 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					15
+				]]
+			}],
+			"breath": [{
+				"name": "Long Breath",
+				"text": "10 more stamina.",
+				"fx": [[
+					"stamina",
+					"+",
+					10
+				]]
+			}, {
+				"name": "Second Breath",
+				"text": "Stamina returns 15% faster.",
+				"fx": [[
+					"regen",
+					"x",
+					1.15
+				]]
+			}],
+			"hand": [{
+				"name": "Sure Hand",
+				"text": "Light attacks hurt 8% more.",
+				"fx": [
+					[
+						"moves.light1.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.light2.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.light3.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.light4.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.light5.damage",
+						"x",
+						1.08
+					]
+				]
+			}, {
+				"name": "Heavy Hand",
+				"text": "Heavy attacks and counters hurt 10% more.",
+				"fx": [
+					[
+						"moves.heavy.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.spin.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.dashCut.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.counter.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.verdict.damage",
+						"x",
+						1.1
+					]
+				]
+			}]
+		},
+		"boughs": {
+			"wake": [
+				{
+					"name": "Quick Return",
+					"text": "Swordwake and its masteries come back 15% sooner.",
+					"fx": [
+						[
+							"moves.wake.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.wake.mirror.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.wake.reap.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.wake.ward.cooldown",
+							"x",
+							.85
+						]
+					]
+				},
+				{
+					"name": "Long Step",
+					"text": "The dash carries you 20% further and costs a quarter less stamina.",
+					"fx": [[
+						"moves.wake.distance",
+						"x",
+						1.2
+					], [
+						"moves.wake.cost",
+						"x",
+						.75
+					]]
+				},
+				{
+					"name": "Edge Behind",
+					"text": "The swords left behind strike 60% harder. Reaping Wake gains 35%, and a Mirrorwake copy hits 40% harder.",
+					"fx": [
+						[
+							"moves.wake.damage",
+							"x",
+							1.6
+						],
+						[
+							"moves.wake.reap.damage",
+							"x",
+							1.35
+						],
+						[
+							"moves.wake.mirror.share",
+							"x",
+							1.4
+						]
+					]
+				},
+				{
+					"name": "Lasting Light",
+					"text": "Mirrorwake and Wardwake last 2 seconds longer. Reaping Wake stuns for longer.",
+					"fx": [
+						[
+							"moves.wake.mirror.time",
+							"+",
+							2
+						],
+						[
+							"moves.wake.ward.time",
+							"+",
+							2
+						],
+						[
+							"moves.wake.reap.stun",
+							"+",
+							.35
+						]
+					]
+				}
+			],
+			"volley": [
+				{
+					"name": "Keen Flight",
+					"text": "Every sword hurts 12% more.",
+					"fx": [[
+						"moves.volley.damage",
+						"x",
+						1.12
+					], [
+						"moves.volley.last",
+						"x",
+						1.12
+					]]
+				},
+				{
+					"name": "Breaking Flight",
+					"text": "Every sword wears down balance 30% faster.",
+					"fx": [[
+						"moves.volley.balance",
+						"x",
+						1.3
+					], [
+						"moves.volley.lastBalance",
+						"x",
+						1.3
+					]]
+				},
+				{
+					"name": "The Last Sword",
+					"text": "The final sword hurts 60% more and stuns for longer.",
+					"fx": [[
+						"moves.volley.last",
+						"x",
+						1.6
+					], [
+						"moves.volley.lastStun",
+						"+",
+						.35
+					]]
+				},
+				{
+					"name": "Rain Before Thunder",
+					"text": "Every sword before the last hurts 50% more.",
+					"fx": [[
+						"moves.volley.damage",
+						"x",
+						1.5
+					]]
+				}
+			],
+			"grave": [
+				{
+					"name": "Restless Wings",
+					"text": "Gravewing comes back 15% sooner.",
+					"fx": [[
+						"moves.grave.cooldown",
+						"x",
+						.85
+					]]
+				},
+				{
+					"name": "Falling Weight",
+					"text": "The landing hurts 15% more and shakes balance 15% more.",
+					"fx": [[
+						"moves.grave.damage",
+						"x",
+						1.15
+					], [
+						"moves.grave.balance",
+						"x",
+						1.15
+					]]
+				},
+				{
+					"name": "Wide Grave",
+					"text": "The landing reaches 1.2 m further and stuns for longer.",
+					"fx": [[
+						"moves.grave.reach",
+						"+",
+						1.2
+					], [
+						"moves.grave.stun",
+						"+",
+						.3
+					]]
+				},
+				{
+					"name": "Deep Grave",
+					"text": "The landing hurts 35% more.",
+					"fx": [[
+						"moves.grave.damage",
+						"x",
+						1.35
+					]]
+				}
+			],
+			"wreath": [
+				{
+					"name": "Longer Turning",
+					"text": "Bladewreath lasts a second longer.",
+					"fx": [[
+						"moves.wreath.time",
+						"+",
+						1
+					]]
+				},
+				{
+					"name": "Grinding Steel",
+					"text": "Its cuts wear down balance 40% faster.",
+					"fx": [[
+						"moves.wreath.balance",
+						"x",
+						1.4
+					]]
+				},
+				{
+					"name": "Thorned Wreath",
+					"text": "Its cuts hurt 40% more.",
+					"fx": [[
+						"moves.wreath.damage",
+						"x",
+						1.4
+					]]
+				},
+				{
+					"name": "Never Far",
+					"text": "It comes back 30% sooner.",
+					"fx": [[
+						"moves.wreath.cooldown",
+						"x",
+						.7
+					]]
+				}
+			],
+			"storm": [
+				{
+					"name": "Gathering Cloud",
+					"text": "Hurting enemies fills Swordstorm 20% faster.",
+					"fx": [[
+						"callings.blade.surge.damage",
+						"x",
+						1.2
+					]]
+				},
+				{
+					"name": "Heavy Rain",
+					"text": "Each strike of the storm hurts 15% more.",
+					"fx": [[
+						"moves.storm.damage",
+						"x",
+						1.15
+					]]
+				},
+				{
+					"name": "Thunderhead",
+					"text": "The final crash hurts 60% more.",
+					"fx": [[
+						"moves.storm.last",
+						"x",
+						1.6
+					]]
+				},
+				{
+					"name": "Hunting Storm",
+					"text": "The storm follows an enemy 60% faster, and its crash stuns for longer.",
+					"fx": [[
+						"moves.storm.follow",
+						"x",
+						1.6
+					], [
+						"moves.storm.lastStun",
+						"+",
+						.5
+					]]
+				}
+			]
+		}
+	},
+	oath: {
+		"body": {
+			"health": [{
+				"name": "Deeper Well",
+				"text": "10 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					10
+				]]
+			}, {
+				"name": "Deepest Well",
+				"text": "15 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					15
+				]]
+			}],
+			"breath": [{
+				"name": "Long Breath",
+				"text": "10 more stamina.",
+				"fx": [[
+					"stamina",
+					"+",
+					10
+				]]
+			}, {
+				"name": "Second Breath",
+				"text": "Stamina returns 15% faster.",
+				"fx": [[
+					"regen",
+					"x",
+					1.15
+				]]
+			}],
+			"hand": [{
+				"name": "Sure Hand",
+				"text": "Light attacks hurt 8% more.",
+				"fx": [
+					[
+						"moves.oath1.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.oath2.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.bash.damage",
+						"x",
+						1.08
+					],
+					[
+						"moves.oath4.damage",
+						"x",
+						1.08
+					]
+				]
+			}, {
+				"name": "Heavy Hand",
+				"text": "Heavy attacks and counters hurt 10% more.",
+				"fx": [
+					[
+						"moves.heavy.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.spin.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.dashCut.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.counter.damage",
+						"x",
+						1.1
+					],
+					[
+						"moves.verdict.damage",
+						"x",
+						1.1
+					]
+				]
+			}]
+		},
+		"boughs": {
+			"wake": [
+				{
+					"name": "Quick to Answer",
+					"text": "Stand Between and its masteries come back 15% sooner.",
+					"fx": [
+						[
+							"moves.charge.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.charge.ram.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.charge.retort.cooldown",
+							"x",
+							.85
+						],
+						[
+							"moves.charge.haven.cooldown",
+							"x",
+							.85
+						]
+					]
+				},
+				{
+					"name": "Long Stride",
+					"text": "The charge carries you 20% further, to a friend as well.",
+					"fx": [[
+						"moves.charge.distance",
+						"x",
+						1.2
+					], [
+						"moves.charge.friend",
+						"x",
+						1.2
+					]]
+				},
+				{
+					"name": "Battering Weight",
+					"text": "The charge hurts 35% more. Siegebreaker's last blow hurts 40% more and stuns for longer.",
+					"fx": [
+						[
+							"moves.charge.damage",
+							"x",
+							1.35
+						],
+						[
+							"moves.drive.damage",
+							"x",
+							1.4
+						],
+						[
+							"moves.drive.stun",
+							"+",
+							.3
+						]
+					]
+				},
+				{
+					"name": "Longer Promise",
+					"text": "Paid in Kind waits 2 seconds longer, and Hallowed Ground lasts 2 seconds longer.",
+					"fx": [[
+						"moves.charge.retort.time",
+						"+",
+						2
+					], [
+						"moves.charge.haven.time",
+						"+",
+						2
+					]]
+				}
+			],
+			"slam": [
+				{
+					"name": "Heavier Answer",
+					"text": "Answering Blow hurts 12% more.",
+					"fx": [[
+						"moves.slam.damage",
+						"x",
+						1.12
+					], [
+						"moves.slam.more",
+						"x",
+						1.12
+					]]
+				},
+				{
+					"name": "Wide Answer",
+					"text": "The shockwave reaches half a metre further.",
+					"fx": [[
+						"moves.slam.reach",
+						"+",
+						.5
+					]]
+				},
+				{
+					"name": "Ringing Ears",
+					"text": "The shockwave stuns 0.4 seconds longer.",
+					"fx": [[
+						"moves.slam.stun",
+						"+",
+						.4
+					]]
+				},
+				{
+					"name": "Kept Anger",
+					"text": "Blocks fill the shield 50% faster, and perfect blocks 25% faster.",
+					"fx": [[
+						"callings.oath.force.block",
+						"x",
+						1.5
+					], [
+						"callings.oath.force.parry",
+						"x",
+						1.25
+					]]
+				}
+			],
+			"ward": [
+				{
+					"name": "Ready Oath",
+					"text": "Sworn Ward comes back 15% sooner.",
+					"fx": [[
+						"moves.ward.cooldown",
+						"x",
+						.85
+					], [
+						"moves.ward.alone",
+						"x",
+						.85
+					]]
+				},
+				{
+					"name": "Shared Weight",
+					"text": "The blow it catches fills your shield by 10 more.",
+					"fx": [[
+						"moves.ward.force",
+						"+",
+						10
+					]]
+				},
+				{
+					"name": "Own Keeper",
+					"text": "Used on yourself, it comes back 40% sooner.",
+					"fx": [[
+						"moves.ward.alone",
+						"x",
+						.6
+					]]
+				},
+				{
+					"name": "Turned Edge",
+					"text": "Whoever strikes the ward loses twice the balance.",
+					"fx": [[
+						"moves.ward.balance",
+						"x",
+						2
+					]]
+				}
+			],
+			"bell": [
+				{
+					"name": "Eager Bell",
+					"text": "The Oathbell comes back 15% sooner.",
+					"fx": [[
+						"moves.bell.cooldown",
+						"x",
+						.85
+					]]
+				},
+				{
+					"name": "Carrying Sound",
+					"text": "Every toll reaches a metre further.",
+					"fx": [[
+						"moves.bell.tolls.*.reach",
+						"+",
+						1
+					]]
+				},
+				{
+					"name": "Heavy Bronze",
+					"text": "Every toll hurts 40% more.",
+					"fx": [[
+						"moves.bell.tolls.*.damage",
+						"x",
+						1.4
+					]]
+				},
+				{
+					"name": "The Call",
+					"text": "The last toll stuns 0.5 seconds longer, and the enemy stays on you 3 seconds longer.",
+					"fx": [[
+						"moves.bell.stun",
+						"+",
+						.5
+					], [
+						"moves.bell.taunt",
+						"+",
+						3
+					]]
+				}
+			],
+			"wall": [
+				{
+					"name": "Steady Ground",
+					"text": "Hurting enemies fills Last Wall 20% faster.",
+					"fx": [[
+						"callings.oath.surge.damage",
+						"x",
+						1.2
+					]]
+				},
+				{
+					"name": "Long Memory",
+					"text": "Each blow the wall holds adds 20% more to its end.",
+					"fx": [[
+						"moves.wall.more",
+						"x",
+						1.2
+					]]
+				},
+				{
+					"name": "Falling Wall",
+					"text": "The wall's end hurts 40% more.",
+					"fx": [[
+						"moves.wall.last",
+						"x",
+						1.4
+					]]
+				},
+				{
+					"name": "Bitter Stone",
+					"text": "Blows on the wall cost the enemy twice the balance, and its end stuns for longer.",
+					"fx": [[
+						"moves.wall.wear",
+						"x",
+						2
+					], [
+						"moves.wall.lastStun",
+						"+",
+						.6
+					]]
+				}
+			]
+		}
+	}
+};
+// src/rules/boons.js
+const MOTES = tree_default.motes;
+const NODES = Object.fromEntries(["blade", "oath"].map((c) => {
+	const out = {}, put = (group, list, kind) => list.forEach((n, i) => {
+		const last = i > 1, id = group + (last ? "3" + "ab"[i - 2] : i + 1);
+		out[id] = {
+			...n,
+			id,
+			group,
+			kind,
+			step: Math.min(i, 2),
+			cost: tree_default.cost[Math.min(i, 2)],
+			needs: i ? group + Math.min(i, 2) : null,
+			fork: last ? group : null
+		};
+	});
+	for (const [g, l] of Object.entries(tree_default[c].body)) put(g, l, "body");
+	for (const [g, l] of Object.entries(tree_default[c].boughs)) put(g, l, "bough");
+	return [c, out];
+}));
+const spent = (calling, list) => list.reduce((n, id) => n + (NODES[calling][id]?.cost || 0), 0);
+function mayLight(calling, list, id, motes) {
+	const N = NODES[calling], n = N[id];
+	return !!n && !list.includes(id) && (!n.needs || list.includes(n.needs)) && !(n.fork && list.some((o) => N[o].fork === n.fork)) && spent(calling, list) + n.cost <= motes;
+}
+function cleanBoons(calling, list, motes = MOTES.most) {
+	const out = [];
+	if (Array.isArray(list)) {
+		for (const id of Object.keys(NODES[calling])) if (list.includes(id) && mayLight(calling, out, id, motes)) out.push(id);
+	}
+	return out;
+}
+function change(hero, fx) {
+	const out = structuredClone(hero);
+	for (const [path, op, v] of fx) {
+		const keys = path.split("."), last = keys.pop();
+		let at = [out];
+		for (const k of keys) at = at.flatMap((o) => k === "*" ? o : [o[k]]);
+		for (const o of at) if (op === "push") o[last].push(v);
+		else if (typeof o[last] !== "number") throw new Error("no such number: " + path);
+		else o[last] = Math.round((op === "x" ? o[last] * v : o[last] + v) * 1e4) / 1e4;
+	}
+	return out;
+}
+const made = /* @__PURE__ */ new WeakMap();
+function numbersFor(hero, calling, boons) {
+	if (!boons?.length) return hero;
+	let all = made.get(hero);
+	if (!all) made.set(hero, all = /* @__PURE__ */ new Map());
+	const key = calling + boons.join();
+	let n = all.get(key);
+	if (!n) all.set(key, n = change(hero, boons.flatMap((id) => NODES[calling][id]?.fx || [])));
+	return n;
+}
 // src/world/shape.js
 const TREE = {
 	x: 5.2,
@@ -50819,14 +51589,32 @@ const body = (who, x, z, facing, hp) => ({
 	vz: 0
 });
 const CALLINGS = ["blade", "oath"];
-const FORMS = [
-	"mirror",
-	"reap",
-	"ward"
-];
+const FORMS_OF = {
+	blade: [
+		"mirror",
+		"reap",
+		"ward"
+	],
+	oath: [
+		"ram",
+		"retort",
+		"haven"
+	]
+};
+const own = (d, h) => numbersFor(d.data.hero, h.calling, h.boons);
+function setBoons(d, id, list) {
+	const h = d.heroes.find((o) => o.id === id);
+	if (!h) return;
+	h.boons = cleanBoons(h.calling, list);
+	const max = own(d, h).hp;
+	h.hp = h.hp / h.max * max;
+	h.max = max;
+	h.stamina = Math.min(own(d, h).stamina, h.stamina);
+	if (d.foe.mode === "wait") h.stamina = own(d, h).stamina;
+}
 function setForm(d, id, form) {
 	const h = d.heroes.find((o) => o.id === id);
-	if (h && h.calling === "blade") h.form = FORMS.includes(form) ? form : null;
+	if (h) h.form = FORMS_OF[h.calling].includes(form) ? form : null;
 }
 const newHero = (data, id, x, z, calling) => Object.assign(body("hero", x, z, Math.PI, data.hero.hp), {
 	id,
@@ -50844,11 +51632,17 @@ const newHero = (data, id, x, z, calling) => Object.assign(body("hero", x, z, Ma
 	surge: 0,
 	tempest: null,
 	form: null,
+	boons: [],
 	copy: null,
 	reap: null,
 	trail: null,
 	lesson: null,
 	graveCool: 0,
+	ram: null,
+	retort: null,
+	haven: null,
+	bell: null,
+	bellCool: 0,
 	wardCool: 0,
 	wardMax: 1,
 	sworn: null,
@@ -50955,7 +51749,7 @@ function leave(d, id) {
 const standing = (d) => d.heroes.filter((h) => h.hp > 0), nearest = (d) => standing(d).reduce((a, h) => !a || far(d.foe, h) < far(d.foe, a) ? h : a, null);
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const prey = (d) => d.heroes.find((h) => h.id === d.foe.target && h.hp > 0) || nearest(d);
-const lured = (d, h) => h?.copy && h.copy.t < d.data.hero.moves.wake.mirror.lure ? h.copy : null;
+const lured = (d, h) => h?.copy && h.copy.t < own(d, h).moves.wake.mirror.lure ? h.copy : null;
 const quarry = (d) => {
 	const h = prey(d);
 	return lured(d, h) || h;
@@ -50964,9 +51758,14 @@ const offLine = (b, l) => {
 	const x = l.x1 - l.x0, z = l.z1 - l.z0, k = clamp(((b.x - l.x0) * x + (b.z - l.z0) * z) / (x * x + z * z || 1), 0, 1);
 	return Math.hypot(b.x - l.x0 - x * k, b.z - l.z0 - z * k);
 };
-const sheltered = (d, b) => d.heroes.find((h) => h.trail && h.trail.t > .15 && offLine(b, h.trail) < d.data.hero.moves.wake.ward.wide);
+const hallowed = (d, b) => d.heroes.some((h) => h.haven?.set && Math.hypot(b.x - h.haven.x, b.z - h.haven.z) < own(d, h).moves.charge.haven.radius);
+const sheltered = (d, b) => d.heroes.find((h) => h.trail && h.trail.t > .15 && offLine(b, h.trail) < own(d, h).moves.wake.ward.wide);
 function turnOn(d) {
-	const all = standing(d);
+	const all = standing(d), sworn = d.foe.taunted > 0 && all.find((h) => h.id === d.foe.taunt);
+	if (sworn) {
+		d.foe.target = sworn.id;
+		return;
+	}
 	if (all.length < 2) {
 		d.foe.target = all[0]?.id ?? null;
 		return;
@@ -51001,6 +51800,12 @@ const packAct = (a) => {
 	...b.reap && { reap: { ...b.reap } },
 	...b.trail && { trail: { ...b.trail } },
 	...b.lesson && { lesson: { ...b.lesson } },
+	...Object.fromEntries([
+		"ram",
+		"retort",
+		"haven",
+		"bell"
+	].filter((k) => b[k]).map((k) => [k, { ...b[k] }])),
 	...b.copy && { copy: {
 		...b.copy,
 		act: b.copy.act && packAct(b.copy.act)
@@ -51022,7 +51827,7 @@ const save = (d) => ({
 	foe: packBody(d.foe),
 	blades: d.blades
 });
-const creed = (d, h) => d.data.hero.callings[h.calling], nameFor = (d, h, name) => creed(d, h).swap?.[name] ?? name;
+const creed = (d, h) => own(d, h).callings[h.calling], nameFor = (d, h, name) => creed(d, h).swap?.[name] ?? name;
 function store(d, h, why) {
 	const C = creed(d, h), F = C?.force, R = C?.ring, S = C?.surge;
 	if (S && S[why]) h.surge = Math.min(100, h.surge + S[why]);
@@ -51085,10 +51890,10 @@ function staggerFoe(d) {
 	});
 }
 function perfect(d, h) {
-	const M = d.data.hero.moves.dodge, a = d.foe.act;
+	const M = own(d, h).moves.dodge, a = d.foe.act;
 	d.slow = d.heroes.length > 1 ? M.slowTogether : M.slow;
 	h.edge = M.edge;
-	h.stamina = Math.min(d.data.hero.stamina, h.stamina + 26);
+	h.stamina = Math.min(own(d, h).stamina, h.stamina + 26);
 	d.panic = 0;
 	store(d, h, "perfect");
 	if (a) {
@@ -51146,7 +51951,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			wall.w.last = tag;
 			wall.w.held++;
 			store(d, wall.h, "block");
-			from.balance -= D.hero.moves.wall.wear;
+			from.balance -= own(d, wall.h).moves.wall.wear;
 			if (from.balance <= 0) staggerFoe(d);
 		}
 		say("held", {
@@ -51160,7 +51965,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		if (heroHit) {
 			const window = to.spam ? D.hero.parrySpam : D.hero.parry;
 			if (to.blockTime <= window) {
-				to.stamina = Math.min(D.hero.stamina, to.stamina + 30);
+				to.stamina = Math.min(own(d, to).stamina, to.stamina + 30);
 				say("parry");
 				to.edge = 1.6;
 				store(d, to, "parry");
@@ -51211,8 +52016,22 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			from.balance -= W.turnBalance;
 			if (from.balance <= 0) staggerFoe(d);
 		}
+	} else if (heroHit && to.retort && from === d.foe) {
+		const V = own(d, to).moves.charge.retort, C = creed(d, to);
+		to.retort = null;
+		from.hp = Math.max(1, from.hp - m.damage * V.back);
+		if (C.force) to.force = Math.min(C.force.max, to.force + V.force);
+		say("repaid", { damage: m.damage * V.back });
+		if (!from.act?.m.roar) {
+			from.balance -= V.balance;
+			if (from.balance <= 0) staggerFoe(d);
+			else {
+				hurtStun(from, V.stun);
+				from.open = false;
+			}
+		}
 	} else if (heroHit && to.sworn) {
-		const g = d.heroes.find((o) => o.id === to.sworn.by), V = D.hero.moves.ward;
+		const g = d.heroes.find((o) => o.id === to.sworn.by), V = own(d, g || to).moves.ward;
 		to.sworn = null;
 		if (g) {
 			g.force = Math.min(creed(d, g).force?.max ?? 0, g.force + V.force);
@@ -51223,7 +52042,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		from.balance -= V.balance;
 		if (from.balance <= 0) staggerFoe(d);
 	} else if (heroHit && sheltered(d, to)) {
-		const V = D.hero.moves.wake.ward, damage = m.damage * V.through;
+		const V = own(d, sheltered(d, to) || to).moves.wake.ward, damage = m.damage * V.through;
 		to.hp -= damage;
 		d.panic = 0;
 		say("shelter", { damage });
@@ -51239,7 +52058,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		});
 	} else if (heroHit) {
 		to.hp -= m.damage;
-		if (m.launch) floor(to, from, 1.4);
+		if (m.launch && !hallowed(d, to)) floor(to, from, 1.4);
 		else hurtStun(to, m.heavy ? .55 : .32);
 		d.panic = 0;
 		say("hit", {
@@ -51271,7 +52090,8 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			heavy: !!m.heavy || open,
 			damage,
 			name: tag === from.act?.n ? from.act?.name : void 0,
-			...m.soft && { soft: true }
+			...m.soft && { soft: true },
+			...m.dart && { dart: m.dart }
 		});
 		if (from.act?.name === "verdict" && open) {
 			floor(to, from, 1.7);
@@ -51295,7 +52115,8 @@ function stepFallen(d, h, dt) {
 	const near = standing(d).filter((o) => far(o, h) < d.data.hero.helpNear && o.stun <= 0).length;
 	h.speed = h.vx = h.vz = 0;
 	h.safe = true;
-	h.help = near ? h.help + near * dt / d.data.hero.helpTime : Math.max(0, h.help - dt * .25);
+	if (hallowed(d, h)) h.help += dt * d.data.hero.moves.charge.haven.help;
+	h.help = near || hallowed(d, h) ? h.help + near * dt / d.data.hero.helpTime : Math.max(0, h.help - dt * .25);
 	if (h.help < 1) return;
 	Object.assign(h, {
 		hp: d.data.hero.helpHp,
@@ -51372,7 +52193,7 @@ function dash(b, dt, foe) {
 	return a.t >= a.m.time;
 }
 function stepHero(d, h, input, dt) {
-	const D = d.data.hero, M = D.moves, f = d.foe, C = creed(d, h);
+	const D = own(d, h), M = D.moves, f = d.foe, C = creed(d, h);
 	h.safe = false;
 	h.threat *= 1 - .06 * dt;
 	h.wakeCool = Math.max(0, h.wakeCool - dt);
@@ -51381,6 +52202,7 @@ function stepHero(d, h, input, dt) {
 	h.wardCool = Math.max(0, h.wardCool - dt);
 	h.wreathCool = Math.max(0, h.wreathCool - dt);
 	h.graveCool = Math.max(0, h.graveCool - dt);
+	h.bellCool = Math.max(0, h.bellCool - dt);
 	if (C.surge && !h.tempest && !h.wall && f.mode !== "wait" && f.hp > 0) h.surge = Math.min(100, h.surge + C.surge.grow * dt);
 	if (C.ring && !h.wreath && !h.tempest && f.mode !== "wait" && f.hp > 0) h.ring = Math.min(C.ring.max, h.ring + C.ring.grow * dt);
 	if (input.press) h.buffer = {
@@ -51458,8 +52280,32 @@ function stepHero(d, h, input, dt) {
 						to = o;
 					}
 				}
+				const form = m[h.form] ? h.form : null, a = f.act, soon = a && a.m.hit && phase(a) !== "rest" && a.m.wind - a.t < .55 && far(h, f) < a.m.reach + 1.6, sin = Math.sin(way), cos = Math.cos(way);
+				h.casts = (h.casts || 0) + 1;
+				h.lesson = {
+					n: h.casts,
+					t: 0,
+					x0: h.x,
+					z0: h.z,
+					x1: h.x + sin * m.distance,
+					z1: h.z + cos * m.distance,
+					slipped: !!soon,
+					hurt: h.hp < h.max * .35,
+					away: far(h, f)
+				};
+				if (form === "retort") h.retort = {
+					n: h.casts,
+					t: 0
+				};
+				if (form === "haven") h.haven = {
+					n: h.casts,
+					t: 0,
+					x: h.x,
+					z: h.z,
+					set: false
+				};
 				spend(m);
-				h.wakeCool = m.cooldown;
+				h.wakeCool = m[form]?.cooldown ?? m.cooldown;
 				begin(d, h, "charge", M, to ? Math.atan2(to.x - h.x, to.z - h.z) : way);
 				h.facing = h.act.angle;
 				if (to) {
@@ -51512,6 +52358,19 @@ function stepHero(d, h, input, dt) {
 					by: h.id,
 					n: h.casts
 				});
+			}
+		} else if (key === "bell" && C.ward) {
+			if (h.bellCool <= 0 && fighting && !h.bell && far(h, f) < M.bell.within && (!h.act || ph === "rest")) {
+				spend(M.bell);
+				h.bellCool = M.bell.cooldown;
+				begin(d, h, "bell", M);
+				h.facing = aim;
+				h.casts = (h.casts || 0) + 1;
+				h.bell = {
+					n: h.casts,
+					t: -M.bell.wind,
+					tolls: 0
+				};
 			}
 		} else if (key === "ultimate" && C.ward) {
 			if (upright(h.wall)) {
@@ -51569,7 +52428,7 @@ function stepHero(d, h, input, dt) {
 					z: h.z,
 					angle: aim,
 					t: 0,
-					strike: m.first + i * m.gap + far(h, f) / m.speed,
+					strike: m.first + i * m.gap + (i === n - 1 ? m.hold : 0) + far(h, f) / m.speed,
 					done: false,
 					fly: i + 1,
 					of: n
@@ -51681,8 +52540,23 @@ function stepHero(d, h, input, dt) {
 			}
 			if (a.name === "charge" && !a.done && fighting && far(h, f) < a.m.reach && Math.abs(wrap(aim - a.angle)) < 1.2) {
 				a.done = true;
-				land(d, h, f, a.m);
-				if (!a.friend) {
+				const ram = h.form === "ram" && !a.friend && f.hp > 0;
+				land(d, h, f, ram ? {
+					...a.m,
+					floor: 0
+				} : a.m);
+				if (ram && f.hp > 0) {
+					const angle = a.angle;
+					h.ram = {
+						n: h.casts,
+						t: 0,
+						x0: h.x,
+						z0: h.z,
+						angle
+					};
+					begin(d, h, "drive", M);
+					h.facing = angle;
+				} else if (!a.friend) {
 					h.act = null;
 					h.safe = false;
 					h.lunge = .25;
@@ -51968,7 +52842,7 @@ function stepFoe(d, dt) {
 	});
 }
 function stepSwords(d, h, dt) {
-	const M = d.data.hero.moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
+	const M = own(d, h).moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
 	const cut = (m, n, x, z) => {
 		const g = f.blocking;
 		f.blocking = false;
@@ -52042,7 +52916,7 @@ function stepSwords(d, h, dt) {
 	if (s.t >= S.end) h.tempest = null;
 }
 function stepWake(d, h, dt) {
-	const f = d.foe, M = d.data.hero.moves, W = M.wake, on = f.hp > 0 && f.mode !== "wait", dashing = h.act?.name === "wake", say = (type, n, more) => d.events.push({
+	const f = d.foe, M = own(d, h).moves, W = M.wake, on = f.hp > 0 && f.mode !== "wait", dashing = h.act?.name === "wake" || h.act?.name === "charge", say = (type, n, more) => d.events.push({
 		type,
 		who: "hero",
 		id: h.id,
@@ -52065,7 +52939,7 @@ function stepWake(d, h, dt) {
 			L.x1 = h.x;
 			L.z1 = h.z;
 			const saved = d.heroes.some((o) => o !== h && far(o, h) < 2.8 && o.hp < o.max * .5);
-			const kind = !on ? null : saved ? "ward" : L.slipped ? "mirror" : L.hurt && far(h, f) > L.away + 1.2 ? "ward" : offLine(f, L) < 1.7 ? "reap" : null;
+			const own = FORMS_OF[h.calling], kind = !on ? null : saved ? own[2] : L.slipped ? own[0 + (h.calling === "oath")] : L.hurt && far(h, f) > L.away + 1.2 ? own[2] : offLine(f, L) < 1.7 ? own[1 - (h.calling === "oath")] : null;
 			if (kind) say("lesson", L.n, { name: kind });
 		}
 	}
@@ -52175,11 +53049,100 @@ function stepWake(d, h, dt) {
 	}
 }
 function stepOaths(d, h, dt) {
-	const M = d.data.hero.moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
+	const M = own(d, h).moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
 	if (h.sworn) {
 		const g = d.heroes.find((o) => o.id === h.sworn.by);
 		h.sworn.t += dt;
 		if (h.sworn.t >= M.ward.time || h.hp <= 0 || !on || !g || g.hp <= 0) h.sworn = null;
+	}
+	const say = (type, n, more) => d.events.push({
+		type,
+		who: "hero",
+		id: h.id,
+		n,
+		...more
+	}), r = h.ram;
+	if (r) {
+		r.t += dt;
+		const a = h.act;
+		if (a?.name !== "drive" || h.hp <= 0) h.ram = null;
+		else if (phase(a) === "wind") {
+			const s = Math.sin(r.angle), c = Math.cos(r.angle), v = M.drive.pace * dt;
+			h.x += s * v;
+			h.z += c * v;
+			h.facing = r.angle;
+			if (on && !f.act?.m.roar && far(h, f) < 2.6) {
+				const k = 1 - Math.exp(-22 * dt);
+				f.x += (h.x + s * 1.15 - f.x) * k;
+				f.z += (h.z + c * 1.15 - f.z) * k;
+				if (!(f.stun > 0 && f.open)) {
+					hurtStun(f, .25);
+					f.open = false;
+				}
+			}
+		}
+	}
+	if (h.retort) {
+		h.retort.t += dt;
+		if (h.retort.t >= M.charge.retort.time || h.hp <= 0 || !on) h.retort = null;
+	}
+	const v = h.haven, H = M.charge.haven;
+	if (v) {
+		if (!v.set) {
+			v.x = h.x;
+			v.z = h.z;
+			if (h.act?.name !== "charge") {
+				v.set = true;
+				v.t = 0;
+				say("hallow", v.n, {
+					x: v.x,
+					z: v.z
+				});
+			}
+		} else {
+			v.t += dt;
+			for (const o of d.heroes) if (o.hp > 0 && Math.hypot(o.x - v.x, o.z - v.z) < H.radius) {
+				o.hp = Math.min(o.max, o.hp + H.heal * dt);
+				o.stamina = Math.min(own(d, o).stamina, o.stamina + H.breath * dt);
+			}
+			if (v.t >= H.time) h.haven = null;
+		}
+	}
+	const b = h.bell, B = M.bell;
+	if (b) {
+		b.t += dt;
+		if (h.hp <= 0 || !on || b.t < 0 && h.act?.name !== "bell") h.bell = null;
+		else {
+			if (b.tolls < B.tolls.length && b.t >= b.tolls * B.gap) {
+				const T = B.tolls[b.tolls++], last = b.tolls === B.tolls.length, C = creed(d, h);
+				say("toll", b.n * 10 + b.tolls, {
+					x: h.x,
+					z: h.z,
+					k: b.tolls,
+					reach: T.reach,
+					last
+				});
+				if (C.force) h.force = Math.min(C.force.max, h.force + B.force);
+				if (b.tolls === 1) {
+					f.taunt = f.target = h.id;
+					f.taunted = B.taunt;
+				}
+				if (far(h, f) < T.reach) {
+					const g = f.blocking;
+					f.blocking = false;
+					land(d, h, f, {
+						damage: T.damage,
+						balance: T.balance,
+						...last ? {
+							heavy: true,
+							stun: B.stun
+						} : { soft: true }
+					}, h.x, h.z, 6e5 + b.n * 10 + b.tolls);
+					f.blocking = g && f.stun <= 0;
+				}
+			}
+			if (b.t >= B.time) h.bell = null;
+		}
 	}
 	const w = h.wall, W = M.wall;
 	if (!w) return;
@@ -52261,6 +53224,7 @@ function stepAll(d, inputs, dt = TICK) {
 		}, dt);
 		else if (!d.over) stepFallen(d, h, dt);
 	}
+	if (d.foe.taunted > 0) d.foe.taunted -= dt;
 	d.slow = Math.max(0, d.slow - dt);
 	if (d.foe.hp > 0) stepFoe(d, d.slow > 0 ? dt * d.data.duellist.slowRate : dt);
 	const f = d.foe, W = d.data.hero.moves.wake;
@@ -52278,22 +53242,37 @@ function stepAll(d, inputs, dt = TICK) {
 			id: b.by,
 			n: b.n,
 			x: b.x,
-			z: b.z
+			z: b.z,
+			...b.fly && {
+				fly: b.fly,
+				of: b.of
+			}
 		});
 		const h = d.heroes.find((o) => o.id === b.by);
 		if (h && f.hp > 0 && f.mode !== "wait" && Math.hypot(f.x - b.x, f.z - b.z) < W.radius) {
 			const g = f.blocking;
 			f.blocking = false;
-			const m = b.fly ? d.data.hero.moves.volley : W;
-			land(d, h, f, {
+			const m = b.fly ? own(d, h).moves.volley : own(d, h).moves.wake;
+			const last = b.fly === b.of;
+			land(d, h, f, !b.fly ? {
 				damage: m.damage,
 				balance: m.balance
+			} : last ? {
+				damage: m.last,
+				balance: m.lastBalance,
+				heavy: true,
+				stun: m.lastStun,
+				dart: 2
+			} : {
+				damage: m.damage,
+				balance: m.balance,
+				dart: 1
 			}, b.fly ? h.x : b.x, b.fly ? h.z : b.z, b.n);
 			f.blocking = g && f.stun <= 0;
 		}
 	}
 	for (const h of d.heroes) if (h.wreath || h.tempest) stepSwords(d, h, dt);
-	for (const h of d.heroes) if (h.sworn || h.wall) stepOaths(d, h, dt);
+	for (const h of d.heroes) if (h.sworn || h.wall || h.ram || h.retort || h.haven || h.bell) stepOaths(d, h, dt);
 	for (const h of d.heroes) if (h.lesson || h.copy || h.reap || h.trail) stepWake(d, h, dt);
 	d.blades = d.blades.filter((b) => b.t < b.strike + .45);
 	const part = (a, b, room, share) => {
@@ -52331,7 +53310,8 @@ const PRESSES = [
 	"second",
 	"ultimate",
 	"jump",
-	"grave"
+	"grave",
+	"bell"
 ];
 const unit = (v) => Number.isFinite(v) ? Math.max(-1, Math.min(1, Math.round(v * 100) / 100)) : 0;
 function readOrders(a) {
@@ -52355,6 +53335,8 @@ const cleanName = (n) => String(n ?? "").replace(/[^\p{L}\p{N} '_-]/gu, "").trim
 const trim = (v) => typeof v === "number" ? Number.isInteger(v) ? v : Math.round(v * 1e4) / 1e4 : Array.isArray(v) ? v.map(trim) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, trim(x)])) : v;
 const cleanLine = (t) => typeof t === "string" ? t.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 160) : "";
 // src/net/host.js
+const known = (form) => Object.values(FORMS_OF).flat().includes(form) ? form : null;
+const listed = (l) => Array.isArray(l) ? l.slice(0, 40).filter((s) => typeof s === "string") : [];
 function newHost(data, { solids = [], seed = 1 } = {}) {
 	let duel = null, round = 0;
 	const people = /* @__PURE__ */ new Map();
@@ -52367,7 +53349,10 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			calling: people.get(ids[0]).calling
 		});
 		for (const id of ids.slice(1)) join(duel, id, people.get(id).calling);
-		for (const id of ids) setForm(duel, id, people.get(id).form);
+		for (const id of ids) {
+			setForm(duel, id, people.get(id).form);
+			setBoons(duel, id, people.get(id).boons);
+		}
 		if (round) for (const h of duel.heroes) h.z -= 1;
 		round++;
 	};
@@ -52388,7 +53373,7 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			return people.size >= 5;
 		},
 		cast,
-		enter(id, name, calling, form) {
+		enter(id, name, calling, form, boons) {
 			if (people.has(id) || people.size >= 5) return false;
 			const used = [...people.values()].map((p) => p.look);
 			let look = 0;
@@ -52396,7 +53381,8 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			people.set(id, {
 				name: cleanName(name),
 				calling: CALLINGS.includes(calling) ? calling : "blade",
-				form: FORMS.includes(form) ? form : null,
+				form: known(form),
+				boons: listed(boons),
 				look,
 				wait: /* @__PURE__ */ new Map(),
 				lead: [],
@@ -52406,14 +53392,21 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			if (duel) {
 				join(duel, id, people.get(id).calling);
 				setForm(duel, id, people.get(id).form);
+				setBoons(duel, id, people.get(id).boons);
 			} else begin();
 			return true;
 		},
 		form(id, form) {
 			const p = people.get(id);
 			if (!p) return;
-			p.form = FORMS.includes(form) ? form : null;
+			p.form = known(form);
 			if (duel) setForm(duel, id, p.form);
+		},
+		boons(id, list) {
+			const p = people.get(id);
+			if (!p) return;
+			p.boons = listed(list);
+			if (duel && (duel.foe.mode === "wait" || duel.over)) setBoons(duel, id, p.boons);
 		},
 		exit(id) {
 			if (!people.delete(id)) return;
@@ -52552,7 +53545,7 @@ var Clearing = class extends Room {
 	seatReservationTimeout = 60;
 	maxMessagesPerSecond = 200;
 	onCreate(options) {
-		if (options?.version !== 8 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (options?.version !== 10 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
 		this.host = newHost(DATA, {
 			solids: SOLIDS,
 			seed: Math.floor(Math.random() * 1e9)
@@ -52582,6 +53575,7 @@ var Clearing = class extends Room {
 			else return;
 			this.broadcast("pins", [...this.pins]);
 		});
+		this.onMessage("boons", (client, l) => this.host.boons(client.sessionId, l));
 		this.onMessage("form", (client, f) => this.host.form(client.sessionId, f));
 		this.onMessage("ping", (client, n) => client.send("pong", Number(n) || 0));
 		this.setSimulationInterval(() => {
@@ -52596,8 +53590,8 @@ var Clearing = class extends Room {
 		}, 1e3 / 120);
 	}
 	onJoin(client, options) {
-		if (options?.version !== 8) throw new ServerError(400, "This page is out of date. Reload it.");
-		if (!this.host.enter(client.sessionId, options?.name, options?.calling, options?.form)) throw new ServerError(403, "This party is full.");
+		if (options?.version !== 10) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (!this.host.enter(client.sessionId, options?.name, options?.calling, options?.form, options?.boons)) throw new ServerError(403, "This party is full.");
 		this.broadcast("company", this.host.cast());
 		client.send("pins", [...this.pins]);
 	}
@@ -52632,7 +53626,7 @@ async function hand(req, res) {
 			"content-type": TYPES[".json"],
 			"cache-control": "no-store"
 		}).end(JSON.stringify({
-			version: 8,
+			version: 10,
 			most: 5,
 			url: share.url
 		}));
