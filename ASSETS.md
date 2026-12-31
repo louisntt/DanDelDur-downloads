@@ -202,6 +202,7 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
 - Trees, roots, cottage, camp: made in code (`src/world/underwood/`)
 - Creatures of the Underwood, and the wings of the Veilmoth (`veilmoth_wing.webp`, `veilmoth_mask.webp`): sculpted and painted in code (`tools/beasts.py`)
+- The showcase grove (`public/assets/grove/`): boulder_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, shrub_sorrel_01, celandine_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-grove.mjs`. The gate, its walls, the trees and the tall ferns: made in code (`src/world/showcase/`)
 - Barkhound, Reacher, Lampwick, the Hollow Hart: our own, sculpted by `tools/beasts.py` and packed by `tools/build-beasts.mjs`. All movement is made in code
 - Sounds: cut and packed by `tools/build-wood-sounds.mjs`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
   - nickyg11p, https://freesound.org/s/390851/
