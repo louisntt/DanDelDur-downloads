@@ -52442,7 +52442,7 @@ var weights$1 = {
 	"medium": "Leather",
 	"heavy": "Plate"
 };
-var pieces$1 = {
+var pieces$2 = {
 	"carter-cowl": {
 		"name": "Carter's Cowl",
 		"slot": "head",
@@ -53677,7 +53677,7 @@ const PICTURE = {
 	weapon: "Sword",
 	shield: "Shield"
 };
-const pieces = Object.fromEntries(Object.entries(pieces$1).filter(([, p]) => p.source === "shop").map(([id, p]) => [id, {
+const pieces$1 = Object.fromEntries(Object.entries(pieces$2).filter(([, p]) => p.source === "shop").map(([id, p]) => [id, {
 	name: p.name,
 	slot: p.slot,
 	grade: p.grade,
@@ -53698,7 +53698,7 @@ const ITEMS = {
 	...items_default,
 	items: {
 		...Object.fromEntries(Object.entries(items_default.items).filter(([id]) => !waits.has(id))),
-		...pieces
+		...pieces$1
 	}
 };
 const itemOf = (id) => typeof id === "string" && Object.hasOwn(ITEMS.items, id) ? ITEMS.items[id] : null;
@@ -54412,16 +54412,33 @@ function rise$1(d, h, input, dt) {
 }
 // src/world/underwood/floor.js
 const lerp$4 = (a, b, t) => a + (b - a) * t, xy = ([a, r]) => [Math.cos(a) * r, Math.sin(a) * r], TAU$1 = Math.PI * 2, BASE = 2.6;
-const gap$2 = (line, x, y) => {
-	let best = 1e9, s = 0;
+const pieces = /* @__PURE__ */ new WeakMap(), cut = (line) => {
+	const o = new Float64Array((line.length - 1) * 5);
 	for (let i = 1; i < line.length; i++) {
-		const [a, b] = line[i - 1], [c, e] = line[i], u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))), d = Math.hypot(x - a - u * t, y - b - v * t);
+		const [a, b] = line[i - 1], u = line[i][0] - a, v = line[i][1] - b;
+		o.set([
+			a,
+			b,
+			u,
+			v,
+			u * u + v * v
+		], (i - 1) * 5);
+	}
+	pieces.set(line, o);
+	return o;
+};
+const gap$2 = (line, x, y) => {
+	const o = pieces.get(line) || cut(line);
+	let best = 1e18, at = 0, s = 0;
+	for (let i = 0; i < o.length; i += 5) {
+		const X = x - o[i], Y = y - o[i + 1], u = o[i + 2], v = o[i + 3], t = Math.max(0, Math.min(1, (X * u + Y * v) / o[i + 4])), p = X - u * t, q = Y - v * t, d = p * p + q * q;
 		if (d < best) {
 			best = d;
-			s = (i - 1 + t) / (line.length - 1);
+			at = i;
+			s = t;
 		}
 	}
-	return [best, s];
+	return [Math.hypot(x - o[at] - o[at + 2] * s, y - o[at + 1] - o[at + 3] * s), (at / 5 + s) / (o.length / 5)];
 };
 const WAYS$1 = [
 	[
@@ -54738,21 +54755,28 @@ const rises = [...GREATROOTS.flatMap(({ r, thin, P }) => P.slice(1).flatMap((q, 
 		r
 	];
 }))].filter((o) => Math.abs(o[2]) < o[3] * 1.3);
+const BOX = [
+	Math.min(...RUN$1.map((p) => p[0])),
+	Math.max(...RUN$1.map((p) => p[0])),
+	Math.min(...RUN$1.map((p) => p[1])),
+	Math.max(...RUN$1.map((p) => p[1]))
+];
 function hallGround(a, r, h) {
 	a = (a % TAU$1 + TAU$1) % TAU$1;
-	const [x, y] = xy([a, r]), free = Math.min(smooth(1.1, 4.2, way$2(a, r)), smooth(8, 12, r), 1 - yard(a, r), smooth(33, 27, r));
+	const [x, y] = xy([a, r]), off = way$2(a, r), free = Math.min(smooth(1.1, 4.2, off), smooth(8, 12, r), 1 - yard(a, r), smooth(33, 27, r));
 	h += free * Math.min(.95, (noise(x * .19 + 3, y * .19 + 8) - .36) * 1.9 + (noise(x * .62, y * .62 + 4) - .5) * .22);
 	let up = 0;
 	for (const [X, Y, , w] of rises) {
+		if (Math.abs(x - X) > w * 2.7 || Math.abs(y - Y) > w * 2.7) continue;
 		const d = Math.hypot(x - X, y - Y);
 		if (d < w * 2.7) up = Math.max(up, smooth(w * 2.7, w * .6, d));
 	}
-	h += up * .3 * smooth(.6, 1.6, way$2(a, r));
-	{
+	h += up * .3 * smooth(.6, 1.6, off);
+	if (x > BOX[0] - 3.8 && x < BOX[1] + 3.8 && y > BOX[2] - 3.8 && y < BOX[3] + 3.8) {
 		const e = runAt(x, y), k = e.d;
 		if (k < 4.6) h = k < 1 ? e.y - .2 * (1 - k * k) * smooth(1, .93, e.s) + .3 * smooth(.93, 1, e.s) : lerp$4(e.y + .3 * smooth(.93, 1, e.s) + .05 * smooth(1, 1.4, k), Math.max(h, e.y + .05), smooth(1, 4.6, k));
 	}
-	{
+	if (Math.hypot(x - PX, y - PY) < 8.6) {
 		const k = inPool(x, y);
 		if (k < 1.9) h = k < 1 ? Math.min(h, POOL$1.y - .55 * (1 - k * k)) : Math.min(h, lerp$4(POOL$1.y + .06 * smooth(1, 1.12, k), Math.max(h, POOL$1.y + .05), smooth(1, 1.9, k)));
 	}
@@ -55259,6 +55283,11 @@ const NEST = {
 	near: 12,
 	tall: (f) => 1.5 + f.twist * 1.9
 };
+const HUM = {
+	kind: "stone that hums when you touch it",
+	near: 1.35,
+	tall: (f) => 1.95 + f.twist * 1.3
+};
 const ROOM = 2.1, NEAR = [
 	{
 		kind: "hollow",
@@ -55351,21 +55380,28 @@ const FIND_SOLIDS = FINDS.flatMap((f) => f.kind === "hollow" ? Array.from({ leng
 	r: NEST.r * 1.05,
 	tall: NEST.tall(f) + .3,
 	trunk: false
+}] : f.kind === HUM.kind ? [{
+	x: f.x,
+	z: f.z,
+	r: .5,
+	tall: HUM.tall(f),
+	trunk: false
 }] : f.kind === "lamp" ? [{
 	x: f.x,
 	z: f.z,
 	r: .2,
 	tall: 2.6,
 	trunk: false
-}] : []).concat(HOUSE_SOLIDS), findNear = (x, z, r) => Math.hypot(FARHOUSE.x - x, FARHOUSE.z - z) < 15.5 + r || Math.hypot(HINT.x + 3 - x, HINT.z - z) < 5 + r || FINDS.some((f) => FREE[f.kind] && Math.hypot(f.x - x, f.z - z) < FREE[f.kind] + r);
-const FREE = {
+}] : []).concat(HOUSE_SOLIDS), findNear = (x, z, r) => Math.hypot(FARHOUSE.x - x, FARHOUSE.z - z) < 15.5 + r || Math.hypot(HINT.x + 3 - x, HINT.z - z) < 5 + r || FINDS.some((f) => FREE[f.kind] && Math.hypot(f.x - x, f.z - z) < FREE[f.kind] + r), FREE = {
 	hollow: 6,
 	ring: 5,
 	frogs: 5,
 	lamp: 2.5,
 	"nest whose birds fly up": 4.5,
-	"flower hollow full of moths": 6.5
+	"flower hollow full of moths": 6.5,
+	[HUM.kind]: 4
 };
+HUM.kind;
 // src/world/underwood/wide.js
 var wide_exports = /* @__PURE__ */ __exportAll({
 	BONES: () => BONES,
