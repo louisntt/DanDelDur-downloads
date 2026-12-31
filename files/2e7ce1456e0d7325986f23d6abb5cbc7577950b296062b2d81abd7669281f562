@@ -53143,7 +53143,52 @@ const NESTS = [
 		"pilfer",
 		x + Math.cos(i * 2.1 + x) * (1.2 + i * .5),
 		z + Math.sin(i * 2.1 + x) * (1.2 + i * .5)
-	]))
+	])),
+	[
+		"stumpback",
+		398,
+		-142
+	],
+	[
+		"stumpback",
+		533,
+		-79
+	],
+	[
+		"stumpback",
+		623,
+		-151
+	],
+	[
+		"stumpback",
+		731,
+		-169
+	],
+	[
+		"stumpback",
+		830,
+		-196
+	],
+	[
+		"veilmoth",
+		427,
+		-76.4
+	],
+	[
+		"veilmoth",
+		484.6,
+		-166.4
+	],
+	[
+		"veilmoth",
+		644.7,
+		-120.7
+	],
+	[
+		"veilmoth",
+		885.4,
+		-175.6
+	]
 ];
 const offRoad = (o) => o.x < 20 || roadGap(o.x, o.z) > 3 + o.s * 2;
 const GROVE = (() => {
@@ -53444,7 +53489,7 @@ function stepWood(d, dt) {
 	}
 	stepHouse(d, dt);
 	if (w.won) return;
-	const own_ = d.foes.filter((f) => f.hp > 0 && f.kind !== "hart" && !kindOf(d, f).grazer && !kindOf(d, f).thief && standing(d).some((h) => far(h, f) < 190));
+	const own_ = d.foes.filter((f) => f.hp > 0 && f.kind !== "hart" && !kindOf(d, f).grazer && !kindOf(d, f).thief && !kindOf(d, f).sleeper && !kindOf(d, f).flier && standing(d).some((h) => far(h, f) < 190));
 	if (hart?.hp > 0 && hart.mode !== "wait" && hart.mode !== "home") {
 		for (const h of d.heroes) {
 			const l = Math.hypot(h.x - POOL.x, h.z - POOL.z);
@@ -53616,6 +53661,14 @@ function cast(d, f, m, h) {
 			wait: i * .12
 		});
 	}
+	if (m.cast === "dust") put({
+		kind: "dust",
+		x: f.x + Math.sin(f.facing) * 1.5,
+		z: f.z + Math.cos(f.facing) * 1.5,
+		r: .6,
+		target: h.id,
+		ticks: 0
+	});
 	if (m.cast === "ring") put({
 		kind: "ring",
 		x: f.x,
@@ -53664,6 +53717,28 @@ function stepShots(d, dt) {
 				y: s.y,
 				z: s.z
 			});
+		} else if (s.kind === "dust") {
+			const h = d.heroes.find((o) => o.id === s.target && o.hp > 0), l = h ? Math.hypot(h.x - s.x, h.z - s.z) : 0;
+			if (l > .5) {
+				s.x += (h.x - s.x) / l * m.speed * dt;
+				s.z += (h.z - s.z) / l * m.speed * dt;
+			}
+			s.r = .6 + (m.radius - .6) * Math.min(1, s.t / m.form);
+			if (s.t > m.form + s.ticks * m.every) {
+				s.ticks++;
+				for (const o of standing(d)) if (!o.safe && Math.hypot(o.x - s.x, o.z - s.z) < s.r - .2 && o.y - d.land.height(s.x, s.z) < 2.2) {
+					o.hp = Math.max(Math.min(o.hp, 1), o.hp - m.damage);
+					d.events.push({
+						type: "sting",
+						who: "hero",
+						id: o.id,
+						by: s.by,
+						n: 7e5 + s.id * 20 + s.ticks,
+						damage: m.damage
+					});
+				}
+			}
+			if (s.t > m.life) s.done = true;
 		} else if (s.kind === "ring") {
 			s.r += m.speed * dt;
 			for (const o of standing(d)) if (!s.hits.includes(o.id) && Math.abs(Math.hypot(o.x - s.x, o.z - s.z) - s.r) < .45) {
@@ -54108,7 +54183,190 @@ function pinch(d, f, h) {
 		n: f.count
 	});
 }
+const beside = (f, o) => Math.abs(wrap(Math.atan2(o.x - f.x, o.z - f.z) - f.facing));
+function winded(d, f, secs) {
+	hurtStun(f, secs);
+	f.open = f.stuck = true;
+	f.rears = false;
+	f.plan = null;
+	f.taken = 0;
+	f.balance = f.balanceMax;
+	say(d, f, "winded");
+	d.events.push({
+		type: "stagger",
+		who: "foe",
+		id: f.id
+	});
+}
+function shell(d, f, K) {
+	for (const e of d.events) {
+		if (e.type !== "hit" || e.who !== "foe" || e.id !== f.id || e.shell || !e.damage) continue;
+		const h = d.heroes.find((o) => o.id === e.by);
+		if (!h) continue;
+		if (!(f.mode !== "wait" && !f.dozing && beside(f, h) < K.face)) {
+			const back = e.damage * (1 - K.shell);
+			f.hp = Math.min(f.max, f.hp + back);
+			e.damage -= back;
+			e.shell = true;
+		} else if (f.rears && e.heavy && !f.stuck) winded(d, f, K.stuck + .8);
+	}
+	f.dozing = f.mode === "wait";
+	f.rears = f.act?.name === "heave" && phase(f.act) === "wind" && f.act.t > f.act.m.wind * .35;
+}
+function doze(d, f, K, dt) {
+	let h = null, l = 1e400;
+	for (const o of standing(d)) {
+		const q = far(o, f);
+		if (q < l) {
+			l = q;
+			h = o;
+		}
+	}
+	[f.x, f.z] = f.home;
+	f.facing = f.home[2];
+	f.speed = f.vx = f.vz = 0;
+	const was = f.wary || 0;
+	f.wary = clamp(was + (l < K.wake && !sheltering(d, h) ? dt / K.patience : -dt * .4), 0, 1);
+	if (was < .15 && f.wary >= .15) say(d, f, "notice");
+	if (f.wary >= 1) {
+		f.wary = 0;
+		rouse(d, f, h);
+		getUp(d, f, h);
+	}
+}
+const getUp = (d, f) => {
+	f.awoke = true;
+	f.plan = null;
+	f.timer = .3;
+	begin(d, f, "rise", kindOf(d, f).moves);
+};
+const LOFTY = 1.3;
+function wings(d, f, K, dt) {
+	if (f.lit && f.hp > 0 && !f.open && d.events.some((e) => e.type === "hit" && e.who === "foe" && e.id === f.id && e.damage > 0)) tumble(d, f);
+	const a = f.act, go_ = f.mode === "shy" && f.goal, want = f.hp <= 0 || f.stun > 0 ? 0 : a?.name === "soar" ? a.t > a.m.up && a.t < a.m.down ? K.high : 0 : f.mode === "wait" ? K.perch : go_ ? Math.hypot(f.goal[0] - f.x, f.goal[1] - f.z) < 5 ? K.perch : K.high * .8 : f.mode === "home" ? K.perch : f.mode === "shy" ? .35 : 0;
+	f.lift = (f.lift || 0) + (want - (f.lift || 0)) * (1 - Math.exp(-(f.stun > 0 || f.hp <= 0 ? 9 : 4.5) * dt));
+	f.safe = f.lift > LOFTY;
+	f.lit = false;
+}
+function tumble(d, f) {
+	staggerFoe(d, f);
+	say(d, f, "tumble", {
+		x: f.x,
+		z: f.z
+	});
+}
+function trunkFor(d, f, from, least, most) {
+	let best = null, score = 1e400;
+	const seen = /* @__PURE__ */ new Set();
+	for (let r = 0; r <= most; r += 14) for (let i = 0; i < (r ? 10 : 1); i++) for (const s of solidsNear(d.land, f.x + Math.sin(i * .628) * r, f.z + Math.cos(i * .628) * r)) {
+		if (!s.trunk || seen.has(s)) continue;
+		seen.add(s);
+		const l = Math.hypot(s.x - f.x, s.z - f.z) - s.r;
+		if (l < least || l > most) continue;
+		const way = Math.atan2(f.x - s.x, f.z - s.z);
+		for (const t of [
+			0,
+			.7,
+			-.7,
+			1.4,
+			-1.4
+		]) {
+			const a = way + t, q = s.r + kindOf(d, f).girth + .05, x = s.x + Math.sin(a) * q, z = s.z + Math.cos(a) * q, bx = x + Math.sin(a) * 1.2, bz = z + Math.cos(a) * 1.2;
+			if (from && Math.hypot(x - from.x, z - from.z) < 15 || solidsNear(d.land, x, z).some((o) => o !== s && Math.hypot(o.x - bx, o.z - bz) < o.r + 1.3) || d.foes.some((o) => o !== f && o.kind === f.kind && Math.hypot(o.home[0] - x, o.home[1] - z) < 6)) continue;
+			if (l < score) {
+				score = l;
+				best = [
+					x,
+					z,
+					a + Math.PI
+				];
+			}
+			break;
+		}
+	}
+	return best;
+}
+function moth(d, f, K, dt) {
+	if (!f.perch) {
+		const p = trunkFor(d, f, null, -1, 28);
+		f.perch = true;
+		if (p) {
+			f.home = p;
+			[f.x, f.z, f.facing] = p;
+		}
+		f.lift = K.perch;
+	}
+	let h = null, l = 1e400;
+	for (const o of standing(d)) {
+		const q = far(o, f);
+		if (q < l && !sheltering(d, o)) {
+			l = q;
+			h = o;
+		}
+	}
+	const was = f.wary || 0, wide = K.wake + (K.dark - K.wake) * (d.wood?.dark || 0);
+	if (f.mode === "wait") {
+		f.speed = f.vx = f.vz = 0;
+		if (l > 130) return;
+		[f.x, f.z, f.facing] = f.home;
+		f.wary = clamp(was + (l < wide ? dt / 2 : -dt * .4), 0, 1);
+		if (was < .12 && f.wary >= .12) say(d, f, "notice");
+		if (l < Math.min(K.near, wide) && f.wary > .12) {
+			say(d, f, "startle");
+			f.mode = "shy";
+			f.wary = 0;
+			f.goal = null;
+			f.timer = K.doubt;
+		}
+		return;
+	}
+	if (f.goal) {
+		if (walkTo(d, f, f.goal[0], f.goal[1], K.run, dt, .7) || (f.timer -= dt) < 0) {
+			f.home = f.goal;
+			f.goal = null;
+			f.mode = "wait";
+			f.wary = 0;
+			f.hp = f.max;
+			say(d, f, "settle");
+		}
+		return;
+	}
+	if (!h) {
+		f.goal = f.home;
+		f.timer = 12;
+		return;
+	}
+	const aim = Math.atan2(h.x - f.x, h.z - f.z), comes = h.speed > 1.2 && Math.abs(wrap(aim + Math.PI - h.facing)) < .8, stays = l < K.close && (h.speed <= 1.2 || comes);
+	f.wary = clamp(was + (stays ? dt / K.patience : -dt * .5), 0, 1);
+	f.facing = towards(f.facing, aim, 5 * dt);
+	if (f.wary >= 1) {
+		f.wary = 0;
+		rouse(d, f, h);
+		return;
+	}
+	go(d, f, l < 5.6 ? -K.walk * 1.5 : 0, f.side * .5, dt, 3);
+	f.timer -= dt;
+	if (f.timer <= 0 && !stays || l > K.close * 2) {
+		const p = trunkFor(d, f, h, 9, K.look) || (l > 12 ? f.home : null);
+		if (p) {
+			f.goal = p;
+			f.timer = 14;
+		} else f.timer = 1.5;
+	}
+}
 const HABITS = {
+	veilmoth(d, f, h, near) {
+		if (attacking(d, f, h.id) > d.heroes.length) return null;
+		const r = d.rnd(), cloud = d.shots.some((s) => s.kind === "dust" && s.by === f.id);
+		if (near < 3 && r < .4 && f.last !== "soar") return "soar";
+		if (near < 4 && r < .72) return "gust";
+		return cloud || r < .6 || f.last === "dust" ? "swoop" : "dust";
+	},
+	stumpback(d, f, h, near) {
+		if (attacking(d, f, h.id) > d.heroes.length) return null;
+		if (beside(f, h) > 1.15 && near < 4.2) return "shrug";
+		return near < 4.1 && d.rnd() < .5 ? "bite" : "heave";
+	},
 	mosshide(d, f, h, near) {
 		if (attacking(d, f, h.id) > d.heroes.length) return null;
 		if (near < 3.6 && Math.abs(wrap(Math.atan2(h.x - f.x, h.z - f.z) - f.facing)) > 2) return "buck";
@@ -54144,6 +54402,9 @@ const HABITS = {
 	}
 };
 const START = {
+	heave: 4.8,
+	bite: 4,
+	shrug: 4.2,
 	gore: 3.1,
 	buck: 3.8,
 	snap: 2.1,
@@ -54152,18 +54413,35 @@ const START = {
 	toss: 3.9,
 	lunge: 6.4,
 	stamp: 7,
+	gust: 3.9,
+	dust: 7,
+	swoop: 7.5,
 	seeds: 11,
 	bloom: 4
 };
 function stepBeast(d, f, dt) {
 	const K = kindOf(d, f), M = K.moves;
+	if (K.flier) wings(d, f, K, dt);
 	if (f.hp <= 0) {
 		f.gone += dt;
 		f.speed = 0;
 		return;
 	}
-	f.safe = f.hidden;
+	if (!K.flier) f.safe = f.hidden;
 	f.age = (f.age || 0) + dt;
+	if (K.sleeper) {
+		shell(d, f, K);
+		if (f.mode === "wait" && !(f.stun > 0)) {
+			f.awoke = false;
+			doze(d, f, K, dt);
+			return;
+		}
+		if (f.mode === "think" && !f.awoke) {
+			f.stun = 0;
+			f.open = f.down = false;
+			getUp(d, f);
+		}
+	}
 	if (f.loot && f.hp < f.grip) {
 		letGo(d, f, true);
 		f.mode = "shy";
@@ -54180,13 +54458,17 @@ function stepBeast(d, f, dt) {
 		f.hidden = false;
 		if (f.down) slide(f, dt, K.huge ? 0 : 7);
 		if (f.stun <= 0) {
-			f.open = f.down = false;
+			f.open = f.down = f.stuck = false;
 			f.timer = .25 + d.rnd() * .4;
 			if (f.mode === "wait") f.mode = "think";
 		}
 		return;
 	}
 	f.balance = Math.min(f.balanceMax, f.balance + K.balanceRegen * dt);
+	if (K.flier && (f.mode === "wait" || f.mode === "shy")) {
+		moth(d, f, K, dt);
+		return;
+	}
 	if (K.thief && !f.act) {
 		pilfer(d, f, K, dt);
 		return;
@@ -54220,12 +54502,12 @@ function stepBeast(d, f, dt) {
 	}
 	if (!h || far(f, h) > K.leash && !f.act) {
 		f.act = null;
-		f.mode = d.wood?.dark > .5 && !K.huge && !K.grazer ? "roam" : "home";
+		f.mode = d.wood?.dark > .5 && !K.huge && !K.grazer && !K.sleeper && !K.flier ? "roam" : "home";
 		f.target = null;
 		f.goal = null;
 	}
 	if (f.mode === "home") {
-		if (h && !K.grazer && far(f, h) < K.wake) {
+		if (h && !K.grazer && !K.flier && far(f, h) < K.wake * (K.sleeper ? .7 : 1)) {
 			f.mode = "think";
 			return;
 		}
@@ -54235,6 +54517,12 @@ function stepBeast(d, f, dt) {
 			f.hp = f.max;
 			f.balance = f.balanceMax;
 			f.fury = f.turned = false;
+			if (K.sleeper) f.home = [
+				f.x,
+				f.z,
+				f.facing
+			];
+			if (K.flier) say(d, f, "settle");
 		}
 		return;
 	}
@@ -54270,11 +54558,22 @@ function stepBeast(d, f, dt) {
 			}
 			return;
 		}
+		if (a.name === "soar") {
+			a.t += dt;
+			f.facing = towards(f.facing, aim, 5 * dt);
+			if (a.t > m.up) go(d, f, near < 6.5 ? -K.run * .8 : 0, f.side * K.walk, dt, 4);
+			if (a.t >= m.time) {
+				f.act = null;
+				f.last = "soar";
+				f.timer = .3 + d.rnd() * .5;
+			}
+			return;
+		}
 		if (m.wind === void 0) {
 			if (dash(f, dt)) f.act = null;
 			return;
 		}
-		const left = m.wind - a.t, turn = K.huge ? 2.6 : 5;
+		const left = m.wind - a.t, turn = K.turn ?? (K.huge ? 2.6 : 5);
 		if (left > .16 && !m.back) f.facing = towards(f.facing, aim, (left > .35 ? turn : turn * .5) * dt);
 		if (m.cry && a.t < m.cry && a.t + dt >= m.cry) {
 			say(d, f, "howl");
@@ -54302,6 +54601,18 @@ function stepBeast(d, f, dt) {
 			z: f.z + Math.cos(f.facing) * 60
 		} : h, d.heroes, dt);
 		f.facing = way;
+		if (m.eyes) f.lit = a.t > m.eyes && a.t < m.wind + .1;
+		if (m.shove) {
+			for (const v of d.events.slice(first)) if (v.type === "hit" && v.who === "hero" && v.by === f.id && !v.braced) {
+				const o = d.heroes.find((q) => q.id === v.id);
+				if (o?.hp > 0) {
+					hurtStun(o, m.shove);
+					o.stunMax -= .15;
+					o.angle = Math.atan2(o.x - f.x, o.z - f.z);
+					o.shoved = true;
+				}
+			}
+		}
 		if (m.steal && f.act === a) {
 			const got = d.events.slice(first).find((v) => v.type === "hit" && v.who === "hero" && v.by === f.id && !v.braced), who = got && d.heroes.find((o) => o.id === got.id);
 			if (who) {
@@ -54328,7 +54639,24 @@ function stepBeast(d, f, dt) {
 				if (f.balance <= 0) staggerFoe(d, f);
 			}
 		}
+		if (a.name === "heave" && f.act === a) {
+			if (d.events.slice(first).some((v) => v.by === f.id && [
+				"hit",
+				"block",
+				"break",
+				"ward",
+				"parry"
+			].includes(v.type))) a.landed = true;
+			if (phase(a) === "rest" && !a.landed) {
+				winded(d, f, K.stuck);
+				return;
+			}
+		}
 		if (m.through && f.act === a && phase(a) === "hit" && (f.bumped && solidsNear(d.land, f.x, f.z).some((s) => s.trunk && Math.hypot(s.x - f.x, s.z - f.z) < s.r + K.girth + .4) || K.nose && solidsNear(d.land, f.x, f.z).some((s) => s.trunk && Math.hypot(s.x - f.x - Math.sin(f.facing) * K.nose, s.z - f.z - Math.cos(f.facing) * K.nose) < s.r + .25))) {
+			if (K.flier) {
+				tumble(d, f);
+				return;
+			}
 			f.balance = 0;
 			staggerFoe(d, f);
 			say(d, f, "wreck", {
@@ -54377,7 +54705,7 @@ function stepBeast(d, f, dt) {
 			return;
 		}
 	}
-	f.facing = towards(f.facing, aim, (K.huge ? 2.8 : 6) * dt);
+	f.facing = towards(f.facing, aim, (K.turn ?? (K.huge ? 2.8 : 6)) * dt);
 	f.timer -= dt;
 	if (!f.plan && f.timer <= 0) {
 		turnOn(d);
@@ -55127,7 +55455,7 @@ function dash(b, dt, foe) {
 }
 function stepHero(d, h, input, dt) {
 	const D = own(d, h), M = D.moves, f = d.foe, C = creed(d, h);
-	h.safe = false;
+	h.safe = !!h.carried;
 	h.threat *= 1 - .06 * dt;
 	h.wakeCool = Math.max(0, h.wakeCool - dt);
 	h.edge = Math.max(0, h.edge - dt);
