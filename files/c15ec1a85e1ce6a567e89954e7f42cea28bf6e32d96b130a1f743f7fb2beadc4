@@ -50819,6 +50819,22 @@ const body = (who, x, z, facing, hp) => ({
 	vz: 0
 });
 const CALLINGS = ["blade", "oath"];
+const FORMS_OF = {
+	blade: [
+		"mirror",
+		"reap",
+		"ward"
+	],
+	oath: [
+		"ram",
+		"retort",
+		"haven"
+	]
+};
+function setForm(d, id, form) {
+	const h = d.heroes.find((o) => o.id === id);
+	if (h) h.form = FORMS_OF[h.calling].includes(form) ? form : null;
+}
 const newHero = (data, id, x, z, calling) => Object.assign(body("hero", x, z, Math.PI, data.hero.hp), {
 	id,
 	vy: 0,
@@ -50834,6 +50850,17 @@ const newHero = (data, id, x, z, calling) => Object.assign(body("hero", x, z, Ma
 	wreathCool: 0,
 	surge: 0,
 	tempest: null,
+	form: null,
+	copy: null,
+	reap: null,
+	trail: null,
+	lesson: null,
+	graveCool: 0,
+	ram: null,
+	retort: null,
+	haven: null,
+	bell: null,
+	bellCool: 0,
 	wardCool: 0,
 	wardMax: 1,
 	sworn: null,
@@ -50939,9 +50966,24 @@ function leave(d, id) {
 }
 const standing = (d) => d.heroes.filter((h) => h.hp > 0), nearest = (d) => standing(d).reduce((a, h) => !a || far(d.foe, h) < far(d.foe, a) ? h : a, null);
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-const quarry = (d) => d.heroes.find((h) => h.id === d.foe.target && h.hp > 0) || nearest(d);
+const prey = (d) => d.heroes.find((h) => h.id === d.foe.target && h.hp > 0) || nearest(d);
+const lured = (d, h) => h?.copy && h.copy.t < d.data.hero.moves.wake.mirror.lure ? h.copy : null;
+const quarry = (d) => {
+	const h = prey(d);
+	return lured(d, h) || h;
+};
+const offLine = (b, l) => {
+	const x = l.x1 - l.x0, z = l.z1 - l.z0, k = clamp(((b.x - l.x0) * x + (b.z - l.z0) * z) / (x * x + z * z || 1), 0, 1);
+	return Math.hypot(b.x - l.x0 - x * k, b.z - l.z0 - z * k);
+};
+const hallowed = (d, b) => d.heroes.some((h) => h.haven?.set && Math.hypot(b.x - h.haven.x, b.z - h.haven.z) < d.data.hero.moves.charge.haven.radius);
+const sheltered = (d, b) => d.heroes.find((h) => h.trail && h.trail.t > .15 && offLine(b, h.trail) < d.data.hero.moves.wake.ward.wide);
 function turnOn(d) {
-	const all = standing(d);
+	const all = standing(d), sworn = d.foe.taunted > 0 && all.find((h) => h.id === d.foe.taunt);
+	if (sworn) {
+		d.foe.target = sworn.id;
+		return;
+	}
 	if (all.length < 2) {
 		d.foe.target = all[0]?.id ?? null;
 		return;
@@ -50972,7 +51014,20 @@ const packAct = (a) => {
 	...b.wreath && { wreath: { ...b.wreath } },
 	...b.tempest && { tempest: { ...b.tempest } },
 	...b.sworn && { sworn: { ...b.sworn } },
-	...b.wall && { wall: { ...b.wall } }
+	...b.wall && { wall: { ...b.wall } },
+	...b.reap && { reap: { ...b.reap } },
+	...b.trail && { trail: { ...b.trail } },
+	...b.lesson && { lesson: { ...b.lesson } },
+	...Object.fromEntries([
+		"ram",
+		"retort",
+		"haven",
+		"bell"
+	].filter((k) => b[k]).map((k) => [k, { ...b[k] }])),
+	...b.copy && { copy: {
+		...b.copy,
+		act: b.copy.act && packAct(b.copy.act)
+	} }
 });
 const KEEP = [
 	"tick",
@@ -51104,6 +51159,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 	});
 	if (to.hp <= 0) return;
 	if (to.safe) {
+		if (to.act?.name === "wake") to.act.slipped = true;
 		say("evade");
 		return;
 	}
@@ -51178,6 +51234,20 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			from.balance -= W.turnBalance;
 			if (from.balance <= 0) staggerFoe(d);
 		}
+	} else if (heroHit && to.retort && from === d.foe) {
+		const V = D.hero.moves.charge.retort, C = creed(d, to);
+		to.retort = null;
+		from.hp = Math.max(1, from.hp - m.damage * V.back);
+		if (C.force) to.force = Math.min(C.force.max, to.force + V.force);
+		say("repaid", { damage: m.damage * V.back });
+		if (!from.act?.m.roar) {
+			from.balance -= V.balance;
+			if (from.balance <= 0) staggerFoe(d);
+			else {
+				hurtStun(from, V.stun);
+				from.open = false;
+			}
+		}
 	} else if (heroHit && to.sworn) {
 		const g = d.heroes.find((o) => o.id === to.sworn.by), V = D.hero.moves.ward;
 		to.sworn = null;
@@ -51189,6 +51259,13 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		say("caught", { name: g?.id });
 		from.balance -= V.balance;
 		if (from.balance <= 0) staggerFoe(d);
+	} else if (heroHit && sheltered(d, to)) {
+		const V = D.hero.moves.wake.ward, damage = m.damage * V.through;
+		to.hp -= damage;
+		d.panic = 0;
+		say("shelter", { damage });
+		from.balance -= V.wear;
+		if (from.balance <= 0) staggerFoe(d);
 	} else if (heroHit && to.act?.m.brace && phase(to.act) !== "rest" && !m.heavy && !m.launch) {
 		const damage = m.damage * (creed(d, to).steady ?? 1);
 		to.hp -= damage;
@@ -51199,7 +51276,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		});
 	} else if (heroHit) {
 		to.hp -= m.damage;
-		if (m.launch) floor(to, from, 1.4);
+		if (m.launch && !hallowed(d, to)) floor(to, from, 1.4);
 		else hurtStun(to, m.heavy ? .55 : .32);
 		d.panic = 0;
 		say("hit", {
@@ -51231,7 +51308,8 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			heavy: !!m.heavy || open,
 			damage,
 			name: tag === from.act?.n ? from.act?.name : void 0,
-			...m.soft && { soft: true }
+			...m.soft && { soft: true },
+			...m.dart && { dart: m.dart }
 		});
 		if (from.act?.name === "verdict" && open) {
 			floor(to, from, 1.7);
@@ -51255,7 +51333,8 @@ function stepFallen(d, h, dt) {
 	const near = standing(d).filter((o) => far(o, h) < d.data.hero.helpNear && o.stun <= 0).length;
 	h.speed = h.vx = h.vz = 0;
 	h.safe = true;
-	h.help = near ? h.help + near * dt / d.data.hero.helpTime : Math.max(0, h.help - dt * .25);
+	if (hallowed(d, h)) h.help += dt * d.data.hero.moves.charge.haven.help;
+	h.help = near || hallowed(d, h) ? h.help + near * dt / d.data.hero.helpTime : Math.max(0, h.help - dt * .25);
 	if (h.help < 1) return;
 	Object.assign(h, {
 		hp: d.data.hero.helpHp,
@@ -51340,6 +51419,8 @@ function stepHero(d, h, input, dt) {
 	h.lunge = Math.max(0, h.lunge - dt);
 	h.wardCool = Math.max(0, h.wardCool - dt);
 	h.wreathCool = Math.max(0, h.wreathCool - dt);
+	h.graveCool = Math.max(0, h.graveCool - dt);
+	h.bellCool = Math.max(0, h.bellCool - dt);
 	if (C.surge && !h.tempest && !h.wall && f.mode !== "wait" && f.hp > 0) h.surge = Math.min(100, h.surge + C.surge.grow * dt);
 	if (C.ring && !h.wreath && !h.tempest && f.mode !== "wait" && f.hp > 0) h.ring = Math.min(C.ring.max, h.ring + C.ring.grow * dt);
 	if (input.press) h.buffer = {
@@ -51417,8 +51498,32 @@ function stepHero(d, h, input, dt) {
 						to = o;
 					}
 				}
+				const form = m[h.form] ? h.form : null, a = f.act, soon = a && a.m.hit && phase(a) !== "rest" && a.m.wind - a.t < .55 && far(h, f) < a.m.reach + 1.6, sin = Math.sin(way), cos = Math.cos(way);
+				h.casts = (h.casts || 0) + 1;
+				h.lesson = {
+					n: h.casts,
+					t: 0,
+					x0: h.x,
+					z0: h.z,
+					x1: h.x + sin * m.distance,
+					z1: h.z + cos * m.distance,
+					slipped: !!soon,
+					hurt: h.hp < h.max * .35,
+					away: far(h, f)
+				};
+				if (form === "retort") h.retort = {
+					n: h.casts,
+					t: 0
+				};
+				if (form === "haven") h.haven = {
+					n: h.casts,
+					t: 0,
+					x: h.x,
+					z: h.z,
+					set: false
+				};
 				spend(m);
-				h.wakeCool = m.cooldown;
+				h.wakeCool = m[form]?.cooldown ?? m.cooldown;
 				begin(d, h, "charge", M, to ? Math.atan2(to.x - h.x, to.z - h.z) : way);
 				h.facing = h.act.angle;
 				if (to) {
@@ -51471,6 +51576,19 @@ function stepHero(d, h, input, dt) {
 					by: h.id,
 					n: h.casts
 				});
+			}
+		} else if (key === "bell" && C.ward) {
+			if (h.bellCool <= 0 && fighting && !h.bell && far(h, f) < M.bell.within && (!h.act || ph === "rest")) {
+				spend(M.bell);
+				h.bellCool = M.bell.cooldown;
+				begin(d, h, "bell", M);
+				h.facing = aim;
+				h.casts = (h.casts || 0) + 1;
+				h.bell = {
+					n: h.casts,
+					t: -M.bell.wind,
+					tolls: 0
+				};
 			}
 		} else if (key === "ultimate" && C.ward) {
 			if (upright(h.wall)) {
@@ -51528,7 +51646,7 @@ function stepHero(d, h, input, dt) {
 					z: h.z,
 					angle: aim,
 					t: 0,
-					strike: m.first + i * m.gap + far(h, f) / m.speed,
+					strike: m.first + i * m.gap + (i === n - 1 ? m.hold : 0) + far(h, f) / m.speed,
 					done: false,
 					fly: i + 1,
 					of: n
@@ -51541,20 +51659,69 @@ function stepHero(d, h, input, dt) {
 				h.act.power = h.force / C.force.max;
 				h.force = 0;
 			}
+		} else if (key === "grave" && C.ring) {
+			if (h.graveCool <= 0 && fighting && !h.tempest && far(h, f) < M.grave.within && (!h.act || ph === "rest")) {
+				spend(M.grave);
+				h.graveCool = M.grave.cooldown;
+				begin(d, h, "grave", M);
+				h.facing = aim;
+				h.lunge = h.answer = 0;
+			}
 		} else if (key === "wake" && h.wakeCool <= 0) {
-			spend(M.wake);
-			h.wakeCool = M.wake.cooldown;
+			const m = M.wake, form = m[h.form] ? h.form : null, sin = Math.sin(angle), cos = Math.cos(angle), line = () => ({
+				n: h.casts,
+				t: 0,
+				x0: h.x,
+				z0: h.z,
+				x1: h.x + sin * m.distance,
+				z1: h.z + cos * m.distance
+			});
+			spend(m);
+			h.wakeCool = m[form]?.cooldown ?? m.cooldown;
 			begin(d, h, "wake", M, angle);
-			for (let i = 0; i < M.wake.blades; i++) {
-				const far = (i + .6) / M.wake.blades * M.wake.distance;
+			h.casts = (h.casts || 0) + 1;
+			const a = f.act, soon = a && a.m.hit && phase(a) !== "rest" && a.m.wind - a.t < .55 && far(h, f) < a.m.reach + 1.6;
+			h.lesson = {
+				...line(),
+				slipped: !!soon,
+				hurt: h.hp < h.max * .35,
+				away: far(h, f)
+			};
+			if (form === "mirror") h.copy = {
+				id: h.id + "*",
+				who: "copy",
+				n: h.casts,
+				t: 0,
+				x: h.x,
+				z: h.z,
+				y: h.y,
+				facing: fighting ? aim : h.facing,
+				hp: 1,
+				max: 1,
+				stun: 0,
+				speed: 0,
+				stride: 0,
+				vx: 0,
+				vz: 0,
+				act: null,
+				hits: 0
+			};
+			if (form === "reap") h.reap = {
+				...line(),
+				caught: false,
+				done: false
+			};
+			if (form === "ward") h.trail = line();
+			if (!form || form === "mirror") for (let i = 0; i < m.blades; i++) {
+				const far = (i + .6) / m.blades * m.distance;
 				d.blades.push({
 					by: h.id,
 					n: h.count * 10 + i,
-					x: h.x + Math.sin(angle) * far,
-					z: h.z + Math.cos(angle) * far,
+					x: h.x + sin * far,
+					z: h.z + cos * far,
 					angle,
 					t: -i * .035,
-					strike: M.wake.delay + i * M.wake.gap,
+					strike: m.delay + i * m.gap,
 					done: false
 				});
 			}
@@ -51591,8 +51758,23 @@ function stepHero(d, h, input, dt) {
 			}
 			if (a.name === "charge" && !a.done && fighting && far(h, f) < a.m.reach && Math.abs(wrap(aim - a.angle)) < 1.2) {
 				a.done = true;
-				land(d, h, f, a.m);
-				if (!a.friend) {
+				const ram = h.form === "ram" && !a.friend && f.hp > 0;
+				land(d, h, f, ram ? {
+					...a.m,
+					floor: 0
+				} : a.m);
+				if (ram && f.hp > 0) {
+					const angle = a.angle;
+					h.ram = {
+						n: h.casts,
+						t: 0,
+						x0: h.x,
+						z0: h.z,
+						angle
+					};
+					begin(d, h, "drive", M);
+					h.facing = angle;
+				} else if (!a.friend) {
 					h.act = null;
 					h.safe = false;
 					h.lunge = .25;
@@ -51748,6 +51930,18 @@ function stepFoe(d, dt) {
 		const before = phase(a), over = swing(d, f, h, d.heroes, dt), H = d.data.hero.moves.dodge;
 		if (before === "wind" && a.t >= a.m.wind && a.m.hit) {
 			for (const o of d.heroes) if (o.act?.name === "dodge" && o.act.t <= H.perfect && far(f, o) < a.m.reach + 1.4) perfect(d, o);
+		}
+		if (before === "wind" && a.t >= a.m.wind && a.m.hit && h.who === "copy" && far(f, h) < a.m.reach + .4) {
+			d.events.push({
+				type: "mirrored",
+				who: "foe",
+				id: "foe",
+				n: a.n,
+				x: h.x,
+				z: h.z
+			});
+			f.balance -= d.data.hero.moves.wake.mirror.wear;
+			if (f.balance <= 0) staggerFoe(d);
 		}
 		if (over) {
 			if (f.act === a) {
@@ -51939,12 +52133,234 @@ function stepSwords(d, h, dt) {
 	}
 	if (s.t >= S.end) h.tempest = null;
 }
+function stepWake(d, h, dt) {
+	const f = d.foe, M = d.data.hero.moves, W = M.wake, on = f.hp > 0 && f.mode !== "wait", dashing = h.act?.name === "wake" || h.act?.name === "charge", say = (type, n, more) => d.events.push({
+		type,
+		who: "hero",
+		id: h.id,
+		n,
+		...more
+	});
+	const cut = (m, n, x, z) => {
+		const g = f.blocking;
+		f.blocking = false;
+		land(d, h, f, m, x, z, n);
+		f.blocking = g && f.stun <= 0;
+	};
+	const L = h.lesson;
+	if (L) {
+		if (h.stun > 0 || h.hp <= 0) h.lesson = null;
+		else if (dashing) {
+			if (h.act.slipped) L.slipped = true;
+		} else {
+			h.lesson = null;
+			L.x1 = h.x;
+			L.z1 = h.z;
+			const saved = d.heroes.some((o) => o !== h && far(o, h) < 2.8 && o.hp < o.max * .5);
+			const own = FORMS_OF[h.calling], kind = !on ? null : saved ? own[2] : L.slipped ? own[0 + (h.calling === "oath")] : L.hurt && far(h, f) > L.away + 1.2 ? own[2] : offLine(f, L) < 1.7 ? own[1 - (h.calling === "oath")] : null;
+			if (kind) say("lesson", L.n, { name: kind });
+		}
+	}
+	const c = h.copy;
+	if (c) {
+		const m = W.mirror;
+		c.t += dt;
+		if (h.hp <= 0 || !on || c.t >= m.time && !c.act) {
+			h.copy = null;
+			say("fade", c.n, {
+				x: c.x,
+				z: c.z
+			});
+		} else if (c.t > .3) {
+			const dx = f.x - c.x, dz = f.z - c.z, near = Math.hypot(dx, dz) || 1e-6, aim = Math.atan2(dx, dz), a = c.act;
+			c.facing = towards(c.facing, aim, 11 * dt);
+			let go = 0;
+			if (a) {
+				a.t += dt;
+				go = phase(a) === "wind" && near > 1.4 ? Math.min(a.m.step / a.m.wind, (near - 1.3) / dt) : 0;
+				if (!a.done && a.t >= a.m.wind) {
+					a.done = true;
+					if (near < a.m.reach + .4) cut({
+						damage: a.m.damage * m.share,
+						balance: a.m.balance * m.share,
+						soft: true
+					}, 4e5 + c.n * 100 + a.n, c.x, c.z);
+				}
+				if (a.t >= a.m.wind + a.m.hit + a.m.rest * .45) c.act = null;
+			} else if (near < 2.5) {
+				const name = "light" + (c.hits % 5 + 1);
+				c.hits++;
+				c.act = {
+					name,
+					m: M[name],
+					t: 0,
+					done: false,
+					n: c.hits
+				};
+			} else go = m.pace;
+			c.speed += (go - c.speed) * (1 - Math.exp(-10 * dt));
+			c.vx = Math.sin(aim) * c.speed;
+			c.vz = Math.cos(aim) * c.speed;
+			if (near > 1.25) {
+				c.x += c.vx * dt;
+				c.z += c.vz * dt;
+			}
+			c.stride += c.speed * dt * 2.35;
+			c.y = d.land.height(c.x, c.z);
+		}
+	}
+	const r = h.reap;
+	if (r) {
+		const m = W.reap;
+		r.t += dt;
+		if (dashing) {
+			r.x1 = h.x;
+			r.z1 = h.z;
+		}
+		const gx = r.x0 + (r.x1 - r.x0) * .62, gz = r.z0 + (r.z1 - r.z0) * .62;
+		if (h.hp <= 0) h.reap = null;
+		else {
+			if (!r.tried && r.t >= m.pull) {
+				r.tried = true;
+				if (on && offLine(f, r) < m.wide && !f.act?.m.roar && !f.down) {
+					r.caught = true;
+					if (!f.act || phase(f.act) !== "hit") {
+						if (!(f.stun > 0 && f.open)) hurtStun(f, m.hold);
+					}
+				}
+				say("net", r.n, {
+					x: gx,
+					z: gz,
+					caught: r.caught
+				});
+			}
+			if (r.caught && !r.done && on) {
+				const k = 1 - Math.exp(-9 * dt);
+				f.x += (gx - f.x) * k;
+				f.z += (gz - f.z) * k;
+			}
+			if (!r.done && r.t >= m.close) {
+				r.done = true;
+				say("reaped", r.n, {
+					x: gx,
+					z: gz,
+					caught: r.caught
+				});
+				if (on && Math.hypot(f.x - gx, f.z - gz) < m.radius) cut({
+					damage: m.damage,
+					balance: m.balance,
+					heavy: true,
+					stun: m.stun
+				}, 5e5 + r.n, gx, gz);
+			}
+			if (r.t >= m.end) h.reap = null;
+		}
+	}
+	const t = h.trail;
+	if (t) {
+		t.t += dt;
+		if (dashing) {
+			t.x1 = h.x;
+			t.z1 = h.z;
+		}
+		if (t.t >= W.ward.time || h.hp <= 0) h.trail = null;
+	}
+}
 function stepOaths(d, h, dt) {
 	const M = d.data.hero.moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
 	if (h.sworn) {
 		const g = d.heroes.find((o) => o.id === h.sworn.by);
 		h.sworn.t += dt;
 		if (h.sworn.t >= M.ward.time || h.hp <= 0 || !on || !g || g.hp <= 0) h.sworn = null;
+	}
+	const say = (type, n, more) => d.events.push({
+		type,
+		who: "hero",
+		id: h.id,
+		n,
+		...more
+	}), r = h.ram;
+	if (r) {
+		r.t += dt;
+		const a = h.act;
+		if (a?.name !== "drive" || h.hp <= 0) h.ram = null;
+		else if (phase(a) === "wind") {
+			const s = Math.sin(r.angle), c = Math.cos(r.angle), v = M.drive.pace * dt;
+			h.x += s * v;
+			h.z += c * v;
+			h.facing = r.angle;
+			if (on && !f.act?.m.roar && far(h, f) < 2.6) {
+				const k = 1 - Math.exp(-22 * dt);
+				f.x += (h.x + s * 1.15 - f.x) * k;
+				f.z += (h.z + c * 1.15 - f.z) * k;
+				if (!(f.stun > 0 && f.open)) {
+					hurtStun(f, .25);
+					f.open = false;
+				}
+			}
+		}
+	}
+	if (h.retort) {
+		h.retort.t += dt;
+		if (h.retort.t >= M.charge.retort.time || h.hp <= 0 || !on) h.retort = null;
+	}
+	const v = h.haven, H = M.charge.haven;
+	if (v) {
+		if (!v.set) {
+			v.x = h.x;
+			v.z = h.z;
+			if (h.act?.name !== "charge") {
+				v.set = true;
+				v.t = 0;
+				say("hallow", v.n, {
+					x: v.x,
+					z: v.z
+				});
+			}
+		} else {
+			v.t += dt;
+			for (const o of d.heroes) if (o.hp > 0 && Math.hypot(o.x - v.x, o.z - v.z) < H.radius) {
+				o.hp = Math.min(o.max, o.hp + H.heal * dt);
+				o.stamina = Math.min(d.data.hero.stamina, o.stamina + H.breath * dt);
+			}
+			if (v.t >= H.time) h.haven = null;
+		}
+	}
+	const b = h.bell, B = M.bell;
+	if (b) {
+		b.t += dt;
+		if (h.hp <= 0 || !on || b.t < 0 && h.act?.name !== "bell") h.bell = null;
+		else {
+			if (b.tolls < B.tolls.length && b.t >= b.tolls * B.gap) {
+				const T = B.tolls[b.tolls++], last = b.tolls === B.tolls.length, C = creed(d, h);
+				say("toll", b.n * 10 + b.tolls, {
+					x: h.x,
+					z: h.z,
+					k: b.tolls,
+					reach: T.reach,
+					last
+				});
+				if (C.force) h.force = Math.min(C.force.max, h.force + B.force);
+				if (b.tolls === 1) {
+					f.taunt = f.target = h.id;
+					f.taunted = B.taunt;
+				}
+				if (far(h, f) < T.reach) {
+					const g = f.blocking;
+					f.blocking = false;
+					land(d, h, f, {
+						damage: T.damage,
+						balance: T.balance,
+						...last ? {
+							heavy: true,
+							stun: B.stun
+						} : { soft: true }
+					}, h.x, h.z, 6e5 + b.n * 10 + b.tolls);
+					f.blocking = g && f.stun <= 0;
+				}
+			}
+			if (b.t >= B.time) h.bell = null;
+		}
 	}
 	const w = h.wall, W = M.wall;
 	if (!w) return;
@@ -52026,6 +52442,7 @@ function stepAll(d, inputs, dt = TICK) {
 		}, dt);
 		else if (!d.over) stepFallen(d, h, dt);
 	}
+	if (d.foe.taunted > 0) d.foe.taunted -= dt;
 	d.slow = Math.max(0, d.slow - dt);
 	if (d.foe.hp > 0) stepFoe(d, d.slow > 0 ? dt * d.data.duellist.slowRate : dt);
 	const f = d.foe, W = d.data.hero.moves.wake;
@@ -52043,22 +52460,38 @@ function stepAll(d, inputs, dt = TICK) {
 			id: b.by,
 			n: b.n,
 			x: b.x,
-			z: b.z
+			z: b.z,
+			...b.fly && {
+				fly: b.fly,
+				of: b.of
+			}
 		});
 		const h = d.heroes.find((o) => o.id === b.by);
 		if (h && f.hp > 0 && f.mode !== "wait" && Math.hypot(f.x - b.x, f.z - b.z) < W.radius) {
 			const g = f.blocking;
 			f.blocking = false;
 			const m = b.fly ? d.data.hero.moves.volley : W;
-			land(d, h, f, {
+			const last = b.fly === b.of;
+			land(d, h, f, !b.fly ? {
 				damage: m.damage,
 				balance: m.balance
+			} : last ? {
+				damage: m.last,
+				balance: m.lastBalance,
+				heavy: true,
+				stun: m.lastStun,
+				dart: 2
+			} : {
+				damage: m.damage,
+				balance: m.balance,
+				dart: 1
 			}, b.fly ? h.x : b.x, b.fly ? h.z : b.z, b.n);
 			f.blocking = g && f.stun <= 0;
 		}
 	}
 	for (const h of d.heroes) if (h.wreath || h.tempest) stepSwords(d, h, dt);
-	for (const h of d.heroes) if (h.sworn || h.wall) stepOaths(d, h, dt);
+	for (const h of d.heroes) if (h.sworn || h.wall || h.ram || h.retort || h.haven || h.bell) stepOaths(d, h, dt);
+	for (const h of d.heroes) if (h.lesson || h.copy || h.reap || h.trail) stepWake(d, h, dt);
 	d.blades = d.blades.filter((b) => b.t < b.strike + .45);
 	const part = (a, b, room, share) => {
 		const l = far(a, b) || 1e-6;
@@ -52094,7 +52527,9 @@ const PRESSES = [
 	"slam",
 	"second",
 	"ultimate",
-	"jump"
+	"jump",
+	"grave",
+	"bell"
 ];
 const unit = (v) => Number.isFinite(v) ? Math.max(-1, Math.min(1, Math.round(v * 100) / 100)) : 0;
 function readOrders(a) {
@@ -52118,6 +52553,7 @@ const cleanName = (n) => String(n ?? "").replace(/[^\p{L}\p{N} '_-]/gu, "").trim
 const trim = (v) => typeof v === "number" ? Number.isInteger(v) ? v : Math.round(v * 1e4) / 1e4 : Array.isArray(v) ? v.map(trim) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, trim(x)])) : v;
 const cleanLine = (t) => typeof t === "string" ? t.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 160) : "";
 // src/net/host.js
+const known = (form) => Object.values(FORMS_OF).flat().includes(form) ? form : null;
 function newHost(data, { solids = [], seed = 1 } = {}) {
 	let duel = null, round = 0;
 	const people = /* @__PURE__ */ new Map();
@@ -52130,6 +52566,7 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			calling: people.get(ids[0]).calling
 		});
 		for (const id of ids.slice(1)) join(duel, id, people.get(id).calling);
+		for (const id of ids) setForm(duel, id, people.get(id).form);
 		if (round) for (const h of duel.heroes) h.z -= 1;
 		round++;
 	};
@@ -52150,7 +52587,7 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			return people.size >= 5;
 		},
 		cast,
-		enter(id, name, calling) {
+		enter(id, name, calling, form) {
 			if (people.has(id) || people.size >= 5) return false;
 			const used = [...people.values()].map((p) => p.look);
 			let look = 0;
@@ -52158,15 +52595,24 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			people.set(id, {
 				name: cleanName(name),
 				calling: CALLINGS.includes(calling) ? calling : "blade",
+				form: known(form),
 				look,
 				wait: /* @__PURE__ */ new Map(),
 				lead: [],
 				late: null,
 				quiet: 0
 			});
-			if (duel) join(duel, id, people.get(id).calling);
-			else begin();
+			if (duel) {
+				join(duel, id, people.get(id).calling);
+				setForm(duel, id, people.get(id).form);
+			} else begin();
 			return true;
+		},
+		form(id, form) {
+			const p = people.get(id);
+			if (!p) return;
+			p.form = known(form);
+			if (duel) setForm(duel, id, p.form);
 		},
 		exit(id) {
 			if (!people.delete(id)) return;
@@ -52305,7 +52751,7 @@ var Clearing = class extends Room {
 	seatReservationTimeout = 60;
 	maxMessagesPerSecond = 200;
 	onCreate(options) {
-		if (options?.version !== 7 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (options?.version !== 9 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
 		this.host = newHost(DATA, {
 			solids: SOLIDS,
 			seed: Math.floor(Math.random() * 1e9)
@@ -52335,6 +52781,7 @@ var Clearing = class extends Room {
 			else return;
 			this.broadcast("pins", [...this.pins]);
 		});
+		this.onMessage("form", (client, f) => this.host.form(client.sessionId, f));
 		this.onMessage("ping", (client, n) => client.send("pong", Number(n) || 0));
 		this.setSimulationInterval(() => {
 			const now = performance.now();
@@ -52348,8 +52795,8 @@ var Clearing = class extends Room {
 		}, 1e3 / 120);
 	}
 	onJoin(client, options) {
-		if (options?.version !== 7) throw new ServerError(400, "This page is out of date. Reload it.");
-		if (!this.host.enter(client.sessionId, options?.name, options?.calling)) throw new ServerError(403, "This party is full.");
+		if (options?.version !== 9) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (!this.host.enter(client.sessionId, options?.name, options?.calling, options?.form)) throw new ServerError(403, "This party is full.");
 		this.broadcast("company", this.host.cast());
 		client.send("pins", [...this.pins]);
 	}
@@ -52384,7 +52831,7 @@ async function hand(req, res) {
 			"content-type": TYPES[".json"],
 			"cache-control": "no-store"
 		}).end(JSON.stringify({
-			version: 7,
+			version: 9,
 			most: 5,
 			url: share.url
 		}));
