@@ -50725,7 +50725,42 @@ var WebSocketTransport = class extends Transport {
 };
 // src/data/tree.json
 var tree_default = {
-	_: "The road in the Stillwater, one for each Calling, from the water up; it is lit in this order. A stop with an ability has two upgrades, of which one is taken; open: known from the start. The other stops give what they say. fx: [path into the hero's numbers in duel.json, x or + or push, value]; * means every entry of a list. Rare gear can use the same fx. More stops are more entries here and nothing else. press: which key of the rules an ability answers to. before: what somebody could do who played before there was a road; they keep it. earn: motes of light for what was brought down, by its name in beasts.json, and for a finished quest.",
+	_: "The road in the Stillwater. It fills by itself: motes of light carry a hero from level to level, and nothing is spent. up: how many motes each level takes, from the first to the last there is so far; more levels are more numbers here. grow: what every level gives, by Calling: health, stamina (only whole points count), damage dealt, damage taken and the chance of a critical hit. road: the abilities of a Calling from the water up. opens: the level at which it is learned (none: known from the start). level: when one of its two upgrades may be taken. fx: [path into the hero's numbers in duel.json, x or + or push, value]; * means every entry of a list. Rare gear can use the same fx. press: which key of the rules an ability answers to. before: what somebody could do who played before there was a road; they keep it. earn: motes for what was brought down, by its name in beasts.json, and for a finished quest.",
+	up: [
+		15,
+		18,
+		21,
+		25,
+		30,
+		35,
+		42,
+		50,
+		59,
+		70,
+		83,
+		98,
+		116,
+		138,
+		163,
+		194,
+		230,
+		273,
+		320
+	],
+	grow: {
+		"blade": {
+			"hp": 2,
+			"stamina": 2,
+			"dealt": .01,
+			"crit": .005
+		},
+		"oath": {
+			"hp": 5,
+			"stamina": .5,
+			"dealt": .005,
+			"taken": -.0075
+		}
+	},
 	earn: {
 		"foe": 8,
 		"hound": 2,
@@ -50762,8 +50797,7 @@ var tree_default = {
 			{
 				"id": "wake",
 				"ability": "wake",
-				"cost": 15,
-				"open": true,
+				"level": 2,
 				"a": {
 					"name": "Edge Behind",
 					"text": "The swords left behind strike 60% harder. Reaping Wake gains 35%, and a Mirrorwake copy hits 40% harder.",
@@ -50800,54 +50834,9 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "well",
-				"cost": 15,
-				"name": "Deeper Well",
-				"text": "10 more health.",
-				"fx": [[
-					"hp",
-					"+",
-					10
-				]]
-			},
-			{
-				"id": "hand",
-				"cost": 15,
-				"name": "Sure Hand",
-				"text": "Light attacks hurt 8% more.",
-				"fx": [
-					[
-						"moves.light1.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.light2.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.light3.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.light4.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.light5.damage",
-						"x",
-						1.08
-					]
-				]
-			},
-			{
 				"id": "volley",
 				"ability": "volley",
-				"cost": 25,
-				"open": true,
+				"level": 4,
 				"a": {
 					"name": "The Last Sword",
 					"text": "The final sword hurts 60% more and stuns for longer.",
@@ -50872,54 +50861,9 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "breath",
-				"cost": 20,
-				"name": "Long Breath",
-				"text": "10 more stamina.",
-				"fx": [[
-					"stamina",
-					"+",
-					10
-				]]
-			},
-			{
-				"id": "heavy",
-				"cost": 20,
-				"name": "Heavy Hand",
-				"text": "Heavy attacks and counters hurt 10% more.",
-				"fx": [
-					[
-						"moves.heavy.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.spin.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.dashCut.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.counter.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.verdict.damage",
-						"x",
-						1.1
-					]
-				]
-			},
-			{
 				"id": "grave",
 				"ability": "grave",
-				"cost": 30,
-				"open": true,
+				"level": 6,
 				"a": {
 					"name": "Wide Grave",
 					"text": "The landing reaches 1.2 m further and stuns for longer.",
@@ -50944,58 +50888,10 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "swift",
-				"cost": 25,
-				"name": "Swift Return",
-				"text": "Every ability comes back 8% sooner.",
-				"fx": [
-					[
-						"moves.wake.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.wake.mirror.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.wake.reap.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.wake.ward.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.wreath.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.grave.cooldown",
-						"x",
-						.92
-					]
-				]
-			},
-			{
-				"id": "deep",
-				"cost": 25,
-				"name": "Deepest Well",
-				"text": "15 more health.",
-				"fx": [[
-					"hp",
-					"+",
-					15
-				]]
-			},
-			{
 				"id": "wreath",
 				"ability": "wreath",
-				"cost": 40,
+				"opens": 9,
+				"level": 12,
 				"a": {
 					"name": "Thorned Wreath",
 					"text": "Its cuts hurt 40% more.",
@@ -51016,64 +50912,10 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "second",
-				"cost": 250,
-				"name": "Second Breath",
-				"text": "Stamina returns 15% faster.",
-				"fx": [[
-					"regen",
-					"x",
-					1.15
-				]]
-			},
-			{
-				"id": "mend",
-				"cost": 350,
-				"name": "Mending",
-				"text": "You heal 3 health every 10 seconds.",
-				"fx": [[
-					"mend",
-					"+",
-					.3
-				]]
-			},
-			{
-				"id": "break",
-				"cost": 450,
-				"name": "Unsteady Foe",
-				"text": "Light attacks shake balance 15% more.",
-				"fx": [
-					[
-						"moves.light1.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.light2.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.light3.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.light4.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.light5.balance",
-						"x",
-						1.15
-					]
-				]
-			},
-			{
 				"id": "storm",
 				"ability": "storm",
-				"cost": 700,
+				"opens": 16,
+				"level": 20,
 				"a": {
 					"name": "Thunderhead",
 					"text": "The final crash hurts 60% more.",
@@ -51118,8 +50960,7 @@ var tree_default = {
 			{
 				"id": "wake",
 				"ability": "wake",
-				"cost": 15,
-				"open": true,
+				"level": 2,
 				"a": {
 					"name": "Battering Weight",
 					"text": "The charge hurts 35% more. Siegebreaker's last blow hurts 40% more and stuns for longer.",
@@ -51156,49 +50997,9 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "well",
-				"cost": 15,
-				"name": "Deeper Well",
-				"text": "10 more health.",
-				"fx": [[
-					"hp",
-					"+",
-					10
-				]]
-			},
-			{
-				"id": "hand",
-				"cost": 15,
-				"name": "Sure Hand",
-				"text": "Light attacks hurt 8% more.",
-				"fx": [
-					[
-						"moves.oath1.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.oath2.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.bash.damage",
-						"x",
-						1.08
-					],
-					[
-						"moves.oath4.damage",
-						"x",
-						1.08
-					]
-				]
-			},
-			{
 				"id": "slam",
 				"ability": "slam",
-				"cost": 25,
-				"open": true,
+				"level": 4,
 				"a": {
 					"name": "Ringing Ears",
 					"text": "The shockwave stuns 0.4 seconds longer.",
@@ -51223,54 +51024,9 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "breath",
-				"cost": 20,
-				"name": "Long Breath",
-				"text": "10 more stamina.",
-				"fx": [[
-					"stamina",
-					"+",
-					10
-				]]
-			},
-			{
-				"id": "heavy",
-				"cost": 20,
-				"name": "Heavy Hand",
-				"text": "Heavy attacks and counters hurt 10% more.",
-				"fx": [
-					[
-						"moves.heavy.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.spin.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.dashCut.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.counter.damage",
-						"x",
-						1.1
-					],
-					[
-						"moves.verdict.damage",
-						"x",
-						1.1
-					]
-				]
-			},
-			{
 				"id": "ward",
 				"ability": "ward",
-				"cost": 30,
-				"open": true,
+				"level": 6,
 				"a": {
 					"name": "Own Keeper",
 					"text": "Used on yourself, it comes back 40% sooner.",
@@ -51291,63 +51047,10 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "swift",
-				"cost": 25,
-				"name": "Swift Return",
-				"text": "Every ability comes back 8% sooner.",
-				"fx": [
-					[
-						"moves.charge.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.charge.ram.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.charge.retort.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.charge.haven.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.bell.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.ward.cooldown",
-						"x",
-						.92
-					],
-					[
-						"moves.ward.alone",
-						"x",
-						.92
-					]
-				]
-			},
-			{
-				"id": "deep",
-				"cost": 25,
-				"name": "Deepest Well",
-				"text": "15 more health.",
-				"fx": [[
-					"hp",
-					"+",
-					15
-				]]
-			},
-			{
 				"id": "bell",
 				"ability": "bell",
-				"cost": 40,
+				"opens": 9,
+				"level": 12,
 				"a": {
 					"name": "Heavy Bronze",
 					"text": "Every toll hurts 40% more.",
@@ -51372,59 +51075,10 @@ var tree_default = {
 				}
 			},
 			{
-				"id": "second",
-				"cost": 250,
-				"name": "Second Breath",
-				"text": "Stamina returns 15% faster.",
-				"fx": [[
-					"regen",
-					"x",
-					1.15
-				]]
-			},
-			{
-				"id": "mend",
-				"cost": 350,
-				"name": "Mending",
-				"text": "You heal 3 health every 10 seconds.",
-				"fx": [[
-					"mend",
-					"+",
-					.3
-				]]
-			},
-			{
-				"id": "break",
-				"cost": 450,
-				"name": "Unsteady Foe",
-				"text": "Light attacks shake balance 15% more.",
-				"fx": [
-					[
-						"moves.oath1.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.oath2.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.bash.balance",
-						"x",
-						1.15
-					],
-					[
-						"moves.oath4.balance",
-						"x",
-						1.15
-					]
-				]
-			},
-			{
 				"id": "wall",
 				"ability": "wall",
-				"cost": 700,
+				"opens": 16,
+				"level": 20,
 				"a": {
 					"name": "Falling Wall",
 					"text": "The wall's end hurts 40% more.",
@@ -52984,6 +52638,66 @@ var shop_default = {
 				"sap": 6
 			}
 		},
+		"veyr-hood": {
+			"coins": 150,
+			"needs": {
+				"veilscale": 7,
+				"trinket": 2,
+				"heartwood": 2,
+				"sap": 4
+			}
+		},
+		"veyr-cape": {
+			"coins": 130,
+			"needs": {
+				"veilscale": 8,
+				"mosstuft": 4,
+				"sap": 3
+			}
+		},
+		"veyr-mantle": {
+			"coins": 280,
+			"needs": {
+				"veilscale": 12,
+				"mosstuft": 6,
+				"heartwood": 4,
+				"sap": 8
+			}
+		},
+		"first-perch": {
+			"coins": 120,
+			"needs": {
+				"veilscale": 5,
+				"heartwood": 3,
+				"sap": 5
+			}
+		},
+		"roof-tails": {
+			"coins": 110,
+			"needs": {
+				"veilscale": 5,
+				"mosstuft": 4,
+				"sap": 4
+			}
+		},
+		"slate-steps": {
+			"coins": 130,
+			"needs": {
+				"veilscale": 5,
+				"heartwood": 3,
+				"trinket": 2,
+				"sap": 5
+			}
+		},
+		"ilvane": {
+			"coins": 250,
+			"needs": {
+				"veilscale": 8,
+				"heartwood": 6,
+				"heartsap": 1,
+				"sap": 8
+			}
+		},
 		"gate-sallet": {
 			"coins": 150,
 			"needs": {
@@ -53136,7 +52850,24 @@ var shop_default = {
 				"road-coat",
 				"laced-bracers",
 				"hauler-belt",
-				"wrapped-boots"
+				"wrapped-boots",
+				"ropewalk-hood",
+				"coil-jerkin",
+				"line-wraps",
+				"tar-apron",
+				"rope-shoes",
+				"pilgrim-hat",
+				"pilgrim-cape",
+				"pilgrim-coat",
+				"pilgrim-mitts",
+				"pilgrim-belt",
+				"pilgrim-boots",
+				"veyr-hood",
+				"veyr-cape",
+				"veyr-mantle",
+				"first-perch",
+				"roof-tails",
+				"slate-steps"
 			]
 		},
 		"mask-carver": {
@@ -53210,7 +52941,10 @@ var shop_default = {
 				"split-pick",
 				"cable-knife",
 				"gate-longsword",
-				"militia-sword"
+				"militia-sword",
+				"rope-hook",
+				"walking-sword",
+				"ilvane"
 			]
 		},
 		"banker": {
@@ -53600,8 +53334,9 @@ const PICTURE = {
 	weapon: "Sword",
 	shield: "Shield"
 };
-const pieces$1 = Object.fromEntries(Object.entries(pieces$2).filter(([, p]) => p.source === "shop").map(([id, p]) => [id, {
+const pieces$1 = Object.fromEntries(Object.entries(pieces$2).filter(([, p]) => p.source === "shop" || p.source === "start").map(([id, p]) => [id, {
 	name: p.name,
+	...p.source === "start" && { start: true },
 	slot: p.slot,
 	grade: p.grade,
 	weight: p.weight,
@@ -53612,7 +53347,7 @@ const pieces$1 = Object.fromEntries(Object.entries(pieces$2).filter(([, p]) => p
 	icon: PICTURE[p.slot][p.weight === "heavy" ? 1 : 0],
 	text: p.text,
 	unmade: shop_default.unmade.includes(id),
-	price: (shop_default.made[id] || orders_default.special.pieces[id])?.coins || shop_default.prices[p.grade][p.slot],
+	price: p.source === "start" ? 0 : (shop_default.made[id] || orders_default.special.pieces[id])?.coins || shop_default.prices[p.grade][p.slot],
 	needs: shop_default.made[id]?.needs,
 	rank: shop_default.ranks[p.grade],
 	after: shop_default.places[p.spirit] || null
@@ -53667,47 +53402,77 @@ function cleanGear(list) {
 tree_default.earn;
 // src/rules/boons.js
 const CALLED = ["blade", "oath"];
+const SUMS = tree_default.up.reduce((l, n) => [...l, l.at(-1) + n], [0]), MOST = SUMS.length;
+SUMS.at(-1);
+function grown$1(calling, level) {
+	const n = Math.max(0, Math.min(MOST, level) - 1), G = tree_default.grow[calling];
+	return !n ? [] : [
+		[
+			"hp",
+			"+",
+			Math.floor(G.hp * n)
+		],
+		[
+			"stamina",
+			"+",
+			Math.floor(G.stamina * n)
+		],
+		[
+			"dealt",
+			"x",
+			1 + G.dealt * n
+		],
+		...G.taken ? [[
+			"taken",
+			"x",
+			1 + G.taken * n
+		]] : [],
+		...G.crit ? [[
+			"crit",
+			"+",
+			G.crit * n
+		]] : []
+	];
+}
 const ROAD$1 = Object.fromEntries(CALLED.map((c) => [c, tree_default[c].road.map((s, at) => ({
 	...s,
 	at,
-	lights: s.ability ? [s.id + "A", s.id + "B"] : [s.id]
+	lights: [s.id + "A", s.id + "B"]
 }))]));
-const NODES = Object.fromEntries(CALLED.map((c) => [c, Object.fromEntries(ROAD$1[c].flatMap((s) => s.ability ? ["a", "b"].map((k, i) => ({
+const NODES = Object.fromEntries(CALLED.map((c) => [c, Object.fromEntries(ROAD$1[c].flatMap((s) => ["a", "b"].map((k, i) => ({
 	...s[k],
 	id: s.lights[i],
 	step: s.at,
-	cost: s.cost,
+	level: s.level,
 	group: s.ability,
 	kind: "choice"
-})) : [{
-	name: s.name,
-	text: s.text,
-	fx: s.fx,
-	id: s.id,
-	step: s.at,
-	cost: s.cost,
-	group: null,
-	kind: "small"
-}]).map((n) => [n.id, n]))]));
-const WHOLE = Object.fromEntries(CALLED.map((c) => [c, ROAD$1[c].reduce((n, s) => n + s.cost, 0)]));
-const markOk = (calling, id) => id === "road" || typeof id === "string" && id.startsWith("know:") && tree_default[calling].before.includes(id.slice(5));
-function cleanBoons(calling, list, motes = WHOLE[calling]) {
+}))).map((n) => [n.id, n]))]));
+const levelIn = (list) => {
+	const m = list?.find((s) => /^lv:\d{1,2}$/.test(s));
+	return m ? Math.max(1, Math.min(MOST, +m.slice(3))) : list?.includes("road") ? 1 : null;
+};
+function cleanBoons(calling, list) {
 	if (!Array.isArray(list)) return [];
-	const out = [...new Set(list.filter((id) => markOk(calling, id)))].sort().reverse();
-	let left = motes;
+	list = list.filter((s) => typeof s === "string");
+	const lv = levelIn(list), out = [];
+	if (list.includes("road")) out.push("road");
+	if (lv) out.push("lv:" + lv);
+	for (const a of tree_default[calling].before) if (list.includes("know:" + a)) out.push("know:" + a);
 	for (const s of ROAD$1[calling]) {
-		const id = s.lights.find((l) => list.includes(l));
-		if (!id || s.cost > left) break;
-		left -= s.cost;
-		out.push(id);
+		const kept = list.includes("keep:" + s.id), id = s.lights.find((l) => list.includes(l));
+		if (kept) out.push("keep:" + s.id);
+		if (id && (!lv || s.level <= lv || kept)) out.push(id);
 	}
 	return out;
 }
 function learned(calling, list) {
 	const all = Object.keys(tree_default[calling].press);
 	if (!list?.includes("road")) return all;
-	const on = new Map(ROAD$1[calling].filter((s) => s.ability).map((s) => [s.ability, s]));
-	return all.filter((a) => !on.has(a) || on.get(a).open || list.includes("know:" + a) || on.get(a).lights.some((l) => list.includes(l)));
+	const lv = levelIn(list), on = new Map(ROAD$1[calling].map((s) => [s.ability, s]));
+	return all.filter((a) => {
+		const s = on.get(a);
+		return !s?.opens || s.opens <= lv || list.includes("know:" + a) || list.includes("keep:" + s.id);
+	});
 }
 const canPress = (h, key) => {
 	if (!h.boons?.includes("road")) return true;
@@ -53733,7 +53498,11 @@ function numbersFor(hero, calling, boons, gear, marks) {
 	if (!all) made.set(hero, all = /* @__PURE__ */ new Map());
 	const key = calling + (boons || []).join() + (gear?.length ? "|" + gear.map((id) => id + (marks?.[id] ? marks[id].map((m) => m.style + m.step).join("+") : "")).join() : "");
 	let n = all.get(key);
-	if (!n) all.set(key, n = change$2(hero, [...(boons || []).flatMap((id) => NODES[calling][id]?.fx || []), ...gearFx(gear || [], marks)]));
+	if (!n) all.set(key, n = change$2(hero, [
+		...grown$1(calling, levelIn(boons) || 1),
+		...(boons || []).flatMap((id) => NODES[calling][id]?.fx || []),
+		...gearFx(gear || [], marks)
+	]));
 	return n;
 }
 // src/data/lesson.json
@@ -53751,6 +53520,8 @@ var lesson_default = {
 	slowest: .6,
 	hurt: .5,
 	near: 10,
+	away: 12,
+	back: 10,
 	aside: 4.5,
 	ground: 6.5,
 	parts: {
@@ -54103,10 +53874,40 @@ function stepLesson(d, dt) {
 			});
 		}
 	}
-	for (const h of learning(d)) if (h.learn.part === "begin" && (h.learn.t += dt) > lesson_default.wait) enter(d, h, lesson_default.order[0]);
-	const all = learning(d);
-	if (!all.length) {
+	for (const h of learning(d)) {
+		const M = h.learn, gone = far(h, f) > (M.away ? lesson_default.back : lesson_default.away);
+		if (gone !== !!M.away) {
+			M.away = gone;
+			d.events.push({
+				type: "away",
+				who: h.id,
+				id: M.part,
+				away: gone,
+				need: needs(M.part),
+				done: Math.min(M.n || 0, needs(M.part)),
+				n: d.tick
+			});
+		}
+	}
+	for (const h of learning(d)) if (h.learn.part === "begin" && !h.learn.away && (h.learn.t += dt) > lesson_default.wait) enter(d, h, lesson_default.order[0]);
+	const every = learning(d), busy = f.act || f.stun > 0;
+	if (!every.length) {
 		f.speed = 0;
+		return true;
+	}
+	const all = every.filter((o) => !o.learn.away || busy && o.id === W.turn);
+	if (!all.length) {
+		const o = every.reduce((a, b) => far(b, f) < far(a, f) ? b : a);
+		f.blocking = false;
+		f.plan = null;
+		if (busy) {
+			f.act = null;
+			f.stun = 0;
+			f.open = f.down = false;
+		}
+		f.speed = f.vx = f.vz = 0;
+		f.facing = towards(f.facing, Math.atan2(o.x - f.x, o.z - f.z), 3 * dt);
+		W.rest = lesson_default.calm;
 		return true;
 	}
 	W.left -= dt;
@@ -58889,6 +58690,162 @@ const BURROWS = TRUNKS.slice(0, 7).map(([x, z, r]) => {
 	const a = Math.atan2(-x, 4 - z);
 	return [x + Math.sin(a) * (r * 1.12 + 1), z + Math.cos(a) * (r * 1.12 + 1)];
 });
+// src/world/underwood/beds.js
+const EACH = 3, wet = (x, z) => WATER$1 - height$1(x, z);
+const BEDS = (() => {
+	const out = NESTS.filter(([k]) => k === "reedneck").map(([, x, z]) => {
+		const [a, b] = [...PONDS, ...MERE].reduce((p, q) => Math.hypot(p[0] - x, p[1] - z) < Math.hypot(q[0] - x, q[1] - z) ? p : q);
+		return [
+			x,
+			z,
+			Math.atan2(x - a, z - b)
+		];
+	});
+	for (const [a, b, r] of [...PONDS, ...MERE]) for (let k = 0, n = 0; k < 40 && n < EACH; k++) {
+		const way = k * 2.4 + a, s = Math.sin(way), c = Math.cos(way);
+		let q = r * .4;
+		while (q < r * 1.7 && wet(a + s * q, b + c * q) > .4) q += .5;
+		const x = a + s * q, z = b + c * q, deep = wet(x, z);
+		if (deep < .12 || deep > .65 || wet(x + s * 6, z + c * 6) > -.15 || wet(x - s * 5, z - c * 5) < .2 || beyond$1(x, z) > -16 || roadGap$1(x, z) < 20 || out.some((o) => Math.hypot(o[0] - x, o[1] - z) < 26)) continue;
+		out.push([
+			x,
+			z,
+			way
+		]);
+		n++;
+	}
+	return out;
+})();
+// src/rules/roam.js
+const dist = (a, x, z) => Math.hypot(a.x - x, a.z - z);
+const isBig = (K) => !!(K?.big ?? K?.grown);
+const trunks = (L, x, z) => L.near(x, z).filter((s) => s.trunk);
+const GROUND = {
+	any: () => true,
+	open: (L, x, z) => trunks(L, x, z).every((s) => dist(s, x, z) - s.r > 9),
+	wood: (L, x, z) => trunks(L, x, z).some((s) => dist(s, x, z) < 22 && dist(s, x, z) - s.r > 3.4),
+	trunk: (L, x, z) => trunks(L, x, z).some((s) => dist(s, x, z) < 16),
+	road: (L, x, z) => {
+		const g = roadGap$1(x, z);
+		return g > 4 && g < 40;
+	},
+	gate: (L, x, z) => {
+		const g = roadGap$1(x, z);
+		if (g < 15) return false;
+		for (let k = 0; g < 60 && k < 16; k++) {
+			const a = k * .3927;
+			if (roadGap$1(x + Math.sin(a) * 8, z + Math.cos(a) * 8) < g - 7) return a;
+		}
+		return true;
+	},
+	reeds: () => true,
+	shore: (L, x, z) => {
+		const w = WATER$1 - L.height(x, z);
+		if (w < .12 || w > .65) return false;
+		for (let k = 0; k < 8; k++) if (L.height(x + Math.sin(k * .785) * 7, z + Math.cos(k * .785) * 7) > -.14) return true;
+		return false;
+	}
+};
+function fits(L, K, x, z, wet) {
+	const y = L.height(x, z), r = (K.girth || .5) + (isBig(K) ? 1.6 : .5);
+	if (!wet && y < -.34 + .3) return false;
+	if (L.near(x, z).some((s) => dist(s, x, z) < s.r + r)) return false;
+	for (let k = 0; k < 6; k++) {
+		const h = L.height(x + Math.sin(k * 1.047) * (r + .6), z + Math.cos(k * 1.047) * (r + .6));
+		if (Math.abs(h - y) > .35 + r * .3 || !wet && h < -.34 + .1) return false;
+	}
+	return true;
+}
+function allowed(d, x, z) {
+	if (beyond$1(x, z) > -14 || roadGap$1(x, z) < 4 || dist(HOLLOW, x, z) < 95 || dist(CAMP, x, z) < 30 || dist(KNOLL, x, z) < 52 || dist(PIT, x, z) < PIT.r + 22 || dist(FARHOUSE, x, z) < 45) return false;
+	return !FINDS.some((f) => dist(f, x, z) < 9) && !FIRES.some((f) => dist(f, x, z) < (d.wood.fires[f.id] > 0 ? 55 : 14));
+}
+function placeFor(d, A, E, away, tries = 60) {
+	const R = d.data.beasts.roam, K = d.data.beasts[E.kind], big = isBig(K), L = d.land, beds = E.ground === "reeds" ? BEDS.filter(([x, z]) => areaOf(R, x, z) === A) : null;
+	if (beds && !beds.length) return null;
+	for (let i = 0; i < tries; i++) {
+		const a = d.rnd() * 6.283, r = Math.sqrt(d.rnd()) * A.r, [x, z] = beds?.[Math.floor(d.rnd() * beds.length)] || [A.x + Math.sin(a) * r, A.z + Math.cos(a) * r];
+		if (areaOf(R, x, z) !== A || !allowed(d, x, z) || big && roadGap$1(x, z) < R.quiet || d.heroes.some((h) => dist(h, x, z) < away)) continue;
+		if (d.foes.some((f) => f.hp > 0 && Math.hypot(f.home[0] - x, f.home[1] - z) < (big && isBig(d.data.beasts[f.kind]) ? R.room : R.apart))) continue;
+		const way = GROUND[E.ground || "any"](L, x, z);
+		if (way === false || !fits(L, K, x, z, ["shore", "reeds"].includes(E.ground))) continue;
+		return [
+			x,
+			z,
+			way === true ? d.rnd() * 6.283 : way
+		];
+	}
+	return null;
+}
+const areaOf = (R, x, z) => R.areas.find((A) => dist(A, x, z) < A.r);
+const due = (E, w) => !E.hours || E.hours === "night" === w.dark > .5;
+const alive$1 = (d, S) => d.foes.filter((f) => S.ids.includes(f.id) && f.hp > 0);
+function settle(d, S, away, rise) {
+	const p = placeFor(d, S.area, S.of, away, S.first ? 200 : 60);
+	if (!p) return false;
+	const n = S.of.group || 1;
+	S.ids = [];
+	for (let i = 0; i < n; i++) for (let k = 0; k < (i ? 6 : 1); k++) {
+		const a = i / n * 6.283 + p[0] + k * 1.047, r = i ? n > 3 ? 5 + i % 3 * 2 : 2.4 : 0, x = p[0] + Math.cos(a) * r, z = p[1] + Math.sin(a) * r;
+		if (i && (areaOf(d.data.beasts.roam, x, z) !== S.area || !allowed(d, x, z) || !fits(d.land, d.data.beasts[S.of.kind], x, z, false) || S.ids.some((id) => {
+			const o = d.foes.find((f) => f.id === id);
+			return Math.hypot(o.home[0] - x, o.home[1] - z) < 1.8;
+		}))) continue;
+		S.ids.push(rise(d, S.of.kind, x, z, "wait", p[2]).id);
+		break;
+	}
+	S.back = null;
+	S.first = false;
+	return true;
+}
+function newRoam(d, rise) {
+	const R = d.data.beasts.roam, order = [];
+	for (const area of R.areas) for (const of of area.live) for (let i = 0; i < of.many; i++) order.push({
+		area,
+		of,
+		ids: [],
+		back: null,
+		first: true
+	});
+	order.sort((a, b) => isBig(d.data.beasts[b.of.kind]) - isBig(d.data.beasts[a.of.kind]));
+	d.roam = {
+		t: 0,
+		next: 0,
+		slots: order
+	};
+	for (const S of order) if (due(S.of, d.wood)) settle(d, S, R.first, rise);
+}
+function stepRoam(d, dt, rise) {
+	const M = d.roam, R = d.data.beasts.roam;
+	M.t += dt;
+	if (M.t < 1 / M.slots.length) return;
+	M.t = 0;
+	const S = M.slots[M.next++ % M.slots.length], now = d.wood.clock, here = alive$1(d, S);
+	if (here.length) {
+		if (!due(S.of, d.wood) && here.every((f) => f.mode !== "think" && !f.act && standing(d).every((h) => far(h, f) > R.unseen))) {
+			d.foes = d.foes.filter((f) => !S.ids.includes(f.id));
+			S.ids = [];
+			S.back = now;
+		}
+		return;
+	}
+	if (S.ids.length) {
+		const [a, b] = isBig(d.data.beasts[S.of.kind]) ? R.back : R.backSmall;
+		S.ids = [];
+		S.back = now + a + d.rnd() * (b - a);
+	}
+	if (due(S.of, d.wood) && now >= (S.back ?? 0)) settle(d, S, R.unseen, rise);
+}
+function heed(d, f, h, wide) {
+	if (!d.roam || !h) return wide;
+	const big = isBig(d.data.beasts[f.kind]);
+	let others = 0;
+	for (const o of d.foes) if (o !== f && o.hp > 0 && o.mode === "think" && o.target === h.id && (big ? isBig(d.data.beasts[o.kind]) : o.kind === f.kind && Math.hypot(o.home[0] - f.home[0], o.home[1] - f.home[1]) > 20)) {
+		others++;
+		break;
+	}
+	return others ? Math.min(wide, d.data.beasts.roam.bump + (d.data.beasts[f.kind].girth || 0)) : wide;
+}
 // src/rules/underwood.js
 const say = (d, f, type, more) => d.events.push({
 	type,
@@ -58936,7 +58893,7 @@ function hourAt(B, clock) {
 		dark: (long - t) / B.dawn
 	};
 }
-function newWood(d, clock = 0) {
+function newWood(d, clock = 0, roam = false) {
 	d.wood = {
 		clock,
 		...hourAt(d.data.beasts.wood, clock),
@@ -58954,8 +58911,9 @@ function newWood(d, clock = 0) {
 		for (const [kind, x, z, way] of d.land.nests) rise(d, kind, x, z, "wait", way);
 		return;
 	}
-	for (const [kind, x, z, way] of NESTS) rise(d, kind, x, z, "wait", way);
+	for (const [kind, x, z, way] of NESTS) if (!roam || kind === "elder") rise(d, kind, x, z, "wait", way);
 	rise(d, "hart", POOL.x, POOL.z - 6);
+	if (roam) newRoam(d, rise);
 }
 function rise(d, kind, x, z, mode = "wait", way) {
 	const f = newFoe(d.data.beasts[kind], kind, kind[0] + ++d.wood.count, x, z, kind === "hart" ? 0 : d.rnd() * 6.283);
@@ -58973,7 +58931,7 @@ function haunt(d, f, K) {
 	for (const h of standing(d)) {
 		if (sheltering(d, h)) continue;
 		const l = far(f, h);
-		if (l < (K.huge ? K.wake : wide * (hunted(d, h) && w.dark > .3 ? d.data.beasts.wood.lit : 1) * (h.speed < 2.2 && !h.act ? .7 : 1)) && l < least) {
+		if (l < heed(d, f, h, K.huge ? K.wake : wide * (hunted(d, h) && w.dark > .3 ? d.data.beasts.wood.lit : 1) * (h.speed < 2.2 && !h.act ? .7 : 1)) && l < least) {
 			least = l;
 			best = h;
 		}
@@ -59010,7 +58968,10 @@ function haunt(d, f, K) {
 	return null;
 }
 function stepWood(d, dt) {
-	const w = d.wood, B = d.data.beasts.wood, hart = d.foes.find((f) => f.kind === "hart"), was = w.hour, before = w.dark;
+	const w = d.wood, B = d.data.beasts.wood, hart = d.foes.find((f) => f.kind === "hart" && at$1(POOL, {
+		x: f.home[0],
+		z: f.home[1]
+	}, POOL.r)), was = w.hour, before = w.dark;
 	w.clock += dt;
 	const now = hourAt(B, w.clock);
 	w.hour = w.won ? "day" : now.hour;
@@ -59080,6 +59041,7 @@ function stepWood(d, dt) {
 		if (sheltering(d, h) && quiet) h.hp = Math.min(h.max, h.hp + B.rest * dt);
 	}
 	stepHouse(d, dt);
+	if (d.roam) stepRoam(d, dt, rise);
 	if (w.won) return;
 	const own_ = d.foes.filter((f) => f.hp > 0 && f.kind !== "hart" && !kindOf(d, f).grazer && !kindOf(d, f).thief && !kindOf(d, f).sleeper && !kindOf(d, f).flier && standing(d).some((h) => far(h, f) < 190));
 	if (hart?.hp > 0 && hart.mode !== "wait" && hart.mode !== "home") {
@@ -59436,7 +59398,7 @@ function slain(d, f, by) {
 		t: 0,
 		hits: []
 	});
-	if (f.kind === "hart") {
+	if (f.kind === "hart" && !d.roam) {
 		d.wood.won = true;
 		for (const o of d.foes) if (o.born && o.hp > 0) {
 			o.hp = 0;
@@ -59864,7 +59826,7 @@ function doze(d, f, K, dt) {
 	f.facing = f.home[2];
 	f.speed = f.vx = f.vz = 0;
 	const was = f.wary || 0;
-	f.wary = clamp(was + (l < K.wake && !sheltering(d, h) ? dt / (K.patience * softly(h)) : -dt * .4), 0, 1);
+	f.wary = clamp(was + (l < heed(d, f, h, K.wake) && !sheltering(d, h) ? dt / (K.patience * softly(h)) : -dt * .4), 0, 1);
 	if (was < .15 && f.wary >= .15) say(d, f, "notice");
 	if (f.wary >= 1) {
 		f.wary = 0;
@@ -59947,7 +59909,7 @@ function moth(d, f, K, dt) {
 		f.speed = f.vx = f.vz = 0;
 		if (l > 130) return;
 		[f.x, f.z, f.facing] = f.home;
-		f.wary = clamp(was + (l < wide ? dt / (2 * softly(h)) : -dt * .4), 0, 1);
+		f.wary = clamp(was + (l < heed(d, f, h, wide) ? dt / (2 * softly(h)) : -dt * .4), 0, 1);
 		if (was < .12 && f.wary >= .12) say(d, f, "notice");
 		if (l < Math.min(K.near, wide) && f.wary > .12) {
 			say(d, f, "startle");
@@ -60093,6 +60055,11 @@ const START = {
 	gust: 4.6,
 	dust: 7,
 	swoop: 7.5,
+	under: 9,
+	stomp: 4.6,
+	flail: 4.8,
+	topple: 5.4,
+	quake: 3.7,
 	seeds: 11,
 	bloom: 4,
 	reedneck: {
@@ -60236,7 +60203,7 @@ function stepBeast(d, f, dt) {
 		f.goal = null;
 	}
 	if (f.mode === "home") {
-		if (h && !K.grazer && !K.flier && far(f, h) < K.wake * (K.sleeper ? .7 : 1)) {
+		if (h && !K.grazer && !K.flier && far(f, h) < heed(d, f, h, K.wake * (K.sleeper ? .7 : 1))) {
 			f.mode = "think";
 			return;
 		}
@@ -60449,12 +60416,23 @@ function stepBeast(d, f, dt) {
 			return;
 		}
 	}
+	if (K.wound && !f.fury && f.hp < f.max * .5) {
+		f.fury = true;
+		f.plan = K.wound;
+		f.since = 0;
+		d.events.push({
+			type: "fury",
+			who: "foe",
+			id: f.id,
+			n: d.tick
+		});
+	}
 	f.facing = towards(f.facing, aim, (K.turn ?? (K.huge ? 2.8 : 6)) * dt);
 	f.timer -= dt;
 	if (!f.plan && f.timer <= 0) {
 		turnOn(d);
 		if (sheltering(d, d.heroes.find((o) => o.id === f.target))) f.target = null;
-		f.plan = HABITS[f.kind](d, f, h, near / grown(K));
+		f.plan = K.wound && f.fury && f.last !== K.wound && attacking(d, f, h.id) <= d.heroes.length && d.rnd() < K.woundOdds ? K.wound : HABITS[f.kind](d, f, h, near / grown(K));
 		if (!f.plan) f.timer = .3 + d.rnd() * .5;
 		else if (f.plan === f.last && d.rnd() < .5) f.plan = HABITS[f.kind](d, f, h, near / grown(K));
 		f.since = 0;
@@ -60645,7 +60623,7 @@ const newFoe = (D, kind, id, x, z, facing = 0) => Object.assign(body("foe", x, z
 		gone: 0
 	}
 });
-function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 1.2], id = "a", calling = "blade", land = CLEARING, clock = 0, lesson = false } = {}) {
+function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 1.2], id = "a", calling = "blade", land = CLEARING, clock = 0, lesson = false, roam = false } = {}) {
 	const high = (b) => {
 		b.y = land.height(b.x, b.z);
 		return b;
@@ -60691,7 +60669,7 @@ function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 
 			z: 999,
 			id: "none"
 		});
-		newWood(d, clock);
+		newWood(d, clock, roam);
 		d.foe = focus(d, d.hero);
 	} else if (lesson) newLesson(d);
 	return d;
@@ -60997,6 +60975,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		});
 		return;
 	}
+	let crit = false;
 	if (heroHit) {
 		const N = own(d, to), k = N.taken * (Math.abs(wrap(Math.atan2(x - to.x, z - to.z) - to.facing)) > 2.1 ? N.back : 1);
 		if (k !== 1) m = {
@@ -61004,10 +60983,11 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			damage: m.damage * k
 		};
 	} else if (from.who === "hero") {
-		const k = own(d, from).dealt;
-		if (k !== 1) m = {
+		const N = own(d, from), k = N.dealt;
+		crit = N.crit > 0 && m.damage > 0 && !m.soft && d.rnd() < N.crit;
+		if (k !== 1 || crit) m = {
 			...m,
-			damage: m.damage * k
+			damage: m.damage * k * (crit ? N.critHit : 1)
 		};
 	}
 	const W = D.hero.moves.wreath, facing = Math.abs(wrap(Math.atan2(x - to.x, z - to.z) - to.facing)) < 1.35;
@@ -61154,6 +61134,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		say("hit", {
 			heavy: !!m.heavy || open,
 			damage,
+			...crit && { crit: true },
 			name: tag === from.act?.n ? from.act?.name : void 0,
 			...m.soft && { soft: true },
 			...m.dart && { dart: m.dart }
@@ -62357,9 +62338,10 @@ function stepAll(d, inputs, dt = TICK) {
 	}
 	d.slow = Math.max(0, d.slow - dt);
 	if (d.wood) stepWood(d, dt);
+	const rest = new Set(d.wood && d.tick % 15 ? d.foes.filter((f) => f.mode === "wait" && !f.act && f.hp > 0 && !(f.stun > 0) && d.heroes.every((h) => far(h, f) > 130)).map((f) => f.id) : []);
 	const dice = d.seed;
 	for (const f of [...d.foes]) {
-		if (d.still?.has(f.id)) continue;
+		if (d.still?.has(f.id) || rest.has(f.id)) continue;
 		d.foe = f;
 		if (d.wood) d.seed = own_(dice, d.tick, f.id);
 		if (f.taunted > 0) f.taunted -= dt;
@@ -62444,7 +62426,7 @@ function stepAll(d, inputs, dt = TICK) {
 		b.x -= x * p * (1 - share);
 		b.z -= z * p * (1 - share);
 	};
-	const up = alive(d);
+	const up = alive(d).filter((f) => !rest.has(f.id));
 	d.heroes.forEach((h, i) => {
 		if (h.hp <= 0) return;
 		for (const f of up) if (!(h.safe && h.act) && Math.abs(h.y - f.y) < 1.5) {
@@ -62464,7 +62446,7 @@ function stepAll(d, inputs, dt = TICK) {
 		rise$1(d, h, h.held, dt);
 	}
 	for (const f of d.foes) {
-		if (d.still?.has(f.id)) continue;
+		if (d.still?.has(f.id) || rest.has(f.id)) continue;
 		const x = f.x, z = f.z;
 		keepApart(d, f, d.solids, f.kind ? kindOf(d, f).girth : .3);
 		f.bumped = Math.hypot(f.x - x, f.z - z) > .02;
@@ -64725,15 +64707,18 @@ var opening_default = {
 	wears: {
 		"blade": {
 			"weapon": "notched-blade",
-			"back": "cloak",
-			"chest": "shirt",
-			"feet": "boots"
+			"chest": "first-coat",
+			"hands": "first-gloves",
+			"waist": "first-sash",
+			"feet": "first-boots"
 		},
 		"oath": {
 			"weapon": "notched-blade",
-			"shield": "cartwheel",
-			"chest": "scrap-plates",
-			"feet": "boots"
+			"shield": "plank-shield",
+			"chest": "first-plate",
+			"hands": "first-gauntlets",
+			"waist": "first-tassets",
+			"feet": "first-greaves"
 		}
 	},
 	gifts: {
@@ -64751,7 +64736,8 @@ var opening_default = {
 		"block": "Hold right click   Block",
 		"heavy": "{KeyE}   Heavy blow",
 		"bag": "{KeyI}   Your bag. Click the helmet, then wear it",
-		"free": "Now all of it"
+		"free": "Now all of it",
+		"away": "Go back to the great tree"
 	},
 	duellist: "One more thing. You will want this around your head. Tony knows what to do.",
 	tony: {
@@ -69007,6 +68993,7 @@ function newHost(data, { solids = [], seed = 1, land, clock = 0 } = {}) {
 	const begin = () => {
 		const ids = [...people.keys()], was = city && duel?.heroes;
 		duel = newDuel(data, {
+			roam: land?.id === "underwood",
 			clock: duel?.wood?.clock ?? clock,
 			solids,
 			...land && {
@@ -69163,7 +69150,7 @@ function newHost(data, { solids = [], seed = 1, land, clock = 0 } = {}) {
 			const p = people.get(id);
 			if (!p) return;
 			p.boons = listed(list);
-			if (duel && (calm(duel) || duel.over)) setBoons(duel, id, p.boons);
+			p.due = true;
 		},
 		exit(id) {
 			gifts.gone(id);
@@ -69242,7 +69229,15 @@ function newHost(data, { solids = [], seed = 1, land, clock = 0 } = {}) {
 					});
 				}
 			}
-			if (duel.tick % 10 === 0) gifts.look();
+			if (duel.tick % 10 === 0) {
+				gifts.look();
+				if (calm(duel) || duel.over) {
+					for (const [id, p] of people) if (p.due) {
+						p.due = false;
+						setBoons(duel, id, p.boons);
+					}
+				}
+			}
 			if (duel.tick % 3) return null;
 			const now = cut(save(duel));
 			return [...people].map(([id, p]) => ({

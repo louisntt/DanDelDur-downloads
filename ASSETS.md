@@ -238,7 +238,7 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - Guitar: "GuitarDandCWithLONGERFade", played by Kevin Boucher (kvgarlic; asks to be named), https://freesound.org/s/209334/
 - Kantele: "5-string kantele soundscape+ fx 2", Aanimaisema-tiimi, https://freesound.org/s/725729/
 - Celli and violas: single recorded notes from "VSCO 2 Community Edition", Versilian Studios, https://github.com/sgossner/VSCO-2-CE
-- Elder Stag's music and the bell of Reedmere with its answer (samples, not in the game yet; made by `tools/music`): double bass, celli, violas, horn, trombone, tuba, kettledrums, bass drum, a large skin drum, slit drums and gong, all single recorded notes from the same VSCO 2 Community Edition
+- Elder Stag's music (`public/assets/music`, in the game; made by `tools/music/stag.py`) and the bell of Reedmere with its answer (a sample, not in the game yet): double bass, celli, violas, horn, trombone, tuba, kettledrums, bass drum, a large skin drum, slit drums and gong, all single recorded notes from the same VSCO 2 Community Edition
 - Men's voices there: "Voice Choir OOOH.wav", Uzbazur, https://freesound.org/s/413713/ and "Tibetan monks.wav", nemaavla, https://freesound.org/s/344683/ (preview quality)
 - The bell there: "Church Clock Strikes 3.wav", JarredGibb, https://freesound.org/s/219050/, its clapper from "Blacksmith.wav", see Sounds
 - The tones of choosing, beginning and rising (`public/assets/air/rise.mp3`, in the game; made by `tools/music/rise.py`): double bass, celli, violas, horn and bass drum from VSCO 2 Community Edition, the voice of Uzbazur (as above), and cloth, iron, blade and thud from our own `sounds.mp3`
