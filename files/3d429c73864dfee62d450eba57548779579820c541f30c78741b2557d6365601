@@ -16611,7 +16611,7 @@ async function ensureZod() {
 		ZodOptional = zod.ZodOptional;
 	} catch {}
 }
-const paths = {};
+const paths$1 = {};
 function getTypeFromZodType(zodType) {
 	switch (zodType.constructor.name) {
 		case "ZodString": return "string";
@@ -16723,7 +16723,7 @@ async function generator(endpoints, config) {
 	Object.entries(endpoints).forEach(([_, value]) => {
 		const options = value.options;
 		if (!value.path || options.metadata?.SERVER_ONLY) return;
-		if (options.method === "GET") paths[value.path] = { get: {
+		if (options.method === "GET") paths$1[value.path] = { get: {
 			tags: ["Default", ...options.metadata?.openapi?.tags || []],
 			description: options.metadata?.openapi?.description,
 			operationId: options.metadata?.openapi?.operationId,
@@ -16733,7 +16733,7 @@ async function generator(endpoints, config) {
 		} };
 		if (options.method === "POST") {
 			const body = getRequestBody(options);
-			paths[value.path] = { post: {
+			paths$1[value.path] = { post: {
 				tags: ["Default", ...options.metadata?.openapi?.tags || []],
 				description: options.metadata?.openapi?.description,
 				operationId: options.metadata?.openapi?.operationId,
@@ -16761,7 +16761,7 @@ async function generator(endpoints, config) {
 			name: "Default",
 			description: "Default endpoints that are included with Better Auth by default. These endpoints are not part of any plugin."
 		}],
-		paths
+		paths: paths$1
 	};
 }
 const getHTML = (apiReference, config) => `<!doctype html>
@@ -50613,15 +50613,16 @@ var WebSocketTransport = class extends Transport {
 };
 // src/data/tree.json
 var tree_default = {
-	_: "The tree in the Stillwater. fx: [path into the hero's numbers in duel.json, x or + or push, value]; * means every entry of a list. Rare gear can use the same fx. Each bough: first, second, then one of two.",
+	_: "The tree in the Stillwater. fx: [path into the hero's numbers in duel.json, x or + or push, value]; * means every entry of a list. Rare gear can use the same fx. Each bough: first, second, then one of two. paths: rows of small lights between two places, shared by all Callings; places says which ability grows where. A place alone is the ability itself, which is always open. small: what each light on a path gives.",
 	motes: {
-		"start": 3,
-		"most": 12
+		"start": 6,
+		"win": 2,
+		"most": 30
 	},
 	cost: [
-		1,
-		1,
-		2
+		2,
+		2,
+		3
 	],
 	blade: {
 		"body": {
@@ -50981,6 +50982,327 @@ var tree_default = {
 					]]
 				}
 			]
+		},
+		"places": {
+			"lowL": "volley",
+			"upL": "wake",
+			"crown": "storm",
+			"upR": "wreath",
+			"lowR": "grave"
+		},
+		"small": {
+			"hp": {
+				"name": "Health",
+				"text": "3 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					3
+				]]
+			},
+			"st": {
+				"name": "Stamina",
+				"text": "5 more stamina.",
+				"fx": [[
+					"stamina",
+					"+",
+					5
+				]]
+			},
+			"re": {
+				"name": "Second Wind",
+				"text": "Stamina returns 5% faster.",
+				"fx": [[
+					"regen",
+					"x",
+					1.05
+				]]
+			},
+			"li": {
+				"name": "Light Attacks",
+				"text": "Light attacks hurt 4% more.",
+				"fx": [
+					[
+						"moves.light1.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.light2.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.light3.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.light4.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.light5.damage",
+						"x",
+						1.04
+					]
+				]
+			},
+			"lb": {
+				"name": "Unsteady Foe",
+				"text": "Light attacks shake balance 6% more.",
+				"fx": [
+					[
+						"moves.light1.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.light2.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.light3.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.light4.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.light5.balance",
+						"x",
+						1.06
+					]
+				]
+			},
+			"he": {
+				"name": "Heavy Attacks",
+				"text": "Heavy attacks hurt 5% more.",
+				"fx": [[
+					"moves.heavy.damage",
+					"x",
+					1.05
+				], [
+					"moves.spin.damage",
+					"x",
+					1.05
+				]]
+			},
+			"co": {
+				"name": "Counters",
+				"text": "Counters hurt 6% more.",
+				"fx": [[
+					"moves.counter.damage",
+					"x",
+					1.06
+				], [
+					"moves.verdict.damage",
+					"x",
+					1.06
+				]]
+			},
+			"me": {
+				"name": "Mending",
+				"text": "You heal 1 health every 10 seconds.",
+				"fx": [[
+					"mend",
+					"+",
+					.1
+				]]
+			},
+			"cd": {
+				"name": "Swift Return",
+				"text": "Every ability comes back 3% sooner.",
+				"fx": [
+					[
+						"moves.wake.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.wake.mirror.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.wake.reap.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.wake.ward.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.wreath.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.grave.cooldown",
+						"x",
+						.97
+					]
+				]
+			},
+			"do": {
+				"name": "Light Feet",
+				"text": "Dashing costs 6% less stamina.",
+				"fx": [[
+					"moves.dodge.cost",
+					"x",
+					.94
+				]]
+			},
+			"wc": {
+				"name": "Swordwake",
+				"text": "Swordwake and its masteries come back 4% sooner.",
+				"of": "wake",
+				"fx": [
+					[
+						"moves.wake.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.wake.mirror.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.wake.reap.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.wake.ward.cooldown",
+						"x",
+						.96
+					]
+				]
+			},
+			"wd": {
+				"name": "Swordwake",
+				"text": "The swords left behind hurt 6% more. So does Reaping Wake.",
+				"of": "wake",
+				"fx": [[
+					"moves.wake.damage",
+					"x",
+					1.06
+				], [
+					"moves.wake.reap.damage",
+					"x",
+					1.06
+				]]
+			},
+			"wl": {
+				"name": "Swordwake",
+				"text": "The dash carries you 6% further.",
+				"of": "wake",
+				"fx": [[
+					"moves.wake.distance",
+					"x",
+					1.06
+				]]
+			},
+			"vd": {
+				"name": "Thousandedge",
+				"text": "Every sword hurts 5% more.",
+				"of": "volley",
+				"fx": [[
+					"moves.volley.damage",
+					"x",
+					1.05
+				], [
+					"moves.volley.last",
+					"x",
+					1.05
+				]]
+			},
+			"vb": {
+				"name": "Thousandedge",
+				"text": "Every sword wears down balance 8% faster.",
+				"of": "volley",
+				"fx": [[
+					"moves.volley.balance",
+					"x",
+					1.08
+				], [
+					"moves.volley.lastBalance",
+					"x",
+					1.08
+				]]
+			},
+			"gd": {
+				"name": "Gravewing",
+				"text": "The landing hurts 5% more.",
+				"of": "grave",
+				"fx": [[
+					"moves.grave.damage",
+					"x",
+					1.05
+				]]
+			},
+			"gc": {
+				"name": "Gravewing",
+				"text": "Gravewing comes back 5% sooner.",
+				"of": "grave",
+				"fx": [[
+					"moves.grave.cooldown",
+					"x",
+					.95
+				]]
+			},
+			"rd": {
+				"name": "Bladewreath",
+				"text": "Its cuts hurt 6% more.",
+				"of": "wreath",
+				"fx": [[
+					"moves.wreath.damage",
+					"x",
+					1.06
+				]]
+			},
+			"rc": {
+				"name": "Bladewreath",
+				"text": "Bladewreath comes back 5% sooner.",
+				"of": "wreath",
+				"fx": [[
+					"moves.wreath.cooldown",
+					"x",
+					.95
+				]]
+			},
+			"sd": {
+				"name": "Swordstorm",
+				"text": "Every strike of the storm hurts 5% more.",
+				"of": "storm",
+				"fx": [[
+					"moves.storm.damage",
+					"x",
+					1.05
+				], [
+					"moves.storm.last",
+					"x",
+					1.05
+				]]
+			},
+			"sf": {
+				"name": "Swordstorm",
+				"text": "Hurting enemies fills Swordstorm 5% faster.",
+				"of": "storm",
+				"fx": [[
+					"callings.blade.surge.damage",
+					"x",
+					1.05
+				]]
+			}
 		}
 	},
 	oath: {
@@ -51324,14 +51646,567 @@ var tree_default = {
 					]]
 				}
 			]
+		},
+		"places": {
+			"lowL": "slam",
+			"upL": "wake",
+			"crown": "wall",
+			"upR": "ward",
+			"lowR": "bell"
+		},
+		"small": {
+			"hp": {
+				"name": "Health",
+				"text": "3 more health.",
+				"fx": [[
+					"hp",
+					"+",
+					3
+				]]
+			},
+			"st": {
+				"name": "Stamina",
+				"text": "5 more stamina.",
+				"fx": [[
+					"stamina",
+					"+",
+					5
+				]]
+			},
+			"re": {
+				"name": "Second Wind",
+				"text": "Stamina returns 5% faster.",
+				"fx": [[
+					"regen",
+					"x",
+					1.05
+				]]
+			},
+			"li": {
+				"name": "Light Attacks",
+				"text": "Light attacks hurt 4% more.",
+				"fx": [
+					[
+						"moves.oath1.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.oath2.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.bash.damage",
+						"x",
+						1.04
+					],
+					[
+						"moves.oath4.damage",
+						"x",
+						1.04
+					]
+				]
+			},
+			"lb": {
+				"name": "Unsteady Foe",
+				"text": "Light attacks shake balance 6% more.",
+				"fx": [
+					[
+						"moves.oath1.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.oath2.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.bash.balance",
+						"x",
+						1.06
+					],
+					[
+						"moves.oath4.balance",
+						"x",
+						1.06
+					]
+				]
+			},
+			"he": {
+				"name": "Heavy Attacks",
+				"text": "Heavy attacks hurt 5% more.",
+				"fx": [[
+					"moves.heavy.damage",
+					"x",
+					1.05
+				], [
+					"moves.spin.damage",
+					"x",
+					1.05
+				]]
+			},
+			"co": {
+				"name": "Counters",
+				"text": "Counters hurt 6% more.",
+				"fx": [[
+					"moves.counter.damage",
+					"x",
+					1.06
+				], [
+					"moves.verdict.damage",
+					"x",
+					1.06
+				]]
+			},
+			"me": {
+				"name": "Mending",
+				"text": "You heal 1 health every 10 seconds.",
+				"fx": [[
+					"mend",
+					"+",
+					.1
+				]]
+			},
+			"cd": {
+				"name": "Swift Return",
+				"text": "Every ability comes back 3% sooner.",
+				"fx": [
+					[
+						"moves.charge.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.charge.ram.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.charge.retort.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.charge.haven.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.bell.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.ward.cooldown",
+						"x",
+						.97
+					],
+					[
+						"moves.ward.alone",
+						"x",
+						.97
+					]
+				]
+			},
+			"do": {
+				"name": "Light Feet",
+				"text": "Dashing costs 6% less stamina.",
+				"fx": [[
+					"moves.dodge.cost",
+					"x",
+					.94
+				]]
+			},
+			"wc": {
+				"name": "Stand Between",
+				"text": "Stand Between and its masteries come back 4% sooner.",
+				"of": "wake",
+				"fx": [
+					[
+						"moves.charge.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.charge.ram.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.charge.retort.cooldown",
+						"x",
+						.96
+					],
+					[
+						"moves.charge.haven.cooldown",
+						"x",
+						.96
+					]
+				]
+			},
+			"wd": {
+				"name": "Stand Between",
+				"text": "The charge hurts 6% more. So does Siegebreaker's last blow.",
+				"of": "wake",
+				"fx": [[
+					"moves.charge.damage",
+					"x",
+					1.06
+				], [
+					"moves.drive.damage",
+					"x",
+					1.06
+				]]
+			},
+			"wl": {
+				"name": "Stand Between",
+				"text": "The charge carries you 6% further, and reaches friends 6% further away.",
+				"of": "wake",
+				"fx": [[
+					"moves.charge.distance",
+					"x",
+					1.06
+				], [
+					"moves.charge.friend",
+					"x",
+					1.06
+				]]
+			},
+			"vd": {
+				"name": "Answering Blow",
+				"text": "It hurts 5% more.",
+				"of": "slam",
+				"fx": [[
+					"moves.slam.damage",
+					"x",
+					1.05
+				], [
+					"moves.slam.more",
+					"x",
+					1.05
+				]]
+			},
+			"vb": {
+				"name": "Answering Blow",
+				"text": "It shakes balance 8% more.",
+				"of": "slam",
+				"fx": [[
+					"moves.slam.balance",
+					"x",
+					1.08
+				], [
+					"moves.slam.moreBalance",
+					"x",
+					1.08
+				]]
+			},
+			"gd": {
+				"name": "Oathbell",
+				"text": "Every toll hurts 5% more.",
+				"of": "bell",
+				"fx": [[
+					"moves.bell.tolls.*.damage",
+					"x",
+					1.05
+				]]
+			},
+			"gc": {
+				"name": "Oathbell",
+				"text": "Oathbell comes back 5% sooner.",
+				"of": "bell",
+				"fx": [[
+					"moves.bell.cooldown",
+					"x",
+					.95
+				]]
+			},
+			"rd": {
+				"name": "Sworn Ward",
+				"text": "It fills the shield by 2 more.",
+				"of": "ward",
+				"fx": [[
+					"moves.ward.force",
+					"+",
+					2
+				]]
+			},
+			"rc": {
+				"name": "Sworn Ward",
+				"text": "Sworn Ward comes back 5% sooner.",
+				"of": "ward",
+				"fx": [[
+					"moves.ward.cooldown",
+					"x",
+					.95
+				], [
+					"moves.ward.alone",
+					"x",
+					.95
+				]]
+			},
+			"sd": {
+				"name": "Last Wall",
+				"text": "The end of the wall hurts 5% more.",
+				"of": "wall",
+				"fx": [[
+					"moves.wall.last",
+					"x",
+					1.05
+				], [
+					"moves.wall.more",
+					"x",
+					1.05
+				]]
+			},
+			"sf": {
+				"name": "Last Wall",
+				"text": "The wall stands half a second longer.",
+				"of": "wall",
+				"fx": [[
+					"moves.wall.time",
+					"+",
+					.5
+				]]
+			}
 		}
+	},
+	smallCost: 1,
+	paths: [
+		{
+			"id": "rootL",
+			"from": "health2",
+			"to": "lowL",
+			"at": [[-.235, .285], [-.3, .35]]
+		},
+		{
+			"id": "rootR",
+			"from": "breath2",
+			"to": "lowR",
+			"at": [[.235, .285], [.3, .35]]
+		},
+		{
+			"id": "stemL",
+			"from": "hand2",
+			"to": "upL",
+			"at": [[-.09, .475], [-.165, .54]]
+		},
+		{
+			"id": "stemR",
+			"from": "hand2",
+			"to": "upR",
+			"at": [[.09, .475], [.165, .54]]
+		},
+		{
+			"id": "innerL",
+			"from": "lowL",
+			"to": "upL",
+			"at": [
+				[-.455, .43],
+				[-.485, .525],
+				[-.41, .6]
+			]
+		},
+		{
+			"id": "innerR",
+			"from": "lowR",
+			"to": "upR",
+			"at": [
+				[.455, .43],
+				[.485, .525],
+				[.41, .6]
+			]
+		},
+		{
+			"id": "neckL",
+			"from": "upL",
+			"to": "crown",
+			"at": [[-.215, .675], [-.13, .725]]
+		},
+		{
+			"id": "neckR",
+			"from": "upR",
+			"to": "crown",
+			"at": [[.215, .675], [.13, .725]]
+		},
+		{
+			"id": "midL",
+			"from": "lowL2",
+			"to": "upL2",
+			"at": [
+				[-.735, .525],
+				[-.69, .62],
+				[-.64, .7]
+			]
+		},
+		{
+			"id": "midR",
+			"from": "lowR2",
+			"to": "upR2",
+			"at": [
+				[.735, .525],
+				[.69, .62],
+				[.64, .7]
+			]
+		},
+		{
+			"id": "archL",
+			"from": "upL1",
+			"to": "crown1",
+			"at": [[-.33, .765], [-.215, .81]]
+		},
+		{
+			"id": "archR",
+			"from": "upR1",
+			"to": "crown2",
+			"at": [[.33, .775], [.19, .84]]
+		},
+		{
+			"id": "rimL",
+			"from": "lowL3b",
+			"to": "upL3a",
+			"at": [[-.925, .665], [-.865, .745]]
+		},
+		{
+			"id": "rimR",
+			"from": "lowR3b",
+			"to": "upR3a",
+			"at": [[.925, .665], [.865, .745]]
+		},
+		{
+			"id": "topL",
+			"from": "upL3b",
+			"to": "crown3a",
+			"at": [
+				[-.49, .985],
+				[-.385, .95],
+				[-.28, .985]
+			]
+		},
+		{
+			"id": "topR",
+			"from": "crown3b",
+			"to": "upR3b",
+			"at": [[.355, .95], [.48, .985]]
+		},
+		{
+			"id": "reachL",
+			"from": "lowL",
+			"to": "lowL3a",
+			"at": [
+				[-.55, .235],
+				[-.68, .24],
+				[-.82, .28]
+			]
+		},
+		{
+			"id": "reachR",
+			"from": "lowR",
+			"to": "lowR3a",
+			"at": [
+				[.55, .235],
+				[.68, .24],
+				[.82, .28]
+			]
+		},
+		{
+			"id": "webL",
+			"from": "innerL2",
+			"to": "midL2",
+			"at": [[-.555, .565], [-.625, .575]]
+		},
+		{
+			"id": "webR",
+			"from": "innerR2",
+			"to": "midR2",
+			"at": [[.555, .565], [.625, .575]]
+		},
+		{
+			"id": "sprayL",
+			"from": "archL2",
+			"to": "topL2",
+			"at": [[-.265, .865], [-.32, .91]]
+		},
+		{
+			"id": "sprayR",
+			"from": "archR2",
+			"to": "topR1",
+			"at": [[.235, .89], [.295, .925]]
+		},
+		{
+			"id": "footL",
+			"from": "health1",
+			"to": "reachL1",
+			"at": [[-.29, .125], [-.42, .165]]
+		},
+		{
+			"id": "footR",
+			"from": "breath1",
+			"to": "reachR1",
+			"at": [[.29, .125], [.42, .165]]
+		}
+	],
+	row: {
+		"rootL": ["hp", "vd"],
+		"rootR": ["me", "gd"],
+		"stemL": ["li", "wl"],
+		"stemR": ["cd", "rc"],
+		"innerL": [
+			"vd",
+			"li",
+			"wc"
+		],
+		"innerR": [
+			"gc",
+			"he",
+			"rc"
+		],
+		"neckL": ["wd", "sf"],
+		"neckR": ["rd", "sf"],
+		"midL": [
+			"vb",
+			"cd",
+			"wl"
+		],
+		"midR": [
+			"gd",
+			"st",
+			"rd"
+		],
+		"archL": ["wd", "sd"],
+		"archR": ["co", "sd"],
+		"rimL": ["lb", "wc"],
+		"rimR": ["re", "rc"],
+		"topL": [
+			"do",
+			"sf",
+			"sd"
+		],
+		"topR": ["co", "sd"],
+		"reachL": [
+			"hp",
+			"me",
+			"vd"
+		],
+		"reachR": [
+			"re",
+			"cd",
+			"gd"
+		],
+		"webL": ["st", "lb"],
+		"webR": ["cd", "do"],
+		"sprayL": ["cd", "re"],
+		"sprayR": ["me", "st"],
+		"footL": ["hp", "st"],
+		"footR": ["he", "hp"]
 	}
 };
 // src/rules/boons.js
 const MOTES = tree_default.motes;
 const NODES = Object.fromEntries(["blade", "oath"].map((c) => {
-	const out = {}, put = (group, list, kind) => list.forEach((n, i) => {
-		const last = i > 1, id = group + (last ? "3" + "ab"[i - 2] : i + 1);
+	const out = {}, D = tree_default[c], put = (group, list, kind) => list.forEach((n, i) => {
+		const last = i > 1, id = group + (last ? "3" + "ab"[i - 2] : i + 1), needs = i ? group + Math.min(i, 2) : null;
 		out[id] = {
 			...n,
 			id,
@@ -51339,25 +52214,60 @@ const NODES = Object.fromEntries(["blade", "oath"].map((c) => {
 			kind,
 			step: Math.min(i, 2),
 			cost: tree_default.cost[Math.min(i, 2)],
-			needs: i ? group + Math.min(i, 2) : null,
-			fork: last ? group : null
+			needs,
+			fork: last ? group : null,
+			free: !i,
+			opens: needs ? [needs] : []
 		};
 	});
-	for (const [g, l] of Object.entries(tree_default[c].body)) put(g, l, "body");
-	for (const [g, l] of Object.entries(tree_default[c].boughs)) put(g, l, "bough");
+	for (const [g, l] of Object.entries(D.body)) put(g, l, "body");
+	for (const [g, l] of Object.entries(D.boughs)) put(g, l, "bough");
+	const real = (place) => {
+		const m = /^(lowL|upL|crown|upR|lowR)(.*)$/.exec(place);
+		return m ? D.places[m[1]] + m[2] : place;
+	};
+	for (const p of tree_default.paths) p.at.forEach((at, i) => {
+		const { of, ...n } = D.small[tree_default.row[p.id][i]], id = p.id + (i + 1), ends = [i ? p.id + i : real(p.from), i < p.at.length - 1 ? p.id + (i + 2) : real(p.to)];
+		out[id] = {
+			...n,
+			id,
+			at,
+			path: p.id,
+			group: of || null,
+			kind: "small",
+			step: 0,
+			cost: tree_default.smallCost,
+			needs: null,
+			fork: null,
+			free: ends.some((e) => D.boughs[e]),
+			ends,
+			opens: []
+		};
+	});
+	for (const n of Object.values(out)) if (n.ends) {
+		for (const e of n.ends) if (out[e]) {
+			n.opens.push(e);
+			if (!out[e].ends?.includes(n.id)) out[e].opens.push(n.id);
+		}
+	}
 	return [c, out];
 }));
 const spent = (calling, list) => list.reduce((n, id) => n + (NODES[calling][id]?.cost || 0), 0);
+const blocked = (N, list, n) => !!n.fork && list.some((o) => N[o].fork === n.fork && o !== n.id), open = (n, list) => n.free || n.opens.some((o) => list.includes(o));
 function mayLight(calling, list, id, motes) {
-	const N = NODES[calling], n = N[id];
-	return !!n && !list.includes(id) && (!n.needs || list.includes(n.needs)) && !(n.fork && list.some((o) => N[o].fork === n.fork)) && spent(calling, list) + n.cost <= motes;
+	const N = NODES[calling], n = Object.hasOwn(N, id) ? N[id] : null;
+	return !!n && !list.includes(id) && open(n, list) && !blocked(N, list, n) && spent(calling, list) + n.cost <= motes;
 }
 function cleanBoons(calling, list, motes = MOTES.most) {
-	const out = [];
-	if (Array.isArray(list)) {
-		for (const id of Object.keys(NODES[calling])) if (list.includes(id) && mayLight(calling, out, id, motes)) out.push(id);
+	const want = Array.isArray(list) ? Object.keys(NODES[calling]).filter((id) => list.includes(id)) : [], out = [];
+	for (let more = true; more;) {
+		more = false;
+		for (const id of want) if (mayLight(calling, out, id, motes)) {
+			out.push(id);
+			more = true;
+		}
 	}
-	return out;
+	return want.filter((id) => out.includes(id));
 }
 function change(hero, fx) {
 	const out = structuredClone(hero);
@@ -51387,6 +52297,15 @@ const TREE = {
 	z: -2,
 	scale: 4.3
 };
+function random(seed) {
+	let s = seed >>> 0;
+	return () => {
+		s = s + 0x6d2b79f5 | 0;
+		let t = Math.imul(s ^ s >>> 15, 1 | s);
+		t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+		return ((t ^ t >>> 14) >>> 0) / 4294967296;
+	};
+}
 const hash = (x, y) => {
 	const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
 	return h - Math.floor(h);
@@ -51484,7 +52403,7 @@ function jump(d, h, speed) {
 		id: h.id
 	});
 }
-function rise(d, h, input, dt) {
+function rise$1(d, h, input, dt) {
 	const L = d.land;
 	if (h.climb) {
 		const c = h.climb;
@@ -51569,6 +52488,1133 @@ function rise(d, h, input, dt) {
 		if (fell > 3) h.speed *= .45;
 	}
 }
+const river = (z) => Math.sin(z * .045 + .4) * 10 + Math.sin(z * .11 + 1) * 3;
+const LIFT = {
+	x: 0,
+	z: 67,
+	r: 2.6
+}, CAMP = {
+	x: -10,
+	z: 51,
+	r: 8.5
+}, POOL = {
+	x: 0,
+	z: -64,
+	r: 21
+}, HOUSE = {
+	x: -33,
+	z: 4,
+	r: 3.4,
+	turn: .9
+};
+const FIRES = [
+	{
+		id: "camp",
+		x: CAMP.x,
+		z: CAMP.z,
+		always: true
+	},
+	{
+		id: "ford",
+		x: 15,
+		z: 25
+	},
+	{
+		id: "hollow",
+		x: -17,
+		z: -8
+	},
+	{
+		id: "rise",
+		x: 25,
+		z: -27
+	}
+];
+const TRUNKS = [
+	[
+		-23,
+		31,
+		4.4
+	],
+	[
+		27,
+		9,
+		5.2
+	],
+	[
+		-33,
+		-20,
+		4.8
+	],
+	[
+		9,
+		-30,
+		3.8
+	],
+	[
+		36,
+		-44,
+		5.2
+	],
+	[
+		-20,
+		-47,
+		4
+	],
+	[
+		31,
+		47,
+		4.4
+	],
+	[
+		-37,
+		58,
+		4.6
+	]
+];
+const PILLARS = [
+	[
+		-12.5,
+		-70,
+		1.7
+	],
+	[
+		13,
+		-59,
+		1.9
+	],
+	[
+		-7,
+		-52.5,
+		1.5
+	]
+];
+const SUN = [
+	.21,
+	.9,
+	-.36
+];
+[
+	[
+		-7,
+		46,
+		2.6
+	],
+	[
+		5,
+		27,
+		3.1
+	],
+	[
+		-12,
+		14,
+		2.6
+	],
+	[
+		17,
+		7,
+		3
+	],
+	[
+		-19,
+		-6,
+		2.8
+	],
+	[
+		2,
+		-20,
+		2.7
+	],
+	[
+		24,
+		-26,
+		2.8
+	],
+	[
+		-3,
+		-60,
+		5.2
+	],
+	[
+		10,
+		-72,
+		3
+	],
+	[
+		-30,
+		24,
+		2.6
+	],
+	[
+		36,
+		22,
+		3
+	]
+].map(([x, z, s]) => [
+	x + SUN[0] / SUN[1] * 58,
+	z + SUN[2] / SUN[1] * 58,
+	s
+]);
+const trail = (z) => river(z) * .55 + (z > 30 ? -5 : 4) * smooth(66, 48, z) * smooth(-46, -20, z);
+const NESTS = [
+	[
+		"hound",
+		20,
+		20
+	],
+	[
+		"hound",
+		22,
+		23
+	],
+	[
+		"hound",
+		18.5,
+		22.5
+	],
+	[
+		"lampwick",
+		3,
+		12
+	],
+	[
+		"reacher",
+		-12,
+		15
+	],
+	[
+		"lampwick",
+		-22,
+		-10
+	],
+	[
+		"hound",
+		-21,
+		-30
+	],
+	[
+		"hound",
+		-23.5,
+		-28
+	],
+	[
+		"hound",
+		-19,
+		-32
+	],
+	[
+		"reacher",
+		14,
+		-22
+	],
+	[
+		"reacher",
+		27,
+		-35
+	],
+	[
+		"lampwick",
+		21,
+		-30
+	],
+	[
+		"lampwick",
+		-7,
+		-41
+	]
+];
+const GROVE = (() => {
+	const R = random(61), out = [], clear = [
+		[LIFT, 7],
+		[CAMP, 11],
+		[POOL, 24],
+		[HOUSE, 8],
+		...FIRES.map((f) => [f, 5.5]),
+		...NESTS.map(([, x, z]) => [{
+			x,
+			z
+		}, 3])
+	];
+	for (let i = 0; i < 9e3 && out.length < 240; i++) {
+		const x = (R() - .5) * 124, z = -94 + R() * 180, far = Math.abs(x) > 41 || z > 74 || z < -86;
+		if (!far && (R() > .36 || Math.abs(x - river(z)) < 7 || Math.abs(x - trail(z)) < 4)) continue;
+		if (clear.some(([p, r]) => Math.hypot(x - p.x, z - p.z) < r) || TRUNKS.some(([a, b, r]) => Math.hypot(x - a, z - b) < r * 1.7) || out.some((o) => Math.hypot(x - o.x, z - o.z) < (far ? 3 : 4.2))) continue;
+		out.push({
+			x,
+			z,
+			s: .95 + R() * R() * 1.5 + (far ? .75 : 0),
+			turn: R() * 6.283,
+			slim: R() < .62,
+			far
+		});
+	}
+	return out;
+})();
+const HEAPS = (() => {
+	const R = random(29), jit = (a) => (R() - .5) * 2 * a, out = [], clear = [
+		[LIFT, 6],
+		[CAMP, 10],
+		[POOL, 29],
+		[HOUSE, 7],
+		...FIRES.map((f) => [f, 4.5]),
+		...NESTS.map(([, x, z]) => [{
+			x,
+			z
+		}, 4])
+	];
+	for (let i = 0; out.length < 26 && i < 1500; i++) {
+		const x = jit(46), z = -84 + R() * 160;
+		if (R() < (Math.abs(Math.abs(x - river(z)) - 5.2) < 2.6 ? .9 : .05) && Math.abs(x - trail(z)) > 3.6 && !clear.some(([p, r]) => Math.hypot(x - p.x, z - p.z) < r) && out.every((o) => Math.hypot(o.x - x, o.z - z) > 6)) out.push({
+			x,
+			z,
+			s: .55 + R() * .75,
+			turn: R() * 6.283,
+			tip: jit(.12),
+			roll: jit(.12)
+		});
+	}
+	for (let i = 0; i < 20; i++) {
+		const a = i / 20 * 6.283 + jit(.1), r = 30.5 + R() * 3;
+		if (Math.abs(Math.sin(a) - 1) < .12) continue;
+		out.push({
+			x: POOL.x + Math.cos(a) * r,
+			z: POOL.z + Math.sin(a) * r,
+			s: .9 + R() * 1.3,
+			turn: R() * 6.283,
+			tip: jit(.2),
+			roll: jit(.2)
+		});
+	}
+	return out;
+})();
+const STONES = [
+	[
+		-.9,
+		.78,
+		.6
+	],
+	[
+		.89,
+		.71,
+		.81
+	],
+	[
+		.19,
+		-.97,
+		.79
+	],
+	[
+		2.63,
+		-1.12,
+		1.05
+	],
+	[
+		3.37,
+		.72,
+		1.1
+	],
+	[
+		-2.13,
+		-1.15,
+		.98
+	],
+	[
+		-2.96,
+		.72,
+		.85
+	]
+];
+const ROCKS = HEAPS.flatMap((h) => STONES.map(([x, z, r]) => ({
+	x: h.x + (x * Math.cos(h.turn) + z * Math.sin(h.turn)) * h.s,
+	z: h.z + (z * Math.cos(h.turn) - x * Math.sin(h.turn)) * h.s,
+	r: r * .78 * h.s,
+	tall: r * .95 * h.s
+}))).filter((o) => o.r > .4);
+const house = (a) => ({
+	x: HOUSE.x + Math.sin(a) * 2.5,
+	z: HOUSE.z + Math.cos(a) * 2.5
+});
+[
+	...[...TRUNKS, ...PILLARS].map(([x, z, r]) => ({
+		x,
+		z,
+		r: r * 1.12,
+		trunk: true
+	})),
+	...FIRES.map((f) => ({
+		x: f.x,
+		z: f.z,
+		r: .55
+	})),
+	...[
+		1.4,
+		2.5,
+		3.6,
+		4.7
+	].map((k) => ({
+		...house(HOUSE.turn + k),
+		r: 1.5
+	})),
+	...GROVE.filter((t) => !t.far).map((t) => ({
+		x: t.x,
+		z: t.z,
+		r: .16 * t.s
+	})),
+	...ROCKS.map((o) => ({
+		x: o.x,
+		z: o.z,
+		r: o.r
+	}))
+];
+const BURROWS = TRUNKS.slice(0, 7).map(([x, z, r]) => {
+	const a = Math.atan2(-x, 4 - z);
+	return [x + Math.sin(a) * (r * 1.12 + 1), z + Math.cos(a) * (r * 1.12 + 1)];
+});
+// src/rules/underwood.js
+const say = (d, f, type, more) => d.events.push({
+	type,
+	who: f.who,
+	id: f.id,
+	n: f.act?.n ?? f.count ?? 0,
+	...more
+});
+const at = (h, p, r) => Math.hypot(h.x - p.x, h.z - p.z) < r;
+const sheltering = (d, h) => !!h && !!d.wood && at(h, CAMP, CAMP.r);
+const burning = (d) => FIRES.filter((p) => p.always || d.wood.fires[p.id] > 0);
+const hunted = (d, h) => !!d.wood && (h.torch || burning(d).some((p) => at(h, p, 7)));
+function newWood(d) {
+	d.wood = {
+		clock: 0,
+		hour: "day",
+		dark: 0,
+		fires: Object.fromEntries(FIRES.map((p) => [p.id, 0])),
+		born: 0,
+		next: 6,
+		asked: null,
+		soup: 0,
+		house: "warm",
+		won: false,
+		count: 0
+	};
+	d.shots = [];
+	for (const [kind, x, z] of NESTS) rise(d, kind, x, z);
+	rise(d, "hart", POOL.x, POOL.z - 6);
+}
+function rise(d, kind, x, z, mode = "wait") {
+	const f = newFoe(d.data.beasts[kind], kind, kind[0] + ++d.wood.count, x, z, kind === "hart" ? 0 : d.rnd() * 6.283);
+	f.y = d.land.height(x, z);
+	d.foes.push(f);
+	if (d.heroes.length > 1) grow(d, f);
+	f.mode = mode;
+	return f;
+}
+function haunt(d, f, K) {
+	const w = d.wood, wide = K.wake + (K.dark - K.wake) * w.dark;
+	let best = null, least = 1e400;
+	for (const h of standing(d)) {
+		if (sheltering(d, h)) continue;
+		const l = far(f, h);
+		if (l < (K.huge ? K.wake : wide * (hunted(d, h) && w.dark > .3 ? d.data.beasts.wood.lit : 1) * (h.speed < 2.2 && !h.act ? .7 : 1)) && l < least) {
+			least = l;
+			best = h;
+		}
+	}
+	if (best) return best;
+	if (K.huge) return null;
+	if (f.kind !== "lampwick" && w.dark > .8) {
+		if (f.mode === "wait") {
+			f.mode = "roam";
+			f.goal = null;
+		}
+		if (!f.goal || d.rnd() < .004) {
+			const fire = FIRES.filter((p) => w.fires[p.id] > 0 && at(f, p, d.data.beasts.wood.lure)).sort((a, b) => Math.hypot(a.x - f.x, a.z - f.z) - Math.hypot(b.x - f.x, b.z - f.z))[0], h = standing(d)[Math.floor(d.rnd() * standing(d).length)];
+			const a = d.rnd() * 6.283, r = 9 + d.rnd() * 14;
+			f.goal = fire ? [
+				fire.x + Math.sin(a) * 3,
+				fire.z + Math.cos(a) * 3,
+				1.5
+			] : h && !sheltering(d, h) ? [
+				h.x + Math.sin(a) * r,
+				h.z + Math.cos(a) * r,
+				2
+			] : [
+				f.home[0] + Math.sin(a) * 8,
+				f.home[1] + Math.cos(a) * 8,
+				2
+			];
+		}
+	} else if (f.mode === "roam" && w.dark < .4) {
+		f.goal = null;
+		f.mode = "home";
+		f.act = null;
+	}
+	return null;
+}
+function stepWood(d, dt) {
+	const w = d.wood, B = d.data.beasts.wood, hart = d.foes.find((f) => f.kind === "hart"), long = B.day + B.dusk + B.night + B.dawn, was = w.hour;
+	w.clock += dt;
+	const t = w.clock % long;
+	w.hour = w.won ? "day" : t < B.day ? "day" : t < B.day + B.dusk ? "dusk" : t < long - B.dawn ? "night" : "dawn";
+	let dark = w.hour === "day" ? 0 : w.hour === "dusk" ? (t - B.day) / B.dusk : w.hour === "night" ? 1 : (long - t) / B.dawn;
+	if (hart?.hp > 0 && hart.fury && hart.mode !== "wait") dark = 1;
+	w.dark += Math.max(-dt * .4, Math.min(dt * .4, dark - w.dark));
+	if (w.hour !== was) d.events.push({
+		type: "hour",
+		who: "wood",
+		id: w.hour,
+		n: Math.floor(w.clock)
+	});
+	for (const p of FIRES) if (w.fires[p.id] > 0) {
+		w.fires[p.id] = Math.max(0, w.fires[p.id] - dt);
+		if (!w.fires[p.id]) d.events.push({
+			type: "fireOut",
+			who: "wood",
+			id: p.id,
+			x: p.x,
+			z: p.z
+		});
+	}
+	if (w.asked) {
+		const h = d.heroes.find((o) => o.id === w.asked), p = h && FIRES.find((q) => !q.always && !w.fires[q.id] && at(h, q, 2.4));
+		w.asked = null;
+		if (h?.hp > 0) {
+			if (p) {
+				w.fires[p.id] = B.burn;
+				d.events.push({
+					type: "kindle",
+					who: "hero",
+					id: h.id,
+					name: p.id,
+					x: p.x,
+					z: p.z,
+					n: d.tick
+				});
+				for (const f of d.foes) if (f.mode === "roam") f.goal = null;
+			} else {
+				h.torch = !h.torch;
+				d.events.push({
+					type: "torch",
+					who: "hero",
+					id: h.id,
+					name: h.torch ? "on" : "off",
+					n: d.tick
+				});
+			}
+		}
+	}
+	const quiet = calm(d);
+	for (const h of d.heroes) if (h.hp > 0) {
+		if (hunted(d, h) && !h.tired) h.stamina = Math.min(own(d, h).stamina, h.stamina + own(d, h).regen * B.warm * dt);
+		if (sheltering(d, h) && quiet) h.hp = Math.min(h.max, h.hp + B.rest * dt);
+	}
+	stepHouse(d, dt);
+	if (w.won) return;
+	const own_ = d.foes.filter((f) => f.hp > 0 && f.kind !== "hart");
+	if (hart?.hp > 0 && hart.mode !== "wait" && hart.mode !== "home") {
+		for (const h of d.heroes) {
+			const l = Math.hypot(h.x - POOL.x, h.z - POOL.z);
+			if (l > POOL.r + .5) {
+				h.x = POOL.x + (h.x - POOL.x) / l * (POOL.r + .5);
+				h.z = POOL.z + (h.z - POOL.z) / l * (POOL.r + .5);
+			}
+		}
+		if (hart.turned && !hart.act?.m.roar) {
+			w.next -= dt;
+			const prey = standing(d).filter((h) => !hunted(d, h));
+			if (w.next <= 0 && prey.length && own_.filter((f) => far(f, hart) < 40 && f.mode === "think").length < 3) {
+				w.next = B.called[0] + d.rnd() * (B.called[1] - B.called[0]);
+				const a = d.rnd() * 6.283;
+				for (const k of [0, .5]) {
+					const f = rise(d, "hound", POOL.x + Math.sin(a + k) * (POOL.r - 1), POOL.z + Math.cos(a + k) * (POOL.r - 1), "think");
+					f.born = true;
+					f.timer = 1;
+					f.target = prey[0].id;
+					say(d, f, "born", {
+						x: f.x,
+						z: f.z
+					});
+				}
+			} else if (w.next <= 0) w.next = 2;
+		}
+	} else if (w.hour === "night" && !d.over) {
+		w.next -= dt;
+		if (w.next <= 0) {
+			w.next = B.born[0] + d.rnd() * (B.born[1] - B.born[0]);
+			if (own_.filter((f) => f.kind !== "lampwick").length < B.most + B.mostEach * d.heroes.length) {
+				const spots = BURROWS.filter(([x, z]) => standing(d).every((h) => Math.hypot(h.x - x, h.z - z) > 13));
+				if (spots.length) {
+					const [x, z] = spots[Math.floor(d.rnd() * spots.length)], f = rise(d, d.rnd() < .7 ? "hound" : "reacher", x, z, "roam");
+					f.born = true;
+					say(d, f, "born", {
+						x,
+						z
+					});
+				}
+			}
+		}
+	}
+	if (w.hour === "day") {
+		for (const f of d.foes) if (f.born && f.hp > 0 && f.mode !== "think" && !f.wilting) {
+			f.wilting = true;
+			f.hp = 0;
+			say(d, f, "wilt", {
+				x: f.x,
+				z: f.z
+			});
+		}
+	}
+	d.foes = d.foes.filter((f) => f.hp > 0 || f.gone < (f.kind === "hart" ? 60 : 9));
+}
+const DOOR = {
+	x: HOUSE.x + Math.sin(HOUSE.turn) * 3.6,
+	z: HOUSE.z + Math.cos(HOUSE.turn) * 3.6
+};
+function stepHouse(d, dt) {
+	const w = d.wood, B = d.data.beasts.wood;
+	if (w.house === "cold") return;
+	const near = standing(d).filter((h) => at(h, DOOR, 2.6));
+	if (w.house === "warm" && standing(d).some((h) => at(h, DOOR, 9))) {
+		w.house = "open";
+		d.events.push({
+			type: "offer",
+			who: "wood",
+			id: "house",
+			n: 1
+		});
+	}
+	if (!near.length) return;
+	for (const h of near) h.hp = Math.min(h.max, h.hp + B.soupHeal * dt);
+	if (!w.soup) d.events.push({
+		type: "soup",
+		who: "wood",
+		id: "house",
+		n: 1
+	});
+	w.soup += dt;
+	if (w.soup > B.soup) {
+		w.house = "cold";
+		d.events.push({
+			type: "betray",
+			who: "wood",
+			id: "house",
+			n: 1,
+			x: HOUSE.x,
+			z: HOUSE.z
+		});
+		for (const k of [
+			-.75,
+			0,
+			.75
+		]) {
+			const a = HOUSE.turn + k, f = rise(d, "reacher", HOUSE.x + Math.sin(a) * 9, HOUSE.z + Math.cos(a) * 9, "think");
+			f.target = near[0].id;
+			f.timer = 1 + Math.abs(k);
+			f.facing = a + Math.PI;
+			say(d, f, "born", {
+				x: f.x,
+				z: f.z
+			});
+		}
+	}
+}
+let nobody = (id, x, z) => ({
+	id,
+	who: "foe",
+	x,
+	z,
+	y: 0,
+	hp: 1,
+	max: 1,
+	balance: 1e9,
+	balanceMax: 1e9,
+	act: null,
+	stun: 0
+});
+function cast(d, f, m, h) {
+	const put = (s) => d.shots.push({
+		id: ++d.wood.count,
+		by: f.id,
+		from: f.kind,
+		move: f.act.name,
+		t: 0,
+		hits: [],
+		...s
+	});
+	if (m.cast === "seeds") for (let i = 0; i < m.count; i++) {
+		const a = f.facing + (i - (m.count - 1) / 2) * .6;
+		put({
+			kind: "seed",
+			x: f.x + Math.sin(a) * .5,
+			z: f.z + Math.cos(a) * .5,
+			y: f.y + 1.3,
+			angle: a,
+			target: h.id,
+			wait: i * .12
+		});
+	}
+	if (m.cast === "ring") put({
+		kind: "ring",
+		x: f.x,
+		z: f.z,
+		r: f.kind === "hart" ? 1.6 : .5,
+		wide: m.wide
+	});
+	if (m.cast === "roots") standing(d).forEach((o, k) => {
+		for (let i = 0; i < m.count; i++) put({
+			kind: "root",
+			x: o.x,
+			z: o.z,
+			target: o.id,
+			wait: i * m.every + k * .1,
+			set: false
+		});
+	});
+}
+function stepShots(d, dt) {
+	for (const s of d.shots) {
+		s.t += dt;
+		const m = d.data.beasts[s.from].moves[s.move], from = d.foes.find((f) => f.id === s.by && f.hp > 0) || nobody(s.by, s.x, s.z), t = s.t - (s.wait || 0);
+		if (t < 0) continue;
+		if (s.kind === "seed") {
+			const h = d.heroes.find((o) => o.id === s.target && o.hp > 0);
+			if (h) s.angle += Math.max(-m.turn * dt, Math.min(m.turn * dt, wrap(Math.atan2(h.x - s.x, h.z - s.z) - s.angle)));
+			s.x += Math.sin(s.angle) * m.speed * dt;
+			s.z += Math.cos(s.angle) * m.speed * dt;
+			s.y += (d.land.height(s.x, s.z) + 1.15 - s.y) * (1 - Math.exp(-3 * dt));
+			for (const o of standing(d)) if (!s.done && Math.hypot(o.x - s.x, o.z - s.z) < .6 && Math.abs(o.y + 1.1 - s.y) < 1.2 && !o.safe) {
+				s.done = true;
+				land(d, from, o, {
+					damage: m.damage,
+					guard: m.guard,
+					balance: 0,
+					shot: true
+				}, s.x - Math.sin(s.angle), s.z - Math.cos(s.angle), 7e5 + s.id);
+			}
+			if (!s.done && (t > m.life || d.land.solids.some((q) => Math.hypot(q.x - s.x, q.z - s.z) < q.r))) s.done = true;
+			if (s.done) d.events.push({
+				type: "pop",
+				who: "wood",
+				id: s.by,
+				n: s.id,
+				x: s.x,
+				y: s.y,
+				z: s.z
+			});
+		} else if (s.kind === "ring") {
+			s.r += m.speed * dt;
+			for (const o of standing(d)) if (!s.hits.includes(o.id) && Math.abs(Math.hypot(o.x - s.x, o.z - s.z) - s.r) < .45) {
+				s.hits.push(o.id);
+				if (o.y - d.land.height(o.x, o.z) < .4) land(d, from, o, m, s.x, s.z, 7e5 + s.id);
+				else d.events.push({
+					type: "cleared",
+					who: "hero",
+					id: o.id,
+					n: s.id
+				});
+			}
+			if (s.r > s.wide) s.done = true;
+		} else if (s.kind === "root") {
+			if (!s.set) {
+				s.set = true;
+				const h = d.heroes.find((o) => o.id === s.target);
+				if (h) {
+					s.x = h.x + (h.vx || 0) * .35;
+					s.z = h.z + (h.vz || 0) * .35;
+				}
+				d.events.push({
+					type: "stir",
+					who: "wood",
+					id: s.by,
+					n: s.id,
+					x: s.x,
+					z: s.z
+				});
+			}
+			if (!s.struck && t >= m.delay) {
+				s.struck = true;
+				d.events.push({
+					type: "erupt",
+					who: "wood",
+					id: s.by,
+					n: s.id,
+					x: s.x,
+					z: s.z
+				});
+				for (const o of standing(d)) if (Math.hypot(o.x - s.x, o.z - s.z) < m.radius && o.y - d.land.height(o.x, o.z) < 1.4) land(d, from, o, m, s.x, s.z, 7e5 + s.id);
+			}
+			if (t > m.delay + 1.6) s.done = true;
+		} else if (s.kind === "burst" && s.t >= m.delay) {
+			s.done = true;
+			d.events.push({
+				type: "burst",
+				who: "wood",
+				id: s.by,
+				n: s.id,
+				x: s.x,
+				z: s.z
+			});
+			for (const o of standing(d)) if (Math.hypot(o.x - s.x, o.z - s.z) < m.radius) land(d, from, o, m, s.x, s.z, 7e5 + s.id);
+			for (const f of d.foes) if (f.hp > 0 && !f.hidden && Math.hypot(f.x - s.x, f.z - s.z) < m.radius + .4) {
+				f.hp -= m.foes;
+				d.events.push({
+					type: "hit",
+					who: "foe",
+					id: f.id,
+					by: s.by,
+					n: 7e5 + s.id,
+					damage: m.foes,
+					heavy: true
+				});
+				if (f.hp <= 0) {
+					f.hp = 0;
+					slain(d, f, standing(d)[0] || d.heroes[0]);
+				} else if (!kindOf(d, f).huge) floor(f, s, 1.1);
+				if (f.mode === "wait") rouse(d, f, standing(d)[0]);
+			}
+		}
+	}
+	d.shots = d.shots.filter((s) => !s.done);
+}
+function slain(d, f, by) {
+	const K = kindOf(d, f);
+	f.gone = 0;
+	f.hidden = false;
+	f.angle = Math.atan2(f.x - by.x, f.z - by.z);
+	d.events.push({
+		type: "slain",
+		who: "foe",
+		id: f.id,
+		by: by.id,
+		name: f.kind,
+		x: f.x,
+		z: f.z
+	});
+	if (f.kind === "lampwick") d.shots.push({
+		id: ++d.wood.count,
+		by: f.id,
+		from: "lampwick",
+		move: "burst",
+		kind: "burst",
+		x: f.x,
+		z: f.z,
+		t: 0,
+		hits: []
+	});
+	if (f.kind === "hart") {
+		d.wood.won = true;
+		for (const o of d.foes) if (o.born && o.hp > 0) {
+			o.hp = 0;
+			o.wilting = true;
+			say(d, o, "wilt", {
+				x: o.x,
+				z: o.z
+			});
+		}
+	}
+	for (const [item, odds] of K.loot || []) for (const h of d.heroes) if (far(h, f) < 45 && d.rnd() < odds) {
+		h.pack = {
+			...h.pack,
+			[item]: (h.pack?.[item] || 0) + 1
+		};
+		d.events.push({
+			type: "loot",
+			who: "hero",
+			id: h.id,
+			name: item,
+			n: f.id + item + h.pack[item]
+		});
+	}
+	for (const h of d.heroes) if (creed(d, h) && far(h, f) < 20) h.stamina = Math.min(own(d, h).stamina, h.stamina + 15);
+}
+// src/rules/beasts.js
+const attacking = (d, f, id) => d.foes.filter((o) => o !== f && o.hp > 0 && o.target === id && o.act?.m.hit && phase(o.act) !== "rest").length;
+function rouse(d, f, h, quietly) {
+	if (f.mode !== "wait" && f.mode !== "roam") return;
+	f.mode = "think";
+	f.target = h?.id ?? null;
+	f.timer = .5 + d.rnd() * .7;
+	d.events.push({
+		type: "wake",
+		who: "foe",
+		id: f.id
+	});
+	if (!quietly && f.kind === "hound") {
+		for (const o of d.foes) if (o.kind === "hound" && o !== f && o.hp > 0 && far(o, f) < 13) rouse(d, o, h, true);
+	}
+}
+function go(d, f, forward, side, dt, firm = 8) {
+	const s = Math.sin(f.facing), c = Math.cos(f.facing), k = 1 - Math.exp(-firm * dt);
+	f.vx += (s * forward + c * side - f.vx) * k;
+	f.vz += (c * forward - s * side - f.vz) * k;
+	f.x += f.vx * dt;
+	f.z += f.vz * dt;
+	f.speed = Math.hypot(f.vx, f.vz);
+	f.stride += f.speed * dt * 3.4;
+}
+function walkTo(d, f, x, z, pace, dt, close = 1.2) {
+	const l = Math.hypot(x - f.x, z - f.z);
+	if (l < close) {
+		go(d, f, 0, 0, dt);
+		return true;
+	}
+	let way = Math.atan2(x - f.x, z - f.z);
+	for (const s of d.land.solids) {
+		const a = s.x - f.x, b = s.z - f.z, m = Math.hypot(a, b);
+		if (m > s.r + 3 || m > l) continue;
+		const off = wrap(Math.atan2(a, b) - way);
+		if (Math.abs(off) < 1.1) way -= (off < 0 ? -1 : 1) * (1.1 - Math.abs(off));
+	}
+	f.facing = towards(f.facing, way, 4 * dt);
+	go(d, f, pace, 0, dt);
+	return false;
+}
+const HABITS = {
+	hound(d, f, h, near) {
+		const behind = Math.abs(wrap(Math.atan2(f.x - h.x, f.z - h.z) - h.facing)) > 1.9;
+		if (attacking(d, f, h.id) > d.heroes.length) return null;
+		if (!f.howled && d.wood && f.hp < f.max * .6 && near > 3 && d.rnd() < .35) {
+			f.howled = true;
+			return "howl";
+		}
+		if (near > 2.6 && near < 6.6 && d.rnd() < (behind ? .85 : .6)) return "lunge";
+		return "snap";
+	},
+	reacher(d, f, h, near) {
+		if (attacking(d, f, h.id) > d.heroes.length) return null;
+		if (near > 6 && !h.torch && !hunted(d, h) && d.rnd() < .55) return "sink";
+		return near > 3 && d.rnd() < .45 ? "pin" : "rake";
+	},
+	lampwick(d, f, h, near) {
+		return near < 3.4 ? "bloom" : "seeds";
+	},
+	hart(d, f, h, near) {
+		const off = Math.abs(wrap(Math.atan2(h.x - f.x, h.z - f.z) - f.facing)), r = d.rnd(), angry = f.fury;
+		if (off > 2 && near < 4) return "kick";
+		if (near > 7) return r < .6 ? "charge" : "roots";
+		if (d.panic >= 2 && r < .5) {
+			d.panic = 0;
+			return "stamp";
+		}
+		return r < .42 ? "toss" : r < (angry ? .66 : .6) ? "stamp" : r < .82 ? "roots" : "charge";
+	}
+};
+const START = {
+	snap: 2.1,
+	rake: 3.1,
+	pin: 4.4,
+	toss: 3.9,
+	lunge: 6.4,
+	stamp: 7,
+	seeds: 11,
+	bloom: 4
+};
+function stepBeast(d, f, dt) {
+	const K = kindOf(d, f), M = K.moves;
+	if (f.hp <= 0) {
+		f.gone += dt;
+		f.speed = 0;
+		return;
+	}
+	f.safe = f.hidden;
+	f.age = (f.age || 0) + dt;
+	if (f.stun > 0) {
+		f.stun -= dt;
+		f.speed = f.vx = f.vz = 0;
+		f.hidden = false;
+		if (f.down) slide(f, dt, K.huge ? 0 : 7);
+		if (f.stun <= 0) {
+			f.open = f.down = false;
+			f.timer = .25 + d.rnd() * .4;
+			if (f.mode === "wait") f.mode = "think";
+		}
+		return;
+	}
+	f.balance = Math.min(f.balanceMax, f.balance + K.balanceRegen * dt);
+	if (f.mode === "wait" || f.mode === "roam") {
+		const seen = haunt(d, f, K);
+		if (seen) rouse(d, f, seen);
+		else if (f.mode === "roam") {
+			const to = f.goal;
+			if (!to || walkTo(d, f, to[0], to[1], K.walk * 1.15, dt, to[2] || 2)) f.goal = null;
+		} else f.speed = f.vx = f.vz = 0;
+		return;
+	}
+	let h = quarry(d);
+	if (h && h.who === "hero" && sheltering(d, h) && !K.huge) h = standing(d).find((o) => !sheltering(d, o)) || null;
+	if (h && h.who === "hero") f.target = h.id;
+	if (!h || far(f, h) > K.leash && !f.act) {
+		f.act = null;
+		f.mode = d.wood?.dark > .5 && !K.huge ? "roam" : "home";
+		f.target = null;
+		f.goal = null;
+	}
+	if (f.mode === "home") {
+		if (h && far(f, h) < K.wake) {
+			f.mode = "think";
+			return;
+		}
+		if (walkTo(d, f, f.home[0], f.home[1], K.run * .7, dt)) {
+			f.mode = "wait";
+			f.facing = f.home[2];
+			f.hp = f.max;
+			f.balance = f.balanceMax;
+			f.fury = f.turned = false;
+		}
+		return;
+	}
+	if (f.mode === "roam") return;
+	const near = far(f, h), aim = Math.atan2(h.x - f.x, h.z - f.z);
+	if (f.act) {
+		const a = f.act, m = a.m;
+		f.speed = 0;
+		if (a.name === "sink") {
+			const was = a.t;
+			a.t += dt;
+			if (was < m.down && a.t >= m.down) {
+				f.hidden = true;
+				say(d, f, "under", {
+					x: f.x,
+					z: f.z
+				});
+			}
+			if (f.hidden) {
+				const back = h.facing + Math.PI, k = 1 - Math.exp(-3.5 * dt);
+				f.x += (h.x + Math.sin(back) * 2.3 - f.x) * k;
+				f.z += (h.z + Math.cos(back) * 2.3 - f.z) * k;
+				f.facing = aim;
+			}
+			if (a.t >= m.up) {
+				f.hidden = false;
+				f.safe = false;
+				begin(d, f, "climbOut", M);
+				say(d, f, "emerge", {
+					x: f.x,
+					z: f.z
+				});
+			}
+			return;
+		}
+		if (m.wind === void 0) {
+			if (dash(f, dt)) f.act = null;
+			return;
+		}
+		const left = m.wind - a.t, turn = K.huge ? 2.6 : 5;
+		if (left > .16 && !m.back) f.facing = towards(f.facing, aim, (left > .35 ? turn : turn * .5) * dt);
+		if (m.cry && a.t < m.cry && a.t + dt >= m.cry) {
+			say(d, f, "howl");
+			for (const o of d.foes) if (o.kind === "hound" && o.hp > 0 && far(o, f) < 30) rouse(d, o, h, true);
+		}
+		if (m.roar && a.t < m.roar && a.t + dt >= m.roar) {
+			f.balance = f.balanceMax;
+			d.events.push({
+				type: "roar",
+				who: "foe",
+				id: f.id,
+				n: a.n
+			});
+			if (f.turned) say(d, f, "turn");
+			for (const o of standing(d)) if (far(f, o) < m.push && !o.safe && !o.blocking && !walled(d, f, o)) {
+				hurtStun(o, m.pushStun);
+				o.angle = Math.atan2(o.x - f.x, o.z - f.z);
+				o.shoved = true;
+			}
+		}
+		const before = phase(a), way = f.facing;
+		if (m.back) f.facing += Math.PI;
+		const over = swing(d, f, m.through ? {
+			x: f.x + Math.sin(f.facing) * 60,
+			z: f.z + Math.cos(f.facing) * 60
+		} : h, d.heroes, dt);
+		f.facing = way;
+		if (before === "wind" && a.t >= m.wind && f.act === a) {
+			if (m.cast) cast(d, f, m, h);
+			const H = d.data.hero.moves.dodge;
+			if (m.reach && !m.through) {
+				for (const o of d.heroes) if (o.act?.name === "dodge" && o.act.t <= H.perfect && far(f, o) < m.reach + 1.2) perfect(d, o);
+			}
+			if (h.who === "copy" && near < m.reach + .4) {
+				d.events.push({
+					type: "mirrored",
+					who: "foe",
+					id: f.id,
+					n: a.n,
+					x: h.x,
+					z: h.z
+				});
+				f.balance -= d.data.hero.moves.wake.mirror.wear;
+				if (f.balance <= 0) staggerFoe(d, f);
+			}
+		}
+		if (m.through && f.act === a && phase(a) === "hit" && f.bumped && d.land.solids.some((s) => s.trunk && Math.hypot(s.x - f.x, s.z - f.z) < s.r + K.girth + .4)) {
+			f.balance = 0;
+			staggerFoe(d, f);
+			say(d, f, "wreck", {
+				x: f.x + Math.sin(f.facing) * 1.6,
+				z: f.z + Math.cos(f.facing) * 1.6
+			});
+			return;
+		}
+		if (over && f.act === a) {
+			f.act = null;
+			if (m.then && h.hp > 0 && near < START.rake + 2 && d.rnd() < m.odds + (f.fury ? .2 : 0)) {
+				begin(d, f, m.then, M);
+				return;
+			}
+			const g = f.fury && K.gapAngry ? K.gapAngry : K.gap;
+			f.timer = g[0] + d.rnd() * (g[1] - g[0]);
+			f.side = d.rnd() < .5 ? -1 : 1;
+			f.plan = null;
+			if (f.kind === "hound" && a.name !== "howl" && near < 2.6 && d.rnd() < .6) begin(d, f, "hop", M, f.facing + Math.PI + (d.rnd() - .5));
+		}
+		return;
+	}
+	if (K.huge) {
+		if (!f.fury && f.hp < f.max * .55) {
+			f.fury = true;
+			f.plan = null;
+			begin(d, f, "bellow", M);
+			d.events.push({
+				type: "fury",
+				who: "foe",
+				id: f.id
+			});
+			return;
+		}
+		if (!f.turned && f.hp < f.max * .28) {
+			f.turned = true;
+			f.plan = null;
+			begin(d, f, "bellow", M);
+			return;
+		}
+	}
+	f.facing = towards(f.facing, aim, (K.huge ? 2.8 : 6) * dt);
+	f.timer -= dt;
+	if (!f.plan && f.timer <= 0) {
+		turnOn(d);
+		if (sheltering(d, d.heroes.find((o) => o.id === f.target))) f.target = null;
+		f.plan = HABITS[f.kind](d, f, h, near);
+		if (!f.plan) f.timer = .3 + d.rnd() * .5;
+		else if (f.plan === f.last && d.rnd() < .5) f.plan = HABITS[f.kind](d, f, h, near);
+		f.since = 0;
+	}
+	if (f.plan) {
+		f.since += dt;
+		const start = START[f.plan] ?? 99;
+		if (near <= start || walled(d, f, h) && near < start + 1.5) {
+			const p = f.plan;
+			f.plan = null;
+			f.last = p;
+			begin(d, f, p, M);
+			return;
+		}
+		if (f.since > 4) f.plan = null;
+		go(d, f, f.since > .15 ? K.run : K.walk, 0, dt);
+		return;
+	}
+	const [a, b] = K.keep, out = near > b ? Math.min(1, (near - b) / 2) * (near > b + 5 ? K.run : K.walk * 1.3) : near < a ? -K.walk * .9 : 0, round = f.kind === "hound" ? 1.5 : f.kind === "lampwick" ? .8 : .5;
+	go(d, f, out, f.side * K.walk * round * (near < b + 3 ? 1 : .2), dt, f.kind === "lampwick" ? 2.5 : 7);
+	if (d.rnd() < dt * .25) f.side *= -1;
+}
 // src/rules/duel.js
 const TICK = 1 / 60;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -51601,6 +53647,17 @@ const FORMS_OF = {
 		"haven"
 	]
 };
+const calm = (d) => d.foes.every((f) => f.mode === "wait" || f.mode === "roam" || f.mode === "home" || f.hp <= 0);
+const kindOf = (d, f) => f.kind ? d.data.beasts[f.kind] : d.data.duellist;
+const alive = (d) => d.foes.filter((f) => f.hp > 0 && !f.hidden), awake = (d) => alive(d).filter((f) => f.mode !== "wait");
+const each = (d, act) => {
+	const kept = d.foe;
+	for (const f of awake(d)) {
+		d.foe = f;
+		act(f);
+	}
+	d.foe = kept;
+};
 const own = (d, h) => numbersFor(d.data.hero, h.calling, h.boons);
 function setBoons(d, id, list) {
 	const h = d.heroes.find((o) => o.id === id);
@@ -51610,7 +53667,7 @@ function setBoons(d, id, list) {
 	h.hp = h.hp / h.max * max;
 	h.max = max;
 	h.stamina = Math.min(own(d, h).stamina, h.stamina);
-	if (d.foe.mode === "wait") h.stamina = own(d, h).stamina;
+	if (calm(d)) h.stamina = own(d, h).stamina;
 }
 function setForm(d, id, form) {
 	const h = d.heroes.find((o) => o.id === id);
@@ -51661,12 +53718,40 @@ const newHero = (data, id, x, z, calling) => Object.assign(body("hero", x, z, Ma
 	help: 0,
 	spam: false,
 	noticed: 0,
+	mark: null,
 	held: {
 		x: 0,
 		z: 0,
 		run: false,
 		block: false,
-		lock: true
+		lock: true,
+		aim: null
+	}
+});
+const newFoe = (D, kind, id, x, z, facing = 0) => Object.assign(body("foe", x, z, facing, D.hp), {
+	id,
+	...kind && { kind },
+	balance: D.balance,
+	balanceMax: D.balance,
+	mode: "wait",
+	timer: 0,
+	side: 1,
+	taken: 0,
+	plan: null,
+	fury: false,
+	read: 0,
+	target: null,
+	last: null,
+	open: false,
+	guard: 0,
+	...kind && {
+		home: [
+			x,
+			z,
+			facing
+		],
+		hidden: false,
+		gone: 0
 	}
 });
 function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 1.2], id = "a", calling = "blade", land = CLEARING } = {}) {
@@ -51674,29 +53759,17 @@ function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 
 		b.y = land.height(b.x, b.z);
 		return b;
 	};
-	const f = Object.assign(body("foe", foe[0], foe[1], 0, data.duellist.hp), {
-		id: "foe",
-		balance: data.duellist.balance,
-		balanceMax: data.duellist.balance,
-		mode: "wait",
-		timer: 0,
-		side: 1,
-		taken: 0,
-		plan: null,
-		fury: false,
-		read: 0,
-		target: null,
-		last: null,
-		open: false,
-		guard: 0
-	});
+	const f = high(newFoe(data.duellist, null, "foe", foe[0], foe[1]));
 	const d = {
 		data,
 		solids,
 		land,
 		heroes: [high(newHero(data, id, hero[0], hero[1], calling))],
 		me: 0,
+		foes: [f],
 		foe: f,
+		shots: [],
+		wood: null,
 		blades: [],
 		events: [],
 		tick: 0,
@@ -51719,11 +53792,25 @@ function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 
 			return ((t ^ t >>> 14) >>> 0) / 4294967296;
 		}
 	};
+	if (land.dungeon) {
+		d.foes = [];
+		d.foe = Object.assign(f, {
+			hp: 0,
+			x: 0,
+			z: 999,
+			id: "none"
+		});
+		newWood(d);
+		d.foe = focus(d, d.hero);
+	}
 	return d;
 }
 const crowd = (d) => Math.max(0, d.heroes.length - 1);
 function measureUp(d) {
-	const f = d.foe, D = d.data.duellist, max = Math.round(D.hp * (1 + D.hpEach * crowd(d))), b = D.balance * (1 + D.balanceEach * crowd(d));
+	for (const f of d.foes) if (f.hp > 0) grow(d, f);
+}
+function grow(d, f) {
+	const D = kindOf(d, f), max = Math.round(D.hp * (1 + D.hpEach * crowd(d))), b = D.balance * (1 + D.balanceEach * crowd(d));
 	f.hp = f.hp / f.max * max;
 	f.balance = f.balance / f.balanceMax * b;
 	f.max = max;
@@ -51746,7 +53833,8 @@ function leave(d, id) {
 		fallen(d);
 	}
 }
-const standing = (d) => d.heroes.filter((h) => h.hp > 0), nearest = (d) => standing(d).reduce((a, h) => !a || far(d.foe, h) < far(d.foe, a) ? h : a, null);
+const standing = (d) => d.heroes.filter((h) => h.hp > 0);
+const nearest = (d) => standing(d).reduce((a, h) => !a || far(d.foe, h) < far(d.foe, a) ? h : a, null);
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const prey = (d) => d.heroes.find((h) => h.id === d.foe.target && h.hp > 0) || nearest(d);
 const lured = (d, h) => h?.copy && h.copy.t < own(d, h).moves.wake.mirror.lure ? h.copy : null;
@@ -51778,6 +53866,36 @@ function turnOn(d) {
 			d.foe.target = h.id;
 		}
 	}
+}
+function focus(d, h) {
+	if (d.foes.length === 1 && !d.wood) return d.foes[0];
+	const near = alive(d), mine = near.find((f) => f.id === h.held.aim && far(f, h) < 30);
+	if (mine) {
+		h.mark = mine.id;
+		return mine;
+	}
+	const was = near.find((f) => f.id === h.mark);
+	if (was && h.act?.m.wind !== void 0 && far(was, h) < 7) return was;
+	const way = Math.hypot(h.held.x, h.held.z) > .1 ? Math.atan2(h.held.x, h.held.z) : h.facing;
+	let best = null, least = 1e400;
+	for (const f of near) {
+		const v = far(f, h) + (f.mode === "wait" ? 40 : 0) + Math.abs(wrap(Math.atan2(f.x - h.x, f.z - h.z) - way)) * 1.6 - (f.id === h.mark ? 1 : 0);
+		if (v < least) {
+			least = v;
+			best = f;
+		}
+	}
+	h.mark = best?.id ?? null;
+	return best || d.foes.find((f) => f.id === d.foe.id) || d.nobody || (d.nobody = {
+		...d.foe,
+		id: "none",
+		hp: 0,
+		mode: "wait",
+		act: null,
+		stun: 0,
+		x: 0,
+		z: 999
+	});
 }
 function fallen(d) {
 	if (!d.over && !standing(d).length) {
@@ -51824,8 +53942,12 @@ const KEEP = [
 const save = (d) => ({
 	...Object.fromEntries(KEEP.map((k) => [k, d[k]])),
 	heroes: d.heroes.map(packBody),
-	foe: packBody(d.foe),
-	blades: d.blades
+	foes: d.foes.map(packBody),
+	blades: d.blades,
+	...d.wood && {
+		wood: d.wood,
+		shots: d.shots
+	}
 });
 const creed = (d, h) => own(d, h).callings[h.calling], nameFor = (d, h, name) => creed(d, h).swap?.[name] ?? name;
 function store(d, h, why) {
@@ -51878,15 +54000,16 @@ function slide(b, dt, speed) {
 	b.x += Math.sin(b.angle) * v * dt;
 	b.z += Math.cos(b.angle) * v * dt;
 }
-function staggerFoe(d) {
-	hurtStun(d.foe, d.data.duellist.stagger);
-	d.foe.balance = d.foe.balanceMax;
-	d.foe.open = true;
-	d.foe.taken = 0;
+function staggerFoe(d, f = d.foe) {
+	hurtStun(f, kindOf(d, f).stagger);
+	f.balance = f.balanceMax;
+	f.open = true;
+	f.taken = 0;
+	f.hidden = false;
 	d.events.push({
 		type: "stagger",
 		who: "foe",
-		id: "foe"
+		id: f.id
 	});
 }
 function perfect(d, h) {
@@ -51941,6 +54064,10 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 	});
 	if (to.hp <= 0) return;
 	if (to.safe) {
+		if (heroHit && from.act?.m.through && to.act?.name === "dodge" && to.act.t <= D.hero.moves.dodge.perfect) {
+			perfect(d, to);
+			return;
+		}
 		if (to.act?.name === "wake") to.act.slipped = true;
 		say("evade");
 		return;
@@ -51952,7 +54079,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			wall.w.held++;
 			store(d, wall.h, "block");
 			from.balance -= own(d, wall.h).moves.wall.wear;
-			if (from.balance <= 0) staggerFoe(d);
+			if (from.balance <= 0) staggerFoe(d, from);
 		}
 		say("held", {
 			x: wall.x,
@@ -51969,11 +54096,15 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 				say("parry");
 				to.edge = 1.6;
 				store(d, to, "parry");
-				d.foe.balance -= m.heavy ? 50 : 36;
-				if (d.foe.balance <= 0) staggerFoe(d);
-				else {
-					hurtStun(d.foe, .95);
-					d.foe.open = false;
+				if (m.shot) {
+					from.hp = Math.max(1, from.hp - m.damage);
+					return;
+				}
+				from.balance -= m.heavy ? 50 : 36;
+				if (from.balance <= 0) staggerFoe(d, from);
+				else if (!m.through) {
+					hurtStun(from, .95);
+					from.open = false;
 				}
 				return;
 			}
@@ -51992,13 +54123,13 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 				store(d, to, "block");
 				say("block", { heavy: !!m.heavy });
 			}
-		} else if (from.act && !m.heavy && d.rnd() < D.duellist.deflect + to.read * .5) {
+		} else if (from.act && !to.kind && !m.heavy && d.rnd() < D.duellist.deflect + to.read * .5) {
 			hurtStun(from, .42);
 			to.read = Math.max(0, to.read - .3);
 			to.guard = 0;
 			to.blocking = false;
 			to.taken = 0;
-			d.foe.target = from.id;
+			to.target = from.id;
 			say("deflect");
 			begin(d, to, "riposte", D.duellist.moves);
 		} else {
@@ -52007,16 +54138,16 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 			to.taken++;
 			if (from.act?.name !== "slam") store(d, from, "hit");
 			say("block", { heavy: !!m.heavy });
-			if (to.balance <= 0) staggerFoe(d);
+			if (to.balance <= 0) staggerFoe(d, to);
 		}
 	} else if (heroHit && to.wreath && !m.unblock && to.ring >= W.turn) {
 		to.ring -= W.turn;
 		say("ward");
-		if (from === d.foe) {
+		if (from.who === "foe") {
 			from.balance -= W.turnBalance;
-			if (from.balance <= 0) staggerFoe(d);
+			if (from.balance <= 0) staggerFoe(d, from);
 		}
-	} else if (heroHit && to.retort && from === d.foe) {
+	} else if (heroHit && to.retort && from.who === "foe") {
 		const V = own(d, to).moves.charge.retort, C = creed(d, to);
 		to.retort = null;
 		from.hp = Math.max(1, from.hp - m.damage * V.back);
@@ -52024,7 +54155,7 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		say("repaid", { damage: m.damage * V.back });
 		if (!from.act?.m.roar) {
 			from.balance -= V.balance;
-			if (from.balance <= 0) staggerFoe(d);
+			if (from.balance <= 0) staggerFoe(d, from);
 			else {
 				hurtStun(from, V.stun);
 				from.open = false;
@@ -52040,14 +54171,14 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		}
 		say("caught", { name: g?.id });
 		from.balance -= V.balance;
-		if (from.balance <= 0) staggerFoe(d);
+		if (from.balance <= 0) staggerFoe(d, from);
 	} else if (heroHit && sheltered(d, to)) {
 		const V = own(d, sheltered(d, to) || to).moves.wake.ward, damage = m.damage * V.through;
 		to.hp -= damage;
 		d.panic = 0;
 		say("shelter", { damage });
 		from.balance -= V.wear;
-		if (from.balance <= 0) staggerFoe(d);
+		if (from.balance <= 0) staggerFoe(d, from);
 	} else if (heroHit && to.act?.m.brace && phase(to.act) !== "rest" && !m.heavy && !m.launch) {
 		const damage = m.damage * (creed(d, to).steady ?? 1);
 		to.hp -= damage;
@@ -52069,14 +54200,25 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		const open = to.stun > 0 && to.open, damage = m.damage * (open ? 1.5 : 1);
 		to.hp -= damage;
 		from.threat += damage;
+		if (to.kind && to.mode === "wait") {
+			to.mode = "think";
+			to.timer = .6;
+			to.target = from.id;
+			d.events.push({
+				type: "wake",
+				who: "foe",
+				id: to.id
+			});
+		}
 		const S = creed(d, from).surge;
 		if (S && !m.soft) from.surge = Math.min(100, from.surge + damage * S.damage);
 		if (from.act?.name !== "slam" && tag === from.act?.n) store(d, from, "hit");
 		if (!open) {
 			to.balance -= m.balance;
 			if (to.act?.m.roar) to.balance = Math.max(1, to.balance);
-			else if (to.balance <= 0) staggerFoe(d);
+			else if (to.balance <= 0) staggerFoe(d, to);
 			else if (m.soft);
+			else if (to.kind && kindOf(d, to).firm && !m.stun && !m.heavy);
 			else if (m.stun) {
 				if (m.floor && !to.act) floor(to, from, m.floor);
 				else hurtStun(to, m.stun);
@@ -52104,7 +54246,8 @@ function land(d, from, to, m, x = from.x, z = from.z, tag = from.act?.n) {
 		to.blocking = false;
 		to.stun = 0;
 		to.help = 0;
-		if (!heroHit) {
+		if (!heroHit && d.wood) slain(d, to, from);
+		else if (!heroHit) {
 			d.over = "won";
 			d.overTime = 0;
 			say("fall");
@@ -52212,6 +54355,7 @@ function stepHero(d, h, input, dt) {
 	else if (h.buffer && !(h.buffer.key === "light" && ["wind", "hit"].includes(phaseOf(h))) && (h.buffer.left -= dt) <= 0) h.buffer = null;
 	h.chainTime = Math.max(0, h.chainTime - dt);
 	h.tired = Math.max(0, h.tired - dt);
+	if (D.mend && h.hp > 0 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + D.mend * dt);
 	if (!h.tired && !(h.act && h.act.m.wind !== void 0)) h.stamina = Math.min(D.stamina, h.stamina + D.regen * (h.blocking ? C.hold ? 0 : .35 : 1) * dt);
 	if (h.blocking && C.hold) h.stamina = Math.max(0, h.stamina - C.hold * dt);
 	h.answer = Math.max(0, h.answer - dt);
@@ -52242,6 +54386,10 @@ function stepHero(d, h, input, dt) {
 		}
 	}
 	const moving = Math.hypot(input.x, input.z), fighting = f.mode !== "wait" && f.hp > 0, aim = Math.atan2(f.x - h.x, f.z - h.z);
+	if (h.buffer?.key === "torch") {
+		h.buffer = null;
+		if (d.wood) d.wood.asked = h.id;
+	}
 	const key = h.buffer?.key, spend = (m) => {
 		h.stamina = Math.max(0, h.stamina - m.cost);
 		h.tired = D.regenDelay;
@@ -52428,6 +54576,7 @@ function stepHero(d, h, input, dt) {
 					z: h.z,
 					angle: aim,
 					t: 0,
+					foe: f.id,
 					strike: m.first + i * m.gap + (i === n - 1 ? m.hold : 0) + far(h, f) / m.speed,
 					done: false,
 					fly: i + 1,
@@ -52577,7 +54726,7 @@ function stepHero(d, h, input, dt) {
 				h.safe = phase(h.act) !== "rest";
 				if (phase(h.act) === "rest") h.facing = towards(h.facing, aim, 13 * dt);
 			}
-			if (swing(d, h, f, [f], dt)) h.act = null;
+			if (swing(d, h, f, d.wood ? alive(d) : [f], dt)) h.act = null;
 		}
 		h.blocking = false;
 		h.released += dt;
@@ -52842,13 +54991,14 @@ function stepFoe(d, dt) {
 	});
 }
 function stepSwords(d, h, dt) {
-	const M = own(d, h).moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
-	const cut = (m, n, x, z) => {
+	const M = own(d, h).moves, f = d.foe, on = awake(d).length > 0;
+	const cut = (m, n, x, z, wide) => each(d, (f) => {
+		if (Math.hypot(f.x - x, f.z - z) >= wide) return;
 		const g = f.blocking;
 		f.blocking = false;
 		land(d, h, f, m, x, z, n);
 		f.blocking = g && f.stun <= 0;
-	};
+	});
 	if (h.hp <= 0 || !on) {
 		h.wreath = null;
 		if (h.hp <= 0 || f.mode === "wait") h.tempest = null;
@@ -52859,11 +55009,11 @@ function stepSwords(d, h, dt) {
 		w.t += dt;
 		if (w.t >= (w.cuts + 1) * W.every) {
 			w.cuts++;
-			if (far(h, f) < W.radius) cut({
+			cut({
 				damage: W.damage,
 				balance: W.balance,
 				soft: true
-			}, 1e5 + w.n * 100 + w.cuts, h.x, h.z);
+			}, 1e5 + w.n * 100 + w.cuts, h.x, h.z, W.radius);
 		}
 		if (w.t >= W.time || h.ring < 1) h.wreath = null;
 	}
@@ -52871,27 +55021,29 @@ function stepSwords(d, h, dt) {
 	if (!s) return;
 	s.t += dt;
 	const dx = f.x - s.x, dz = f.z - s.z, l = Math.hypot(dx, dz), go = Math.min(l, S.follow * dt);
-	if (l > 1e-6 && !s.done) {
+	if (l > 1e-6 && !s.done && f.hp > 0) {
 		s.x += dx / l * go;
 		s.z += dz / l * go;
 	}
-	const inside = on && l < S.radius, tag = 2e5 + s.n * 100;
+	const tag = 2e5 + s.n * 100;
 	while (s.cuts < S.strikes && s.t >= s.cuts * S.gap) {
 		s.cuts++;
-		if (inside) {
+		const met = awake(d).filter((o) => Math.hypot(o.x - s.x, o.z - s.z) < S.radius);
+		if (met.length) {
+			const o = met[s.cuts % met.length];
 			d.events.push({
 				type: "blade",
 				who: "hero",
 				id: h.id,
 				n: tag + s.cuts,
-				x: f.x,
-				z: f.z
+				x: o.x,
+				z: o.z
 			});
 			cut({
 				damage: S.damage,
 				balance: S.balance,
 				soft: true
-			}, tag + s.cuts, s.x, s.z);
+			}, tag + s.cuts, s.x, s.z, S.radius);
 		}
 	}
 	if (!s.done && s.t >= S.crash) {
@@ -52905,13 +55057,13 @@ function stepSwords(d, h, dt) {
 			x: s.x,
 			z: s.z
 		});
-		if (inside && f.hp > 0) cut({
+		cut({
 			damage: S.last,
 			balance: S.lastBalance,
 			heavy: true,
 			stun: S.lastStun,
 			soft: false
-		}, tag + 99, s.x, s.z);
+		}, tag + 99, s.x, s.z, S.radius);
 	}
 	if (s.t >= S.end) h.tempest = null;
 }
@@ -53004,12 +55156,15 @@ function stepWake(d, h, dt) {
 		else {
 			if (!r.tried && r.t >= m.pull) {
 				r.tried = true;
-				if (on && offLine(f, r) < m.wide && !f.act?.m.roar && !f.down) {
-					r.caught = true;
-					if (!f.act || phase(f.act) !== "hit") {
-						if (!(f.stun > 0 && f.open)) hurtStun(f, m.hold);
+				each(d, (f) => {
+					if (offLine(f, r) < m.wide && !f.act?.m.roar && !f.down && !(f.kind && kindOf(d, f).huge)) {
+						r.caught = true;
+						r.ids = [...r.ids || [], f.id];
+						if (!f.act || phase(f.act) !== "hit") {
+							if (!(f.stun > 0 && f.open)) hurtStun(f, m.hold);
+						}
 					}
-				}
+				});
 				say("net", r.n, {
 					x: gx,
 					z: gz,
@@ -53018,8 +55173,12 @@ function stepWake(d, h, dt) {
 			}
 			if (r.caught && !r.done && on) {
 				const k = 1 - Math.exp(-9 * dt);
-				f.x += (gx - f.x) * k;
-				f.z += (gz - f.z) * k;
+				each(d, (f) => {
+					if (r.ids.includes(f.id)) {
+						f.x += (gx - f.x) * k;
+						f.z += (gz - f.z) * k;
+					}
+				});
 			}
 			if (!r.done && r.t >= m.close) {
 				r.done = true;
@@ -53028,12 +55187,19 @@ function stepWake(d, h, dt) {
 					z: gz,
 					caught: r.caught
 				});
-				if (on && Math.hypot(f.x - gx, f.z - gz) < m.radius) cut({
-					damage: m.damage,
-					balance: m.balance,
-					heavy: true,
-					stun: m.stun
-				}, 5e5 + r.n, gx, gz);
+				each(d, (f) => {
+					if (Math.hypot(f.x - gx, f.z - gz) < m.radius) {
+						const g = f.blocking;
+						f.blocking = false;
+						land(d, h, f, {
+							damage: m.damage,
+							balance: m.balance,
+							heavy: true,
+							stun: m.stun
+						}, gx, gz, 5e5 + r.n);
+						f.blocking = g && f.stun <= 0;
+					}
+				});
 			}
 			if (r.t >= m.end) h.reap = null;
 		}
@@ -53049,7 +55215,7 @@ function stepWake(d, h, dt) {
 	}
 }
 function stepOaths(d, h, dt) {
-	const M = own(d, h).moves, f = d.foe, on = f.hp > 0 && f.mode !== "wait";
+	const M = own(d, h).moves, f = d.foe, on = awake(d).length > 0;
 	if (h.sworn) {
 		const g = d.heroes.find((o) => o.id === h.sworn.by);
 		h.sworn.t += dt;
@@ -53123,30 +55289,34 @@ function stepOaths(d, h, dt) {
 					last
 				});
 				if (C.force) h.force = Math.min(C.force.max, h.force + B.force);
-				if (b.tolls === 1) {
-					f.taunt = f.target = h.id;
-					f.taunted = B.taunt;
-				}
-				if (far(h, f) < T.reach) {
-					const g = f.blocking;
-					f.blocking = false;
-					land(d, h, f, {
-						damage: T.damage,
-						balance: T.balance,
-						...last ? {
-							heavy: true,
-							stun: B.stun
-						} : { soft: true }
-					}, h.x, h.z, 6e5 + b.n * 10 + b.tolls);
-					f.blocking = g && f.stun <= 0;
-				}
+				if (b.tolls === 1) each(d, (f) => {
+					if (far(h, f) < 12) {
+						f.taunt = f.target = h.id;
+						f.taunted = B.taunt;
+					}
+				});
+				each(d, (f) => {
+					if (far(h, f) < T.reach) {
+						const g = f.blocking;
+						f.blocking = false;
+						land(d, h, f, {
+							damage: T.damage,
+							balance: T.balance,
+							...last ? {
+								heavy: true,
+								stun: B.stun
+							} : { soft: true }
+						}, h.x, h.z, 6e5 + b.n * 10 + b.tolls);
+						f.blocking = g && f.stun <= 0;
+					}
+				});
 			}
 			if (b.t >= B.time) h.bell = null;
 		}
 	}
 	const w = h.wall, W = M.wall;
 	if (!w) return;
-	if (h.hp <= 0 || f.mode === "wait" || w.t < 0 && h.act?.name !== "wall") {
+	if (h.hp <= 0 || !on || w.t < 0 && h.act?.name !== "wall") {
 		h.wall = null;
 		return;
 	}
@@ -53160,12 +55330,14 @@ function stepOaths(d, h, dt) {
 		x: w.x,
 		z: w.z
 	});
-	const dx = f.x - w.x, dz = f.z - w.z, l = Math.hypot(dx, dz) || 1e-6, front = Math.abs(wrap(Math.atan2(dx, dz) - w.angle));
-	if (upright(w) && on && front < W.half && l < W.radius + .5) {
-		const out = Math.min(W.radius + .5 - l, 14 * dt);
-		f.x += dx / l * out;
-		f.z += dz / l * out;
-	}
+	each(d, (f) => {
+		const dx = f.x - w.x, dz = f.z - w.z, l = Math.hypot(dx, dz) || 1e-6, front = Math.abs(wrap(Math.atan2(dx, dz) - w.angle));
+		if (upright(w) && front < W.half && l < W.radius + .5) {
+			const out = Math.min(W.radius + .5 - l, 14 * dt);
+			f.x += dx / l * out;
+			f.z += dz / l * out;
+		}
+	});
 	if (!w.done && w.t >= W.time) {
 		w.done = true;
 		w.t = W.time;
@@ -53178,25 +55350,28 @@ function stepOaths(d, h, dt) {
 			z: w.z,
 			power: Math.min(W.most, w.held) / W.most
 		});
-		if (on && l < W.lastReach && front < W.half + .25) {
-			const g = f.blocking;
-			f.blocking = false;
-			land(d, h, f, {
-				damage: W.last + W.more * Math.min(W.most, w.held),
-				balance: W.lastBalance,
-				heavy: true,
-				stun: W.lastStun,
-				floor: 1.5
-			}, w.x, w.z, 3e5 + w.n);
-			f.blocking = g && f.stun <= 0;
-		}
+		each(d, (f) => {
+			const dx = f.x - w.x, dz = f.z - w.z, l = Math.hypot(dx, dz), front = Math.abs(wrap(Math.atan2(dx, dz) - w.angle));
+			if (l < W.lastReach && front < W.half + .25) {
+				const g = f.blocking;
+				f.blocking = false;
+				land(d, h, f, {
+					damage: W.last + W.more * Math.min(W.most, w.held),
+					balance: W.lastBalance,
+					heavy: true,
+					stun: W.lastStun,
+					floor: 1.5
+				}, w.x, w.z, 3e5 + w.n);
+				f.blocking = g && f.stun <= 0;
+			}
+		});
 	}
 	if (w.t >= W.time + W.end) h.wall = null;
 }
-function keepApart(d, b, solids) {
+function keepApart(d, b, solids, girth = .3) {
 	for (const s of [...d.land.solids, ...solids]) {
 		if (s.top !== void 0 && b.y > s.top - .3) continue;
-		const dx = b.x - s.x, dz = b.z - s.z, l = Math.hypot(dx, dz) || 1e-6, need = s.r + .3;
+		const dx = b.x - s.x, dz = b.z - s.z, l = Math.hypot(dx, dz) || 1e-6, need = s.r + girth;
 		if (l < need) {
 			b.x = s.x + dx / l * need;
 			b.z = s.z + dz / l * need;
@@ -53208,7 +55383,7 @@ function stepAll(d, inputs, dt = TICK) {
 	d.tick++;
 	d.time += dt;
 	if (d.over) d.overTime += dt;
-	else if (d.foe.mode !== "wait") d.fought += dt;
+	else if (!calm(d)) d.fought += dt;
 	for (const h of d.heroes) {
 		const o = inputs[h.id];
 		if (o) h.held = {
@@ -53216,25 +55391,35 @@ function stepAll(d, inputs, dt = TICK) {
 			z: o.z,
 			run: !!o.run,
 			block: !!o.block,
-			lock: !!o.lock
+			lock: !!o.lock,
+			aim: o.aim ?? null
 		};
+		d.foe = focus(d, h);
 		if (h.hp > 0) stepHero(d, h, o || {
 			...h.held,
 			press: null
 		}, dt);
 		else if (!d.over) stepFallen(d, h, dt);
 	}
-	if (d.foe.taunted > 0) d.foe.taunted -= dt;
 	d.slow = Math.max(0, d.slow - dt);
-	if (d.foe.hp > 0) stepFoe(d, d.slow > 0 ? dt * d.data.duellist.slowRate : dt);
-	const f = d.foe, W = d.data.hero.moves.wake;
+	if (d.wood) stepWood(d, dt);
+	for (const f of [...d.foes]) {
+		d.foe = f;
+		if (f.taunted > 0) f.taunted -= dt;
+		const pace = d.slow > 0 ? dt * d.data.duellist.slowRate : dt;
+		if (f.kind) stepBeast(d, f, pace);
+		else if (f.hp > 0) stepFoe(d, pace);
+	}
+	if (d.wood) stepShots(d, d.slow > 0 ? dt * d.data.duellist.slowRate : dt);
+	const W = d.data.hero.moves.wake;
 	for (const b of d.blades) {
 		b.t += dt;
 		if (b.done || b.t < b.strike) continue;
+		const goal = b.fly && (d.foes.find((o) => o.id === b.foe && o.hp > 0) || awake(d).sort((o, q) => far(o, b) - far(q, b))[0]);
 		b.done = true;
-		if (b.fly) {
-			b.x = f.x;
-			b.z = f.z;
+		if (goal) {
+			b.x = goal.x;
+			b.z = goal.z;
 		}
 		d.events.push({
 			type: "blade",
@@ -53249,31 +55434,43 @@ function stepAll(d, inputs, dt = TICK) {
 			}
 		});
 		const h = d.heroes.find((o) => o.id === b.by);
-		if (h && f.hp > 0 && f.mode !== "wait" && Math.hypot(f.x - b.x, f.z - b.z) < W.radius) {
-			const g = f.blocking;
-			f.blocking = false;
-			const m = b.fly ? own(d, h).moves.volley : own(d, h).moves.wake;
-			const last = b.fly === b.of;
-			land(d, h, f, !b.fly ? {
-				damage: m.damage,
-				balance: m.balance
-			} : last ? {
-				damage: m.last,
-				balance: m.lastBalance,
-				heavy: true,
-				stun: m.lastStun,
-				dart: 2
-			} : {
-				damage: m.damage,
-				balance: m.balance,
-				dart: 1
-			}, b.fly ? h.x : b.x, b.fly ? h.z : b.z, b.n);
-			f.blocking = g && f.stun <= 0;
+		if (h) for (const f of b.fly ? [goal].filter(Boolean) : awake(d)) {
+			d.foe = f;
+			if (f.hp > 0 && f.mode !== "wait" && Math.hypot(f.x - b.x, f.z - b.z) < W.radius) {
+				const g = f.blocking;
+				f.blocking = false;
+				const m = b.fly ? own(d, h).moves.volley : own(d, h).moves.wake;
+				const last = b.fly === b.of;
+				land(d, h, f, !b.fly ? {
+					damage: m.damage,
+					balance: m.balance
+				} : last ? {
+					damage: m.last,
+					balance: m.lastBalance,
+					heavy: true,
+					stun: m.lastStun,
+					dart: 2
+				} : {
+					damage: m.damage,
+					balance: m.balance,
+					dart: 1
+				}, b.fly ? h.x : b.x, b.fly ? h.z : b.z, b.n);
+				f.blocking = g && f.stun <= 0;
+			}
 		}
 	}
-	for (const h of d.heroes) if (h.wreath || h.tempest) stepSwords(d, h, dt);
-	for (const h of d.heroes) if (h.sworn || h.wall || h.ram || h.retort || h.haven || h.bell) stepOaths(d, h, dt);
-	for (const h of d.heroes) if (h.lesson || h.copy || h.reap || h.trail) stepWake(d, h, dt);
+	for (const h of d.heroes) {
+		d.foe = focus(d, h);
+		if (h.wreath || h.tempest) stepSwords(d, h, dt);
+	}
+	for (const h of d.heroes) {
+		d.foe = focus(d, h);
+		if (h.sworn || h.wall || h.ram || h.retort || h.haven || h.bell) stepOaths(d, h, dt);
+	}
+	for (const h of d.heroes) {
+		d.foe = focus(d, h);
+		if (h.lesson || h.copy || h.reap || h.trail) stepWake(d, h, dt);
+	}
 	d.blades = d.blades.filter((b) => b.t < b.strike + .45);
 	const part = (a, b, room, share) => {
 		const l = far(a, b) || 1e-6;
@@ -53284,19 +55481,34 @@ function stepAll(d, inputs, dt = TICK) {
 		b.x -= x * p * (1 - share);
 		b.z -= z * p * (1 - share);
 	};
+	const up = alive(d);
 	d.heroes.forEach((h, i) => {
 		if (h.hp <= 0) return;
-		if (f.hp > 0 && !(h.safe && h.act) && Math.abs(h.y - f.y) < 1.5) part(h, f, .95, .5);
+		for (const f of up) if (!(h.safe && h.act) && Math.abs(h.y - f.y) < 1.5) {
+			const D = kindOf(d, f);
+			part(h, f, D.room || .95, D.huge ? 1 : .5);
+		}
 		for (let j = i + 1; j < d.heroes.length; j++) if (d.heroes[j].hp > 0 && !h.act && !d.heroes[j].act && Math.abs(h.y - d.heroes[j].y) < 1.5) part(h, d.heroes[j], .6, .5);
+	});
+	up.forEach((f, i) => {
+		for (let j = i + 1; j < up.length; j++) {
+			const a = kindOf(d, f), b = kindOf(d, up[j]);
+			part(f, up[j], ((a.room || .95) + (b.room || .95)) * .62, a.huge ? 0 : b.huge ? 1 : .5);
+		}
 	});
 	for (const h of d.heroes) {
 		if (!h.climb) keepApart(d, h, d.solids);
-		rise(d, h, h.held, dt);
+		rise$1(d, h, h.held, dt);
 	}
-	keepApart(d, f, d.solids);
-	d.land.boxes?.push(f);
-	d.land.keep(f);
-	f.y = d.land.height(f.x, f.z);
+	for (const f of d.foes) {
+		const x = f.x, z = f.z;
+		keepApart(d, f, d.solids, f.kind ? kindOf(d, f).girth : .3);
+		f.bumped = Math.hypot(f.x - x, f.z - z) > .02;
+		d.land.boxes?.push(f);
+		d.land.keep(f);
+		f.y = d.land.height(f.x, f.z);
+	}
+	d.foe = focus(d, d.hero);
 	return d;
 }
 // src/net/words.js
@@ -53311,7 +55523,8 @@ const PRESSES = [
 	"ultimate",
 	"jump",
 	"grave",
-	"bell"
+	"bell",
+	"torch"
 ];
 const unit = (v) => Number.isFinite(v) ? Math.max(-1, Math.min(1, Math.round(v * 100) / 100)) : 0;
 function readOrders(a) {
@@ -53406,7 +55619,7 @@ function newHost(data, { solids = [], seed = 1 } = {}) {
 			const p = people.get(id);
 			if (!p) return;
 			p.boons = listed(list);
-			if (duel && (duel.foe.mode === "wait" || duel.over)) setBoons(duel, id, p.boons);
+			if (duel && (calm(duel) || duel.over)) setBoons(duel, id, p.boons);
 		},
 		exit(id) {
 			if (!people.delete(id)) return;
@@ -53545,7 +55758,7 @@ var Clearing = class extends Room {
 	seatReservationTimeout = 60;
 	maxMessagesPerSecond = 200;
 	onCreate(options) {
-		if (options?.version !== 10 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (options?.version !== 12 || !PARTY.test(options?.party)) throw new ServerError(400, "This page is out of date. Reload it.");
 		this.host = newHost(DATA, {
 			solids: SOLIDS,
 			seed: Math.floor(Math.random() * 1e9)
@@ -53590,7 +55803,7 @@ var Clearing = class extends Room {
 		}, 1e3 / 120);
 	}
 	onJoin(client, options) {
-		if (options?.version !== 10) throw new ServerError(400, "This page is out of date. Reload it.");
+		if (options?.version !== 12) throw new ServerError(400, "This page is out of date. Reload it.");
 		if (!this.host.enter(client.sessionId, options?.name, options?.calling, options?.form, options?.boons)) throw new ServerError(403, "This party is full.");
 		this.broadcast("company", this.host.cast());
 		client.send("pins", [...this.pins]);
@@ -53626,7 +55839,7 @@ async function hand(req, res) {
 			"content-type": TYPES[".json"],
 			"cache-control": "no-store"
 		}).end(JSON.stringify({
-			version: 10,
+			version: 12,
 			most: 5,
 			url: share.url
 		}));
