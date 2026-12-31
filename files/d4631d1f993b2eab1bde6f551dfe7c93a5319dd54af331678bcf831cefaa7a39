@@ -1,0 +1,3 @@
+// The fingerprint of a folder and everything in it, folders inside it too. The launcher uses it to notice that an update has changed the launcher itself.
+import { createHash } from 'node:crypto'; import { readdirSync, readFileSync } from 'node:fs'; import { join } from 'node:path';
+export function print(root) { const h = createHash('sha256'), walk = (d) => { for (const e of readdirSync(join(root, d), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const p = d ? d + '/' + e.name : e.name; if (e.isDirectory()) walk(p); else h.update(p).update(readFileSync(join(root, p))); } }; walk(''); return h.digest('hex'); }
