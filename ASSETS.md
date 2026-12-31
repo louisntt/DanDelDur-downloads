@@ -155,6 +155,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Birds at dawn.wav", AntonioZozobra, https://freesound.org/s/579834/
   - "Wood Pigeon Call", D4XX, https://freesound.org/s/607224/
   - "waterfall roars and birds chirp", PostProdDog, https://freesound.org/s/607821/
+  - "Blacksmith.wav", LarsErikErtzgaardRingen, https://freesound.org/s/609757/
   - "121003 Pigeon flock fly away, wing flaps, Toronto.wav", TRP, https://freesound.org/s/616623/
   - "2022-02-06 wood creak 4.wav", sit_walk, https://freesound.org/s/618082/
   - "2022-02-06 wood creak 1.wav", sit_walk, https://freesound.org/s/618085/
