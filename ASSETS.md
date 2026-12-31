@@ -78,7 +78,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Middle Ages War Cry 3", joelcarrsound, https://freesound.org/s/521831/
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
-- Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
+- Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. From Freesound unless named otherwise (preview quality; each page checked as CC0 on 2026-12-31):
   - "Multi-Swing Bamboo Staff Weapon Attack", qubodup, https://freesound.org/s/60010/
   - "Raven.mp3", Bidone, https://freesound.org/s/66763/
   - "tree_creak_06.wav", Department64, https://freesound.org/s/95264/
@@ -108,6 +108,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Frogs croaking.wav", Kamix0, https://freesound.org/s/391520/
   - "Wine Glass Ringing/Singing", BJCurlee, https://freesound.org/s/396293/
   - "Metal Footsteps", SoftDistortionFX, https://freesound.org/s/398937/
+  - "Door Open Close Heavy Wooden Medium Creak Seal Theatre", LampEight, https://freesound.org/s/402464/
   - "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre", LampEight, https://freesound.org/s/402465/
   - "Katana sword.wav", crawfordjohnb@bellsouth.net, https://freesound.org/s/403235/
   - "Metal Door.mp3", Yin_Yang_Jake007, https://freesound.org/s/411884/
@@ -126,6 +127,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "metal crank groan.flac", kyles, https://freesound.org/s/453333/
   - "wind steady distant forest roar air tone active.flac", kyles, https://freesound.org/s/454367/
   - "door wood old slow creaks open close or ship hull list2.flac", kyles, https://freesound.org/s/455757/
+  - "wood door old open close slow creak steps enter.flac", kyles, https://freesound.org/s/455852/
   - "Footsteps on hollow wood", florianreichelt, https://freesound.org/s/459970/
   - "Water Drip", spanrucker, https://freesound.org/s/466559/
   - "Wind over chimney (closed stove)", richwise, https://freesound.org/s/482288/
@@ -155,6 +157,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "121003 Pigeon flock fly away, wing flaps, Toronto.wav", TRP, https://freesound.org/s/616623/
   - "2022-02-06 wood creak 4.wav", sit_walk, https://freesound.org/s/618082/
   - "2022-02-06 wood creak 1.wav", sit_walk, https://freesound.org/s/618085/
+  - "crowd int show movement walla murmur active whispers no steps nice smooth detailed sweetener.flac", kyles, https://freesound.org/s/637466/
   - "swoosh.wav", FuSioN408, https://freesound.org/s/641741/
   - "Tawny Owl", faxfaxfax, https://freesound.org/s/655380/
   - "winch and metallic chain.wav", vestibule-door, https://freesound.org/s/669695/
@@ -162,6 +165,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Meadow prairie atmosphere at dusk with frogs, cricket, quiet atmosphere, distant water flow, river, in Amazon rainforest", felix.blume, https://freesound.org/s/672327/
   - "spring brook in beech tree forest.wav", anskun, https://freesound.org/s/680652/
   - "Walking footsteps on wood.WAV", thomasanthony321, https://freesound.org/s/682774/
+  - "Knocking on the beacon", itinerantmonk108, https://freesound.org/s/700573/
   - "Fabric Flapping", IENBA, https://freesound.org/s/701647/
   - "Chopping a tree trunk with an Axe. OWI.wav", JesterWhoo, https://freesound.org/s/706978/
   - "Footsteps Slate", LewisEmmott5, https://freesound.org/s/732572/
@@ -195,11 +199,20 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Footsteps on the Dirt", Ismode, https://freesound.org/s/853198/
   - "A body falling to the ground, with leaf crush", Wigglesworth, https://freesound.org/s/853591/
   - "Vegetation, grass, moss, foliage, handling, rustling, bushes, light_footsteps", Oldome, https://freesound.org/s/853612/
+  - "medieval bellows", Artiom_Constantinov, https://freesound.org/s/856539/
   - "IR balloon under-mic - Art exhibit courtyard chimney - (NT5o)", Sadiquecat, https://freesound.org/s/862006/
   - "Hand thumps on wall", lreeve, https://freesound.org/s/862895/
   - "Flag Rustle 2, Foley, Med Distance", CHallSmith, https://freesound.org/s/870602/
   - "Weird Sheet Rustle", CHallSmith, https://freesound.org/s/870603/
   - "Whooshes", IENBA, https://freesound.org/s/875462/
+  - "Sandhill Crane", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLFLBCSACR20075171.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Grizzly Bear Vocalizations", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLGrizzlyBearVocalizations20160520Android1.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Grizzly Bear C", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLgrizzlyC20160626SM303143.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Fountain Paint Pot", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-FountainPaintPot.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Dragon's Mouth Spring", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-DragonsMouth.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Bison", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLMM8K2005918Bison.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Elk Bull and Cows", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLElkBullandCows20151018T012.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
+  - "Common Loon", National Park Service (Yellowstone sound library, NPS), https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCOLO20160913T18ms.mp3. The library says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the "National Park Service" where appropriate." (read on 2026-12-31)
 
 ## Interface
 - Icons: game-icons.net set (npm `@iconify-json/game-icons`), CC BY 3.0, by Lorc, Delapouite and contributors. Recoloured. Credit is shown in the game's settings. Picked by `tools/build-icons.mjs`
@@ -222,6 +235,8 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - Guitar: "GuitarDandCWithLONGERFade", played by Kevin Boucher (kvgarlic; asks to be named), https://freesound.org/s/209334/
 - Kantele: "5-string kantele soundscape+ fx 2", Aanimaisema-tiimi, https://freesound.org/s/725729/
 - Celli and violas: single recorded notes from "VSCO 2 Community Edition", Versilian Studios, https://github.com/sgossner/VSCO-2-CE
+
+- Fallen rock in Corrow's hole (`public/assets/city/scree.json`): the shapes only of boulder_01, rock_moss_set_01 and rock_moss_set_02, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-scree.mjs`. The bark of the great roots there is tree_bark_03, see The Underwood
 
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
