@@ -29,7 +29,8 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
 - Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
 - Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
-- Bone, hammer marks, fur, skin and creases: our own
+- Planed oak of shields: "White Oak Veneer", Poly Haven (polyhaven.com)
+- Bone, hammer marks, fur, skin, creases, old bronze and chipped paint: our own
 
 ## Movement
 Retargeted onto our own skeleton by `tools/build-moves.mjs`. CC0.
@@ -219,6 +220,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Lettering: Alegreya Sans and Alegreya SC by Juan Pablo del Peral, SIL Open Font License 1.1 (npm `@fontsource`)
 - Portraits: painted by the game from its own models
 - Pictures of items (`public/assets/items`): taken from our own models by `tools/build-item-pictures.mjs`; materials, trinkets and the purse are small models of our own in `tools/item-pictures.html`, some with the Poly Haven CC0 bark, moss, root and bone surfaces listed here
+- The three bottles of The Green Bottle (`public/assets/items/brew-*.webp`): our own, computed by `tools/build-bottle-pictures.mjs`
 - Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
 - Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
@@ -300,3 +302,8 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 ## Code
 - `src/world/taau.js`: three.js's TAAUNode (MIT, Copyright three.js authors), changed in one place
 - `launcher/art` and `launcher/forged.woff2`: copies of the game's own interface art (made with `tools/art`) and of Grenze Gotisch (SIL OFL 1.1).
+
+## The Menders of Ambrell
+All CC0. Painted together into one picture by `tools/paint-menders.py`; the shapes are our own (`tools/menders.py`).
+- Cloth, hide and bark: denim_fabric_03, rough_linen, hessian_230, poly_wool_herringbone, fabric_leather_02, bark_brown_02, Poly Haven (polyhaven.com)
+- Mask and cut ends of logs: TreeEnd002 and TreeEnd005, ambientCG (ambientcg.com)
