@@ -327,3 +327,4 @@ From the owner's own Underwood reference; its `CREDITS.md` and `EZ-TREE-LICENSE.
 - forest_leaves_02, forest_leaves_04, rock_boulder_dry: Poly Haven (CC0)
 - Dead wood of the forest kit (`public/assets/kit/`): dead_tree_trunk, dead_tree_trunk_02, tree_stump_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-deadwood.mjs`.
 - Old boards of the kit (`public/assets/kit/old_planks.webp`): old_planks_02, Poly Haven, CC0 (https://polyhaven.com/a/old_planks_02), 1k, as webp.
+- Fir boughs of the forest (`public/assets/lake/fir.webp`): laid together by `tools/fir-bough.py` from the twigs in the picture of the scanned fir (fir_sapling_medium, Poly Haven, CC0), which the city already uses.

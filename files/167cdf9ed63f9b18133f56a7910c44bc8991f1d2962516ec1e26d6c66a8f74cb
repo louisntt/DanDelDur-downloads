@@ -56628,6 +56628,12 @@ const ALDERS = [
 		-721,
 		.44,
 		16
+	],
+	[
+		-410.5,
+		-729.5,
+		.5,
+		19
 	]
 ];
 const FRAME = [[
@@ -56710,8 +56716,8 @@ const ISLES = [
 		.7
 	],
 	[
-		-380,
-		-690,
+		-350,
+		-682,
 		18,
 		1.2
 	],
@@ -57565,6 +57571,28 @@ function square(i, j) {
 			tall: s * 1.2,
 			trunk: s > 3.3
 		});
+	}
+	{
+		const cx = x0 + 24, cz = z0 + 24, more = Math.max(share$1("stillwood", cx, cz), .6 * share$1("warrens", cx, cz));
+		if (more > .3) for (let n = 0; n < 46 * more; n++) {
+			const x = x0 + R() * 48, z = z0 + R() * 48, s = 1.6 + R() * R() * 2.2, turn = R() * 6.283;
+			if (beyond$1(x, z) > -4 || sight$1(x, z) || clear(x, z, s * .3) || trees.some((t) => Math.hypot(t.x - x, t.z - z) < 2.6 + s * .35)) continue;
+			trees.push({
+				x,
+				z,
+				s,
+				turn,
+				slim: true,
+				tint: turn * 7.31 % 1
+			});
+			o.solids.push({
+				x,
+				z,
+				r: Math.max(.2, .13 * s),
+				tall: s * 1.2,
+				trunk: s > 3.3
+			});
+		}
 	}
 	for (const [x, z, s, turn] of [
 		...FRAME,
