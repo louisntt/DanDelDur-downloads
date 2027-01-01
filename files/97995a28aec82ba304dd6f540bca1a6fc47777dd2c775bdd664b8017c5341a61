@@ -53580,6 +53580,7 @@ const BASIC = /* @__PURE__ */ new Set([
 	"dodge",
 	"jump"
 ]);
+const LIGHT = /^(light\d|oath\d|bash)$/;
 const needs = (id) => lesson_default.parts[id]?.move || id === "light" ? lesson_default.parts[id].need : 0, tell = (d, h, id) => d.events.push({
 	type: "teach",
 	id,
@@ -53750,7 +53751,7 @@ function noteLesson(d) {
 			if (e.id !== h.id && e.by !== h.id) continue;
 			const mine = e.who === "hero" && e.id === h.id;
 			if (M.part === "light") {
-				if (e.type === "hit" && e.who === "foe" && /^light/.test(e.name || "")) good++;
+				if (e.type === "hit" && e.who === "foe" && LIGHT.test(e.name || "")) good++;
 			} else if (M.part === "dodge") {
 				if (mine && (e.type === "evade" || e.type === "perfect")) M.slipped = true;
 				if (mine && [
@@ -64790,6 +64791,12 @@ function openingHeard(j, e, me) {
 	}
 	return false;
 }
+const EARLY = [
+	"road",
+	"lesson",
+	"gate",
+	"row"
+];
 const old = (id) => Object.values(opening_default.wears).some((w) => id === w.weapon || id === w.shield);
 function equip(j, calling) {
 	for (const [slot, id] of Object.entries(opening_default.gifts[calling])) {
@@ -64843,12 +64850,8 @@ function openingAsked(j, o, near, quiet, calling) {
 		return { ok: true };
 	}
 	if (o.do === "take") {
-		if (![
-			"row",
-			"helm",
-			"wear"
-		].includes(j.opening) || !near.includes("smith")) return no("Tony is not here.");
-		const lost = j.opening !== "row";
+		if (j.opening === "lift" || !near.includes("smith")) return no("Tony is not here.");
+		const lost = !EARLY.includes(j.opening);
 		if (lost && (j.opening === "wear" ? j.has(H[calling]) : Object.entries(H.needs).every(([id, n]) => j.count(id) >= n))) return no("You have all you need.");
 		if (!lost) {
 			equip(j, calling);
@@ -64872,12 +64875,7 @@ function openingAsked(j, o, near, quiet, calling) {
 	}
 	if (!quiet) return no("Not in the middle of a fight.");
 	if (j.opening !== "lift") {
-		if ([
-			"road",
-			"lesson",
-			"gate",
-			"row"
-		].includes(j.opening)) equip(j, calling);
+		if (EARLY.includes(j.opening)) equip(j, calling);
 		if (!j.has(H[calling])) {
 			if (j.worn.head) j.receive(H[calling]);
 			else j.worn.head = H[calling];
@@ -69186,17 +69184,15 @@ function newHost(data, { solids = [], seed = 1, land, clock = 0 } = {}) {
 				let o = p.wait.get(duel.tick + 1);
 				p.wait.delete(duel.tick + 1);
 				if (o) p.quiet = 0;
-				else if (++p.quiet > 30) {
-					p.wait.clear();
-					o = {
-						x: 0,
-						z: 0,
-						run: false,
-						block: false,
-						lock: true,
-						press: null
-					};
-				} else o = {
+				else if (++p.quiet > 30) o = {
+					x: 0,
+					z: 0,
+					run: false,
+					block: false,
+					lock: true,
+					press: null
+				};
+				else o = {
 					...h.held,
 					press: null
 				};
