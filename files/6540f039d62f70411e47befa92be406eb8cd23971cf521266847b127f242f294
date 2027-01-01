@@ -1,0 +1,1 @@
+import{Un as e,Wn as t,_n as n}from"./three.webgpu-DOGPh03C.js";var r=(...t)=>e(...t).setGroup(n),i=(...e)=>t(...e).setGroup(n);export{i as n,r as t};
