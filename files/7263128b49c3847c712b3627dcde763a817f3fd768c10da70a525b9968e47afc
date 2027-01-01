@@ -1,0 +1,1 @@
+var e=[];function t(t,n,r=1){e.length<16&&e.push([t,n,r])}function n(e,n,r,i,a=1){let o=Math.hypot(n-(e.x??n),r-(e.z??r))/Math.max(i,.001);e.x=n,e.z=r,(e.wait=(e.wait??0)-i)<0&&(e.wait=o>.5?.3:1.7,t(n,r,(o>.5?.55:.4)*a))}export{t as n,n as r,e as t};
