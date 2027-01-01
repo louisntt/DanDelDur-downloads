@@ -2,7 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { extname, join as join$2, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { a as require_src, c as __exportAll, i as require_type, n as require_function_bind, o as require_ms, r as require_es_errors, s as __commonJSMin, t as require_hasown, u as __toESM } from "./hasown.mjs";
+import { a as require_es_errors, c as __exportAll, i as require_function_bind, n as require_type, o as require_ms, r as require_hasown, s as __commonJSMin, t as require_src, u as __toESM } from "./src.mjs";
 import { EventEmitter } from "events";
 import { createRequire } from "module";
 import crypto from "crypto";
@@ -53520,6 +53520,8 @@ var lesson_default = {
 	slowest: .6,
 	hurt: .5,
 	near: 10,
+	away: 12,
+	back: 10,
 	aside: 4.5,
 	ground: 6.5,
 	parts: {
@@ -53872,10 +53874,40 @@ function stepLesson(d, dt) {
 			});
 		}
 	}
-	for (const h of learning(d)) if (h.learn.part === "begin" && (h.learn.t += dt) > lesson_default.wait) enter(d, h, lesson_default.order[0]);
-	const all = learning(d);
-	if (!all.length) {
+	for (const h of learning(d)) {
+		const M = h.learn, gone = far(h, f) > (M.away ? lesson_default.back : lesson_default.away);
+		if (gone !== !!M.away) {
+			M.away = gone;
+			d.events.push({
+				type: "away",
+				who: h.id,
+				id: M.part,
+				away: gone,
+				need: needs(M.part),
+				done: Math.min(M.n || 0, needs(M.part)),
+				n: d.tick
+			});
+		}
+	}
+	for (const h of learning(d)) if (h.learn.part === "begin" && !h.learn.away && (h.learn.t += dt) > lesson_default.wait) enter(d, h, lesson_default.order[0]);
+	const every = learning(d), busy = f.act || f.stun > 0;
+	if (!every.length) {
 		f.speed = 0;
+		return true;
+	}
+	const all = every.filter((o) => !o.learn.away || busy && o.id === W.turn);
+	if (!all.length) {
+		const o = every.reduce((a, b) => far(b, f) < far(a, f) ? b : a);
+		f.blocking = false;
+		f.plan = null;
+		if (busy) {
+			f.act = null;
+			f.stun = 0;
+			f.open = f.down = false;
+		}
+		f.speed = f.vx = f.vz = 0;
+		f.facing = towards(f.facing, Math.atan2(o.x - f.x, o.z - f.z), 3 * dt);
+		W.rest = lesson_default.calm;
 		return true;
 	}
 	W.left -= dt;
@@ -58658,6 +58690,162 @@ const BURROWS = TRUNKS.slice(0, 7).map(([x, z, r]) => {
 	const a = Math.atan2(-x, 4 - z);
 	return [x + Math.sin(a) * (r * 1.12 + 1), z + Math.cos(a) * (r * 1.12 + 1)];
 });
+// src/world/underwood/beds.js
+const EACH = 3, wet = (x, z) => WATER$1 - height$1(x, z);
+const BEDS = (() => {
+	const out = NESTS.filter(([k]) => k === "reedneck").map(([, x, z]) => {
+		const [a, b] = [...PONDS, ...MERE].reduce((p, q) => Math.hypot(p[0] - x, p[1] - z) < Math.hypot(q[0] - x, q[1] - z) ? p : q);
+		return [
+			x,
+			z,
+			Math.atan2(x - a, z - b)
+		];
+	});
+	for (const [a, b, r] of [...PONDS, ...MERE]) for (let k = 0, n = 0; k < 40 && n < EACH; k++) {
+		const way = k * 2.4 + a, s = Math.sin(way), c = Math.cos(way);
+		let q = r * .4;
+		while (q < r * 1.7 && wet(a + s * q, b + c * q) > .4) q += .5;
+		const x = a + s * q, z = b + c * q, deep = wet(x, z);
+		if (deep < .12 || deep > .65 || wet(x + s * 6, z + c * 6) > -.15 || wet(x - s * 5, z - c * 5) < .2 || beyond$1(x, z) > -16 || roadGap$1(x, z) < 20 || out.some((o) => Math.hypot(o[0] - x, o[1] - z) < 26)) continue;
+		out.push([
+			x,
+			z,
+			way
+		]);
+		n++;
+	}
+	return out;
+})();
+// src/rules/roam.js
+const dist = (a, x, z) => Math.hypot(a.x - x, a.z - z);
+const isBig = (K) => !!(K?.big ?? K?.grown);
+const trunks = (L, x, z) => L.near(x, z).filter((s) => s.trunk);
+const GROUND = {
+	any: () => true,
+	open: (L, x, z) => trunks(L, x, z).every((s) => dist(s, x, z) - s.r > 9),
+	wood: (L, x, z) => trunks(L, x, z).some((s) => dist(s, x, z) < 22 && dist(s, x, z) - s.r > 3.4),
+	trunk: (L, x, z) => trunks(L, x, z).some((s) => dist(s, x, z) < 16),
+	road: (L, x, z) => {
+		const g = roadGap$1(x, z);
+		return g > 4 && g < 40;
+	},
+	gate: (L, x, z) => {
+		const g = roadGap$1(x, z);
+		if (g < 15) return false;
+		for (let k = 0; g < 60 && k < 16; k++) {
+			const a = k * .3927;
+			if (roadGap$1(x + Math.sin(a) * 8, z + Math.cos(a) * 8) < g - 7) return a;
+		}
+		return true;
+	},
+	reeds: () => true,
+	shore: (L, x, z) => {
+		const w = WATER$1 - L.height(x, z);
+		if (w < .12 || w > .65) return false;
+		for (let k = 0; k < 8; k++) if (L.height(x + Math.sin(k * .785) * 7, z + Math.cos(k * .785) * 7) > -.14) return true;
+		return false;
+	}
+};
+function fits(L, K, x, z, wet) {
+	const y = L.height(x, z), r = (K.girth || .5) + (isBig(K) ? 1.6 : .5);
+	if (!wet && y < -.34 + .3) return false;
+	if (L.near(x, z).some((s) => dist(s, x, z) < s.r + r)) return false;
+	for (let k = 0; k < 6; k++) {
+		const h = L.height(x + Math.sin(k * 1.047) * (r + .6), z + Math.cos(k * 1.047) * (r + .6));
+		if (Math.abs(h - y) > .35 + r * .3 || !wet && h < -.34 + .1) return false;
+	}
+	return true;
+}
+function allowed(d, x, z) {
+	if (beyond$1(x, z) > -14 || roadGap$1(x, z) < 4 || dist(HOLLOW, x, z) < 95 || dist(CAMP, x, z) < 30 || dist(KNOLL, x, z) < 52 || dist(PIT, x, z) < PIT.r + 22 || dist(FARHOUSE, x, z) < 45) return false;
+	return !FINDS.some((f) => dist(f, x, z) < 9) && !FIRES.some((f) => dist(f, x, z) < (d.wood.fires[f.id] > 0 ? 55 : 14));
+}
+function placeFor(d, A, E, away, tries = 60) {
+	const R = d.data.beasts.roam, K = d.data.beasts[E.kind], big = isBig(K), L = d.land, beds = E.ground === "reeds" ? BEDS.filter(([x, z]) => areaOf(R, x, z) === A) : null;
+	if (beds && !beds.length) return null;
+	for (let i = 0; i < tries; i++) {
+		const a = d.rnd() * 6.283, r = Math.sqrt(d.rnd()) * A.r, [x, z] = beds?.[Math.floor(d.rnd() * beds.length)] || [A.x + Math.sin(a) * r, A.z + Math.cos(a) * r];
+		if (areaOf(R, x, z) !== A || !allowed(d, x, z) || big && roadGap$1(x, z) < R.quiet || d.heroes.some((h) => dist(h, x, z) < away)) continue;
+		if (d.foes.some((f) => f.hp > 0 && Math.hypot(f.home[0] - x, f.home[1] - z) < (big && isBig(d.data.beasts[f.kind]) ? R.room : R.apart))) continue;
+		const way = GROUND[E.ground || "any"](L, x, z);
+		if (way === false || !fits(L, K, x, z, ["shore", "reeds"].includes(E.ground))) continue;
+		return [
+			x,
+			z,
+			way === true ? d.rnd() * 6.283 : way
+		];
+	}
+	return null;
+}
+const areaOf = (R, x, z) => R.areas.find((A) => dist(A, x, z) < A.r);
+const due = (E, w) => !E.hours || E.hours === "night" === w.dark > .5;
+const alive$1 = (d, S) => d.foes.filter((f) => S.ids.includes(f.id) && f.hp > 0);
+function settle(d, S, away, rise) {
+	const p = placeFor(d, S.area, S.of, away, S.first ? 200 : 60);
+	if (!p) return false;
+	const n = S.of.group || 1;
+	S.ids = [];
+	for (let i = 0; i < n; i++) for (let k = 0; k < (i ? 6 : 1); k++) {
+		const a = i / n * 6.283 + p[0] + k * 1.047, r = i ? n > 3 ? 5 + i % 3 * 2 : 2.4 : 0, x = p[0] + Math.cos(a) * r, z = p[1] + Math.sin(a) * r;
+		if (i && (areaOf(d.data.beasts.roam, x, z) !== S.area || !allowed(d, x, z) || !fits(d.land, d.data.beasts[S.of.kind], x, z, false) || S.ids.some((id) => {
+			const o = d.foes.find((f) => f.id === id);
+			return Math.hypot(o.home[0] - x, o.home[1] - z) < 1.8;
+		}))) continue;
+		S.ids.push(rise(d, S.of.kind, x, z, "wait", p[2]).id);
+		break;
+	}
+	S.back = null;
+	S.first = false;
+	return true;
+}
+function newRoam(d, rise) {
+	const R = d.data.beasts.roam, order = [];
+	for (const area of R.areas) for (const of of area.live) for (let i = 0; i < of.many; i++) order.push({
+		area,
+		of,
+		ids: [],
+		back: null,
+		first: true
+	});
+	order.sort((a, b) => isBig(d.data.beasts[b.of.kind]) - isBig(d.data.beasts[a.of.kind]));
+	d.roam = {
+		t: 0,
+		next: 0,
+		slots: order
+	};
+	for (const S of order) if (due(S.of, d.wood)) settle(d, S, R.first, rise);
+}
+function stepRoam(d, dt, rise) {
+	const M = d.roam, R = d.data.beasts.roam;
+	M.t += dt;
+	if (M.t < 1 / M.slots.length) return;
+	M.t = 0;
+	const S = M.slots[M.next++ % M.slots.length], now = d.wood.clock, here = alive$1(d, S);
+	if (here.length) {
+		if (!due(S.of, d.wood) && here.every((f) => f.mode !== "think" && !f.act && standing(d).every((h) => far(h, f) > R.unseen))) {
+			d.foes = d.foes.filter((f) => !S.ids.includes(f.id));
+			S.ids = [];
+			S.back = now;
+		}
+		return;
+	}
+	if (S.ids.length) {
+		const [a, b] = isBig(d.data.beasts[S.of.kind]) ? R.back : R.backSmall;
+		S.ids = [];
+		S.back = now + a + d.rnd() * (b - a);
+	}
+	if (due(S.of, d.wood) && now >= (S.back ?? 0)) settle(d, S, R.unseen, rise);
+}
+function heed(d, f, h, wide) {
+	if (!d.roam || !h) return wide;
+	const big = isBig(d.data.beasts[f.kind]);
+	let others = 0;
+	for (const o of d.foes) if (o !== f && o.hp > 0 && o.mode === "think" && o.target === h.id && (big ? isBig(d.data.beasts[o.kind]) : o.kind === f.kind && Math.hypot(o.home[0] - f.home[0], o.home[1] - f.home[1]) > 20)) {
+		others++;
+		break;
+	}
+	return others ? Math.min(wide, d.data.beasts.roam.bump + (d.data.beasts[f.kind].girth || 0)) : wide;
+}
 // src/rules/underwood.js
 const say = (d, f, type, more) => d.events.push({
 	type,
@@ -58705,7 +58893,7 @@ function hourAt(B, clock) {
 		dark: (long - t) / B.dawn
 	};
 }
-function newWood(d, clock = 0) {
+function newWood(d, clock = 0, roam = false) {
 	d.wood = {
 		clock,
 		...hourAt(d.data.beasts.wood, clock),
@@ -58723,8 +58911,9 @@ function newWood(d, clock = 0) {
 		for (const [kind, x, z, way] of d.land.nests) rise(d, kind, x, z, "wait", way);
 		return;
 	}
-	for (const [kind, x, z, way] of NESTS) rise(d, kind, x, z, "wait", way);
+	for (const [kind, x, z, way] of NESTS) if (!roam || kind === "elder") rise(d, kind, x, z, "wait", way);
 	rise(d, "hart", POOL.x, POOL.z - 6);
+	if (roam) newRoam(d, rise);
 }
 function rise(d, kind, x, z, mode = "wait", way) {
 	const f = newFoe(d.data.beasts[kind], kind, kind[0] + ++d.wood.count, x, z, kind === "hart" ? 0 : d.rnd() * 6.283);
@@ -58742,7 +58931,7 @@ function haunt(d, f, K) {
 	for (const h of standing(d)) {
 		if (sheltering(d, h)) continue;
 		const l = far(f, h);
-		if (l < (K.huge ? K.wake : wide * (hunted(d, h) && w.dark > .3 ? d.data.beasts.wood.lit : 1) * (h.speed < 2.2 && !h.act ? .7 : 1)) && l < least) {
+		if (l < heed(d, f, h, K.huge ? K.wake : wide * (hunted(d, h) && w.dark > .3 ? d.data.beasts.wood.lit : 1) * (h.speed < 2.2 && !h.act ? .7 : 1)) && l < least) {
 			least = l;
 			best = h;
 		}
@@ -58779,7 +58968,10 @@ function haunt(d, f, K) {
 	return null;
 }
 function stepWood(d, dt) {
-	const w = d.wood, B = d.data.beasts.wood, hart = d.foes.find((f) => f.kind === "hart"), was = w.hour, before = w.dark;
+	const w = d.wood, B = d.data.beasts.wood, hart = d.foes.find((f) => f.kind === "hart" && at$1(POOL, {
+		x: f.home[0],
+		z: f.home[1]
+	}, POOL.r)), was = w.hour, before = w.dark;
 	w.clock += dt;
 	const now = hourAt(B, w.clock);
 	w.hour = w.won ? "day" : now.hour;
@@ -58849,6 +59041,7 @@ function stepWood(d, dt) {
 		if (sheltering(d, h) && quiet) h.hp = Math.min(h.max, h.hp + B.rest * dt);
 	}
 	stepHouse(d, dt);
+	if (d.roam) stepRoam(d, dt, rise);
 	if (w.won) return;
 	const own_ = d.foes.filter((f) => f.hp > 0 && f.kind !== "hart" && !kindOf(d, f).grazer && !kindOf(d, f).thief && !kindOf(d, f).sleeper && !kindOf(d, f).flier && standing(d).some((h) => far(h, f) < 190));
 	if (hart?.hp > 0 && hart.mode !== "wait" && hart.mode !== "home") {
@@ -59205,7 +59398,7 @@ function slain(d, f, by) {
 		t: 0,
 		hits: []
 	});
-	if (f.kind === "hart") {
+	if (f.kind === "hart" && !d.roam) {
 		d.wood.won = true;
 		for (const o of d.foes) if (o.born && o.hp > 0) {
 			o.hp = 0;
@@ -59633,7 +59826,7 @@ function doze(d, f, K, dt) {
 	f.facing = f.home[2];
 	f.speed = f.vx = f.vz = 0;
 	const was = f.wary || 0;
-	f.wary = clamp(was + (l < K.wake && !sheltering(d, h) ? dt / (K.patience * softly(h)) : -dt * .4), 0, 1);
+	f.wary = clamp(was + (l < heed(d, f, h, K.wake) && !sheltering(d, h) ? dt / (K.patience * softly(h)) : -dt * .4), 0, 1);
 	if (was < .15 && f.wary >= .15) say(d, f, "notice");
 	if (f.wary >= 1) {
 		f.wary = 0;
@@ -59716,7 +59909,7 @@ function moth(d, f, K, dt) {
 		f.speed = f.vx = f.vz = 0;
 		if (l > 130) return;
 		[f.x, f.z, f.facing] = f.home;
-		f.wary = clamp(was + (l < wide ? dt / (2 * softly(h)) : -dt * .4), 0, 1);
+		f.wary = clamp(was + (l < heed(d, f, h, wide) ? dt / (2 * softly(h)) : -dt * .4), 0, 1);
 		if (was < .12 && f.wary >= .12) say(d, f, "notice");
 		if (l < Math.min(K.near, wide) && f.wary > .12) {
 			say(d, f, "startle");
@@ -59862,6 +60055,11 @@ const START = {
 	gust: 4.6,
 	dust: 7,
 	swoop: 7.5,
+	under: 9,
+	stomp: 4.6,
+	flail: 4.8,
+	topple: 5.4,
+	quake: 3.7,
 	seeds: 11,
 	bloom: 4,
 	reedneck: {
@@ -60005,7 +60203,7 @@ function stepBeast(d, f, dt) {
 		f.goal = null;
 	}
 	if (f.mode === "home") {
-		if (h && !K.grazer && !K.flier && far(f, h) < K.wake * (K.sleeper ? .7 : 1)) {
+		if (h && !K.grazer && !K.flier && far(f, h) < heed(d, f, h, K.wake * (K.sleeper ? .7 : 1))) {
 			f.mode = "think";
 			return;
 		}
@@ -60218,12 +60416,23 @@ function stepBeast(d, f, dt) {
 			return;
 		}
 	}
+	if (K.wound && !f.fury && f.hp < f.max * .5) {
+		f.fury = true;
+		f.plan = K.wound;
+		f.since = 0;
+		d.events.push({
+			type: "fury",
+			who: "foe",
+			id: f.id,
+			n: d.tick
+		});
+	}
 	f.facing = towards(f.facing, aim, (K.turn ?? (K.huge ? 2.8 : 6)) * dt);
 	f.timer -= dt;
 	if (!f.plan && f.timer <= 0) {
 		turnOn(d);
 		if (sheltering(d, d.heroes.find((o) => o.id === f.target))) f.target = null;
-		f.plan = HABITS[f.kind](d, f, h, near / grown(K));
+		f.plan = K.wound && f.fury && f.last !== K.wound && attacking(d, f, h.id) <= d.heroes.length && d.rnd() < K.woundOdds ? K.wound : HABITS[f.kind](d, f, h, near / grown(K));
 		if (!f.plan) f.timer = .3 + d.rnd() * .5;
 		else if (f.plan === f.last && d.rnd() < .5) f.plan = HABITS[f.kind](d, f, h, near / grown(K));
 		f.since = 0;
@@ -60414,7 +60623,7 @@ const newFoe = (D, kind, id, x, z, facing = 0) => Object.assign(body("foe", x, z
 		gone: 0
 	}
 });
-function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 1.2], id = "a", calling = "blade", land = CLEARING, clock = 0, lesson = false } = {}) {
+function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 1.2], id = "a", calling = "blade", land = CLEARING, clock = 0, lesson = false, roam = false } = {}) {
 	const high = (b) => {
 		b.y = land.height(b.x, b.z);
 		return b;
@@ -60460,7 +60669,7 @@ function newDuel(data, { solids = [], seed = 1, hero = [-.9, 11.6], foe = [-.9, 
 			z: 999,
 			id: "none"
 		});
-		newWood(d, clock);
+		newWood(d, clock, roam);
 		d.foe = focus(d, d.hero);
 	} else if (lesson) newLesson(d);
 	return d;
@@ -62129,9 +62338,10 @@ function stepAll(d, inputs, dt = TICK) {
 	}
 	d.slow = Math.max(0, d.slow - dt);
 	if (d.wood) stepWood(d, dt);
+	const rest = new Set(d.wood && d.tick % 15 ? d.foes.filter((f) => f.mode === "wait" && !f.act && f.hp > 0 && !(f.stun > 0) && d.heroes.every((h) => far(h, f) > 130)).map((f) => f.id) : []);
 	const dice = d.seed;
 	for (const f of [...d.foes]) {
-		if (d.still?.has(f.id)) continue;
+		if (d.still?.has(f.id) || rest.has(f.id)) continue;
 		d.foe = f;
 		if (d.wood) d.seed = own_(dice, d.tick, f.id);
 		if (f.taunted > 0) f.taunted -= dt;
@@ -62216,7 +62426,7 @@ function stepAll(d, inputs, dt = TICK) {
 		b.x -= x * p * (1 - share);
 		b.z -= z * p * (1 - share);
 	};
-	const up = alive(d);
+	const up = alive(d).filter((f) => !rest.has(f.id));
 	d.heroes.forEach((h, i) => {
 		if (h.hp <= 0) return;
 		for (const f of up) if (!(h.safe && h.act) && Math.abs(h.y - f.y) < 1.5) {
@@ -62236,7 +62446,7 @@ function stepAll(d, inputs, dt = TICK) {
 		rise$1(d, h, h.held, dt);
 	}
 	for (const f of d.foes) {
-		if (d.still?.has(f.id)) continue;
+		if (d.still?.has(f.id) || rest.has(f.id)) continue;
 		const x = f.x, z = f.z;
 		keepApart(d, f, d.solids, f.kind ? kindOf(d, f).girth : .3);
 		f.bumped = Math.hypot(f.x - x, f.z - z) > .02;
@@ -64526,7 +64736,8 @@ var opening_default = {
 		"block": "Hold right click   Block",
 		"heavy": "{KeyE}   Heavy blow",
 		"bag": "{KeyI}   Your bag. Click the helmet, then wear it",
-		"free": "Now all of it"
+		"free": "Now all of it",
+		"away": "Go back to the great tree"
 	},
 	duellist: "One more thing. You will want this around your head. Tony knows what to do.",
 	tony: {
