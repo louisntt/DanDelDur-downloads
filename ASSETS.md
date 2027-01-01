@@ -29,6 +29,7 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 ## Worn gear
 Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
 - Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
+- Fine patterns of every surface (`public/assets/gear/surfaces-more.webp`, made by `tools/fetch-detail.mjs` and `tools/build-detail.py`): "Rough Linen", "White Oak Veneer", "Rough Concrete", Poly Haven (polyhaven.com), CC0; "Scratches 001", "Scratches 005", "Metal 046 B", ambientCG (ambientcg.com), CC0
 - Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
 - Planed oak of shields: "White Oak Veneer", Poly Haven (polyhaven.com)
 - Bone, hammer marks, fur, skin, creases, old bronze and chipped paint: our own
