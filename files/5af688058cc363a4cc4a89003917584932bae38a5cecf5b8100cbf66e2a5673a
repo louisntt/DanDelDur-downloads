@@ -1,0 +1,1 @@
+import{Sn as e,Xn as t,Yn as n}from"./three.webgpu-O7i8q8-3.js";var r=(...t)=>n(...t).setGroup(e),i=(...n)=>t(...n).setGroup(e);export{i as n,r as t};
