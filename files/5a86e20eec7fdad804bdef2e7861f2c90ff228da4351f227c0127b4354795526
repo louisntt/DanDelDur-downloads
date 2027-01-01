@@ -1,1 +1,0 @@
-export{n as candle,t as default,r as elder,i as hart,a as hollow,o as hound,s as lampwick,c as mosshide,l as pilfer,u as reacher,d as reedneck,f as roam,p as rotmaw,m as stumpback,h as threadmonk,g as veilmoth,_ as wood}from"./beasts-B2Inf2-m.js";
