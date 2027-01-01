@@ -247,6 +247,8 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - Cut faces of the quarry in Corrow (`public/assets/city/quarry_diff.webp`, `quarry_nor.webp`): marble_cliff_04, Poly Haven, CC0, https://polyhaven.com/a/marble_cliff_04
 - Hollows, roughness and height packed into one picture each (`public/assets/city/quarry_orh.webp` from marble_cliff_04, `slate_orh.webp` from roof_slates_03, `flags_orh.webp` from monastery_stone_floor): Poly Haven, CC0, https://polyhaven.com/a/marble_cliff_04, https://polyhaven.com/a/roof_slates_03, https://polyhaven.com/a/monastery_stone_floor
 - Trees of Corrow seen from afar (`public/assets/city/far-trees.webp`): pictures of trees the game already has, the scanned fir (fir_sapling_medium, Poly Haven, CC0) and trees grown by EZ-Tree (MIT) with its oak and ash sprigs. Drawn by `tools/bake-far-trees.mjs`
+- The same trees from eight sides with the way they face (`public/assets/city/far-round.webp`, `far-round-n.webp`): drawn from the same sources by `tools/bake-far-trees-round.mjs`. Keeping their cover in small versions follows I. Castano's article "Computing Alpha Mipmaps"; the code is our own.
+- The ground of the hills round Corrow (`public/assets/city/far-land_diff.webp`): painted by `tools/bake-far-land.mjs`, no outside source.
 
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
