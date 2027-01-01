@@ -1,0 +1,1 @@
+import{In as e,Ln as t,dn as n}from"./three.webgpu-BiOuR_zU.js";var r=(...t)=>e(...t).setGroup(n),i=(...e)=>t(...e).setGroup(n);export{i as n,r as t};
