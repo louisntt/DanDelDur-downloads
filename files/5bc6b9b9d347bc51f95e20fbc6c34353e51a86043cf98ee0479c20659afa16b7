@@ -1,1 +1,0 @@
-var e=e=>new Set((new URLSearchParams(globalThis.location?.search||``).get(e)||``).split(`,`).filter(Boolean)),t=e(`off`),n=e(`try`),r=e=>t.has(e),i=e=>n.has(e);export{i as n,r as t};
