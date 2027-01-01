@@ -244,6 +244,11 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - The tones of choosing, beginning and rising (`public/assets/air/rise.mp3`, in the game; made by `tools/music/rise.py`): double bass, celli, violas, horn and bass drum from VSCO 2 Community Edition, the voice of Uzbazur (as above), and cloth, iron, blade and thud from our own `sounds.mp3`
 
 - Fallen rock in Corrow's hole (`public/assets/city/scree.json`): the shapes only of boulder_01, rock_moss_set_01 and rock_moss_set_02, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-scree.mjs`. The bark of the great roots there is tree_bark_03, see The Underwood
+- Cut faces of the quarry in Corrow (`public/assets/city/quarry_diff.webp`, `quarry_nor.webp`): marble_cliff_04, Poly Haven, CC0, https://polyhaven.com/a/marble_cliff_04
+- Hollows, roughness and height packed into one picture each (`public/assets/city/quarry_orh.webp` from marble_cliff_04, `slate_orh.webp` from roof_slates_03, `flags_orh.webp` from monastery_stone_floor): Poly Haven, CC0, https://polyhaven.com/a/marble_cliff_04, https://polyhaven.com/a/roof_slates_03, https://polyhaven.com/a/monastery_stone_floor
+- Trees of Corrow seen from afar (`public/assets/city/far-trees.webp`): pictures of trees the game already has, the scanned fir (fir_sapling_medium, Poly Haven, CC0) and trees grown by EZ-Tree (MIT) with its oak and ash sprigs. Drawn by `tools/bake-far-trees.mjs`
+- The same trees from eight sides with the way they face (`public/assets/city/far-round.webp`, `far-round-n.webp`): drawn from the same sources by `tools/bake-far-trees-round.mjs`. Keeping their cover in small versions follows I. Castano's article "Computing Alpha Mipmaps"; the code is our own.
+- The ground of the hills round Corrow (`public/assets/city/far-land_diff.webp`): painted by `tools/bake-far-land.mjs`, no outside source.
 
 ## The Underwood
 - Bark, ground and rock: japanese_cedar_bark, tree_bark_03, forest_ground_04, mossy_rock, Poly Haven, CC0 (https://polyhaven.com/a/ and the name)
@@ -312,3 +317,14 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 All CC0. Painted together into one picture by `tools/paint-menders.py`; the shapes are our own (`tools/menders.py`).
 - Cloth, hide and bark: denim_fabric_03, rough_linen, hessian_230, poly_wool_herringbone, fabric_leather_02, bark_brown_02, Poly Haven (polyhaven.com)
 - Mask and cut ends of logs: TreeEnd002 and TreeEnd005, ambientCG (ambientcg.com)
+
+## The lake and the shared kit (`public/assets/lake`, `src/world/kit`)
+From the owner's own Underwood reference; its `CREDITS.md` and `EZ-TREE-LICENSE.txt` lie beside the files.
+- Code for trunks, roots, ferns, grass, fog, light and finish: Underwood reference, ported. Small trees: EZ-Tree by Daniel Greenheck (MIT), `src/world/kit/ez-tree.js`
+- bark001, bark002, bark014: ambientCG Bark001, 002, 014 (CC0), by way of EZ-Tree; color and normal again at twice the size, and occlusion, roughness and height packed into bark*_ORH.jpg (red, green, blue), from ambientcg.com itself
+- oak, ash, aspen sprigs, grass, dirt, white and blue flower: EZ-Tree (MIT)
+- dry_leaves: ambientCG LeafSet030 (CC0), color and opacity joined in one picture
+- forest_leaves_02, forest_leaves_04, rock_boulder_dry: Poly Haven (CC0)
+- Dead wood of the forest kit (`public/assets/kit/`): dead_tree_trunk, dead_tree_trunk_02, tree_stump_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-deadwood.mjs`.
+- Old boards of the kit (`public/assets/kit/old_planks.webp`): old_planks_02, Poly Haven, CC0 (https://polyhaven.com/a/old_planks_02), 1k, as webp.
+- Fir boughs of the forest (`public/assets/lake/fir.webp`): laid together by `tools/fir-bough.py` from the twigs in the picture of the scanned fir (fir_sapling_medium, Poly Haven, CC0), which the city already uses.

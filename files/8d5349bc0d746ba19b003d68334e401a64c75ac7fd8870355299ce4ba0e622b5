@@ -1,0 +1,7 @@
+# Sources
+- Bark photos: ambientCG Bark001, 002, 013, 014 (CC0), via the EZ-Tree repository
+- Leaf sprigs, ground textures, rock and flower models, small-tree generator: EZ-Tree by Daniel Greenheck (MIT), https://github.com/dgreenheck/ez-tree
+- Forest light image: @pmndrs/assets (CC0)
+- Water ripple texture and engine: three.js r180 (MIT)
+Giant trees, roots, ferns, hanging moss, grass, water shading, fog and lighting are written in scene.js.
+Needs a local web server to open (for example: npx serve).
