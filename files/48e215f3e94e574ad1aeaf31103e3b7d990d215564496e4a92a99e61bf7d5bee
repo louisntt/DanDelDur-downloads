@@ -1,0 +1,1 @@
+import{Ds as e,Es as t,Io as n}from"./three.nodes-BkA3o0Am.js";var r=(...e)=>t(...e).setGroup(n),i=(...t)=>e(...t).setGroup(n);export{i as n,r as t};
