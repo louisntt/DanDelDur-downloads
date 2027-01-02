@@ -1,0 +1,1 @@
+import{As as e,Io as t,ks as n}from"./three.nodes-CfFioqds.js";var r=(...e)=>n(...e).setGroup(t),i=(...n)=>e(...n).setGroup(t);export{i as n,r as t};

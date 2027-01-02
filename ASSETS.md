@@ -81,6 +81,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Middle Ages War Cry 3", joelcarrsound, https://freesound.org/s/521831/
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
+- Putting armour on (`src/audio/wearing.js`) and the hiss in Tony's tub: no new recordings. Leather, straps, plate and cloth come from the fighting sounds; `air/wear.mp3` holds four cuts from two files of ours that are not loaded everywhere: the hiss (michael_grinnell, https://freesound.org/s/464428/, CC0) out of `wood/cries.mp3` and the small chain links of the lift out of `air/lift.mp3`.
 - Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. From Freesound unless named otherwise (preview quality; each page checked as CC0 on 2026-12-31):
   - "Quill pen writing on hard paper various speed.wav", marcoman89, https://freesound.org/s/194905/ (page checked as CC0 on 2027-01-02)
   - "Multi-Swing Bamboo Staff Weapon Attack", qubodup, https://freesound.org/s/60010/
@@ -236,15 +237,17 @@ The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg ins
 
 - Walking and running (`gait.bin`): Carnegie Mellon University Graphics Lab Motion Capture Database, clips 16_15, 16_21, 07_12, 35_18 and 16_45, in the BVH conversion by Bruce Hahne (https://github.com/una-dinosauria/cmu-mocap), fitted to our skeleton by `tools/build-gait.py`. The database says: "Use this data! This data is free for use in research and commercial projects worldwide." The conversion says: "CMU places no restrictions on the use of the original dataset, and I (Bruce) place no additional restrictions on the use of this particular BVH conversion." Credit they ask for: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 - Turning, stopping and starting (`strides.bin`): the same Carnegie Mellon database and conversion, clips 127_05 and 127_17, fitted to our skeleton by `tools/build-strides.py`.
+- The first two light blows of each Calling (`gait.bin`, clips `Cut_`): the same Carnegie Mellon database and conversion, clip 02_07 (swordplay), fitted to our skeleton by `tools/build-cuts.py`. Steps, the shield arm, the left hand on the long grip and the way into and out of the guards are our own.
 - How arms and back stand in the blows of the Bladesworn (`gait.bin`, clips `Blade_`): "Dataset for Touché: Data-Driven Interactive Sword Fighting in Virtual Reality" by Javier Dehesa, Andrew Vidler, Christof Lutteroth and Julian Padget, University of Bath Research Data Archive, 2020, https://doi.org/10.15125/BATH-00754 (https://researchdata.bath.ac.uk/754), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), adapted to our skeleton by `tools/build-blows.py`. Steps, lines and timing of the blows are our own.
 
 - Sharpening method: AMD FidelityFX RCAS (MIT), rewritten in `src/world/sharpen.js`. Loading pictures: shots of the game itself.
 
 ## Music
-A sample for the owner; not in the game yet. All CC0, each page or licence file checked on 2026-12-31. The tune is our own.
+All CC0, each page or licence file checked on 2026-12-31. The tune is our own.
 - Guitar: "GuitarDandCWithLONGERFade", played by Kevin Boucher (kvgarlic; asks to be named), https://freesound.org/s/209334/
 - Kantele: "5-string kantele soundscape+ fx 2", Aanimaisema-tiimi, https://freesound.org/s/725729/
 - Celli and violas: single recorded notes from "VSCO 2 Community Edition", Versilian Studios, https://github.com/sgossner/VSCO-2-CE
+- Corrow's music (`public/assets/music/corrow-ground.mp3` and `corrow-song.mp3`, in the game; made by `tools/music/corrow.py`, the tune is our own): the guitar and the kantele above, and single recorded notes of viola, cello and clarinet from the same VSCO 2 Community Edition
 - Elder Stag's music (`public/assets/music`, in the game; made by `tools/music/stag.py`) and the bell of Reedmere with its answer (a sample, not in the game yet): double bass, celli, violas, horn, trombone, tuba, kettledrums, bass drum, a large skin drum, slit drums and gong, all single recorded notes from the same VSCO 2 Community Edition
 - Men's voices there: "Voice Choir OOOH.wav", Uzbazur, https://freesound.org/s/413713/ and "Tibetan monks.wav", nemaavla, https://freesound.org/s/344683/ (preview quality)
 - The bell there: "Church Clock Strikes 3.wav", JarredGibb, https://freesound.org/s/219050/, its clapper from "Blacksmith.wav", see Sounds

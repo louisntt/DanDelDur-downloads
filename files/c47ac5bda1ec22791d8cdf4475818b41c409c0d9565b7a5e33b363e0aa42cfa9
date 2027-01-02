@@ -1,0 +1,1 @@
+var e=new Map,t={y:0},n=new Map,r={},i={dark:0},a={id:null,kind:null,want:null,on:null,stop:!1,to:null,t:0,given:0,done:!1};export{i as a,a as i,n,t as o,e as r,r as t};
