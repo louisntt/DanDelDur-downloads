@@ -82,6 +82,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
 - Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. From Freesound unless named otherwise (preview quality; each page checked as CC0 on 2026-12-31):
+  - "Quill pen writing on hard paper various speed.wav", marcoman89, https://freesound.org/s/194905/ (page checked as CC0 on 2027-01-02)
   - "Multi-Swing Bamboo Staff Weapon Attack", qubodup, https://freesound.org/s/60010/
   - "Raven.mp3", Bidone, https://freesound.org/s/66763/
   - "tree_creak_06.wav", Department64, https://freesound.org/s/95264/
@@ -226,6 +227,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - The three bottles of The Green Bottle (`public/assets/items/brew-*.webp`): our own, computed by `tools/build-bottle-pictures.mjs`
 - Leather, linen, strap, loop and tab of the roll (`public/assets/ui/roll/*.webp`): our own, computed from height fields and lit by one light; the grain comes from the leather and cloth textures already listed here
 - Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
+- The hand in which notes are written: Fondamento Italic (Astigmatic), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
 - The Bladesworn's seven swords: our own shapes, built in `src/world/swords.js`
