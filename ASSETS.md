@@ -29,6 +29,7 @@ Built by `tools/build-fighters.mjs`. Everything below is CC0.
 ## Worn gear
 Built by `tools/build-gear.mjs` from `tools/gear/`; the shapes are our own. The surfaces are fetched by `tools/fetch-gear.mjs` and are all CC0.
 - Wool: "Caban" and "Poly Wool Herringbone"; linen: "Hessian 380"; leather: "Brown Leather"; hide: "Fabric Leather 02"; bark: "Bark Willow 02"; moss: "Moss Wood", Poly Haven (polyhaven.com)
+- Fine patterns of every surface (`public/assets/gear/surfaces-more.webp`, made by `tools/fetch-detail.mjs` and `tools/build-detail.py`): "Rough Linen", "White Oak Veneer", "Rough Concrete", Poly Haven (polyhaven.com), CC0; "Scratches 001", "Scratches 005", "Metal 046 B", ambientCG (ambientcg.com), CC0
 - Steel: "Metal046B"; mail: "Chainmail002", ambientCG (ambientcg.com)
 - Planed oak of shields: "White Oak Veneer", Poly Haven (polyhaven.com)
 - Bone, hammer marks, fur, skin, creases, old bronze and chipped paint: our own
@@ -231,6 +232,8 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 The Windows launcher runs on Electron 45.8.3 (MIT), with Chromium and FFmpeg inside it; their licences travel in its folder. Its title picture is a view of our own city. Its icon is the dandelion from game-icons.net (CC BY 3.0), recoloured.
 
 - Walking and running (`gait.bin`): Carnegie Mellon University Graphics Lab Motion Capture Database, clips 16_15, 16_21, 07_12, 35_18 and 16_45, in the BVH conversion by Bruce Hahne (https://github.com/una-dinosauria/cmu-mocap), fitted to our skeleton by `tools/build-gait.py`. The database says: "Use this data! This data is free for use in research and commercial projects worldwide." The conversion says: "CMU places no restrictions on the use of the original dataset, and I (Bruce) place no additional restrictions on the use of this particular BVH conversion." Credit they ask for: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+- Turning, stopping and starting (`strides.bin`): the same Carnegie Mellon database and conversion, clips 127_05 and 127_17, fitted to our skeleton by `tools/build-strides.py`.
+- How arms and back stand in the blows of the Bladesworn (`gait.bin`, clips `Blade_`): "Dataset for Touché: Data-Driven Interactive Sword Fighting in Virtual Reality" by Javier Dehesa, Andrew Vidler, Christof Lutteroth and Julian Padget, University of Bath Research Data Archive, 2020, https://doi.org/10.15125/BATH-00754 (https://researchdata.bath.ac.uk/754), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), adapted to our skeleton by `tools/build-blows.py`. Steps, lines and timing of the blows are our own.
 
 - Sharpening method: AMD FidelityFX RCAS (MIT), rewritten in `src/world/sharpen.js`. Loading pictures: shots of the game itself.
 
@@ -328,4 +331,4 @@ From the owner's own Underwood reference; its `CREDITS.md` and `EZ-TREE-LICENSE.
 - forest_leaves_02, forest_leaves_04, rock_boulder_dry: Poly Haven (CC0)
 - Dead wood of the forest kit (`public/assets/kit/`): dead_tree_trunk, dead_tree_trunk_02, tree_stump_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-deadwood.mjs`.
 - Old boards of the kit (`public/assets/kit/old_planks.webp`): old_planks_02, Poly Haven, CC0 (https://polyhaven.com/a/old_planks_02), 1k, as webp.
-- Fir boughs of the forest (`public/assets/lake/fir.webp`): laid together by `tools/fir-bough.py` from the twigs in the picture of the scanned fir (fir_sapling_medium, Poly Haven, CC0), which the city already uses.
+- Fir boughs of the forest (`public/assets/lake/fir.webp`): laid together by `tools/fir-bough.py` from the 2k twig pictures (colour and mask) of the scanned fir (fir_sapling_medium, Poly Haven, CC0, https://polyhaven.com/a/fir_sapling_medium), which the city already uses. One spray fills the whole picture.

@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "hp": 100, "stamina": 100, "regen": 30, "mend": 0, "regenDelay": 0.55, "parry": 0.2, "parrySpam": 0.08, "chainKeep": 0.9, "leak": 0.2, "taken": 1, "dealt": 1, "crit": 0, "critHit": 1.5, "back": 1, "strafe": 2.3, "leap": 8, "helpNear": 1.7, "helpTime": 2.2, "helpHp": 45,
+    "callings": {
+      "blade": { "swap": { "slam": "volley" }, "ring": { "max": 7, "least": 3, "grow": 0.2, "hit": 0.28, "perfect": 1.4, "parry": 1.4 }, "raven": true, "surge": { "grow": 0.7, "damage": 0.22, "perfect": 6, "parry": 6 } },
+      "oath": { "swap": { "light1": "oath1", "light2": "oath2", "light3": "bash", "light4": "oath4", "wake": "charge" }, "hold": 3, "guard": 0.3, "leak": 0, "breakLeak": 0.1, "breakStun": 0.7, "steady": 0.9, "guardPace": 0.7, "force": { "max": 100, "least": 20, "hit": 2, "block": 14, "parry": 35 }, "ward": true, "surge": { "grow": 0.8, "damage": 0.22, "perfect": 7, "parry": 9, "block": 4, "caught": 8 } }
+    },
+    "moves": {
+      "light1": { "wind": 0.16, "hit": 0.1, "rest": 0.3, "damage": 6, "balance": 6, "reach": 2.3, "arc": 120, "step": 0.8, "cost": 5, "next": "light2", "echo": 1, "pose": "rise", "opening": { "stand": { "wind": 0.26, "step": 1.05, "from": 0.2, "to": 1.12 }, "run": { "wind": 0.22, "step": 0.9, "from": 0.1, "to": 1.12 } } },
+      "light2": { "wind": 0.15, "hit": 0.1, "rest": 0.32, "damage": 6, "balance": 6, "reach": 2.3, "arc": 130, "step": 0.75, "cost": 5, "next": "light3", "echo": 1, "pose": "cutLeft" },
+      "light3": { "wind": 0.34, "hit": 0.14, "rest": 0.34, "damage": 11, "balance": 11, "reach": 2.6, "arc": 360, "step": 1.0, "cost": 7, "next": "light4", "echo": 2, "pose": "spin" },
+      "light4": { "wind": 0.27, "hit": 0.11, "rest": 0.34, "damage": 10, "balance": 10, "reach": 2.8, "arc": 90, "step": 1.9, "cost": 7, "next": "light5", "echo": 2, "pose": "thrust" },
+      "light5": { "wind": 0.44, "hit": 0.13, "rest": 0.52, "damage": 20, "balance": 24, "reach": 2.8, "arc": 120, "step": 1.6, "cost": 10, "heavy": true, "echo": 3, "pose": "over" },
+      "oath1": { "wind": 0.3, "hit": 0.12, "rest": 0.38, "damage": 7, "balance": 10, "reach": 2.4, "arc": 150, "step": 0.9, "cost": 5, "next": "light2", "brace": true, "pose": "cutRight", "opening": { "stand": { "wind": 0.44, "step": 1.3, "from": 0.35, "to": 1.12 }, "run": { "wind": 0.3, "step": 1.1, "from": 0.1, "to": 1.15 } } },
+      "oath2": { "wind": 0.29, "hit": 0.12, "rest": 0.38, "damage": 7, "balance": 10, "reach": 2.4, "arc": 140, "step": 0.8, "cost": 5, "next": "light3", "brace": true, "pose": "rise" },
+      "oath4": { "wind": 0.48, "hit": 0.13, "rest": 0.56, "damage": 15, "balance": 25, "reach": 3.0, "arc": 130, "step": 0.9, "cost": 10, "heavy": true, "stun": 0.45, "brace": true, "pose": "over" },
+      "spin": { "wind": 0.3, "hit": 0.2, "rest": 0.46, "damage": 19, "balance": 28, "reach": 2.7, "arc": 360, "step": 1.2, "cost": 24, "heavy": true, "pose": "spin" },
+      "dashCut": { "wind": 0.13, "hit": 0.13, "rest": 0.34, "damage": 10, "balance": 12, "reach": 2.5, "arc": 130, "step": 2.6, "cost": 12, "next": "light2", "pose": "rise", "opening": { "oath": { "wind": 0.3, "from": 0.05, "to": 1 }, "blade": { "wind": 0.2, "from": 0.05, "to": 1 } } },
+      "phantom": { "wind": 0.12, "hit": 0.16, "rest": 0.4, "damage": 18, "balance": 18, "reach": 2.6, "arc": 360, "step": 4.6, "cost": 0, "through": true, "heavy": true, "next": "light2", "pose": "phantom" },
+      "verdict": { "wind": 0.58, "hit": 0.12, "rest": 0.6, "damage": 27, "balance": 0, "reach": 3.0, "arc": 360, "step": 2.4, "cost": 15, "leap": 1.15, "heavy": true, "pose": "over" },
+      "counter": { "wind": 0.16, "hit": 0.11, "rest": 0.32, "damage": 12, "balance": 16, "reach": 2.6, "arc": 130, "step": 1.2, "cost": 8, "next": "light3", "pose": "cutLeft" },
+      "heavy": { "wind": 0.46, "hit": 0.14, "rest": 0.5, "damage": 20, "balance": 30, "reach": 2.5, "arc": 90, "step": 1.3, "cost": 26, "heavy": true, "pose": "cutRight" },
+      "dodge": { "time": 0.44, "safeFrom": 0.0, "safeTo": 0.32, "distance": 4.0, "back": 3.1, "cost": 18, "perfect": 0.22, "slow": 1.0, "slowTogether": 0.6, "edge": 2.4, "chain": 0.22 },
+      "wake": { "time": 0.42, "safeFrom": 0.0, "safeTo": 0.26, "distance": 5.6, "cost": 24, "cooldown": 7, "blades": 5, "delay": 0.5, "gap": 0.09, "damage": 4, "balance": 6, "radius": 1.25,
+        "mirror": { "cooldown": 10, "time": 5.5, "lure": 1.7, "pace": 5, "share": 0.25, "wear": 10 },
+        "reap": { "cooldown": 9, "pull": 0.4, "hold": 0.75, "wide": 4.2, "close": 0.95, "end": 1.7, "radius": 2.2, "damage": 14, "balance": 24, "stun": 0.55 },
+        "ward": { "cooldown": 11, "time": 6, "wide": 1.35, "through": 0.35, "wear": 7 } },
+      "bash": { "wind": 0.28, "hit": 0.12, "rest": 0.4, "damage": 10, "balance": 14, "reach": 2.4, "arc": 170, "step": 1.2, "cost": 7, "next": "light4", "heavy": true, "stun": 0.35, "brace": true, "pose": "bash" },
+      "charge": { "time": 0.52, "safeFrom": 0.0, "safeTo": 0.42, "distance": 6.0, "friend": 9.0, "cost": 24, "cooldown": 8, "damage": 14, "balance": 26, "reach": 1.5, "heavy": true, "stun": 0.7, "floor": 1.3,
+        "ram": { "cooldown": 10 }, "retort": { "cooldown": 11, "time": 4, "back": 1.2, "force": 35, "balance": 22, "stun": 0.5 }, "haven": { "cooldown": 14, "time": 6, "radius": 3, "heal": 4, "breath": 10, "help": 0.3 } },
+      "drive": { "wind": 0.5, "hit": 0.12, "rest": 0.42, "pace": 9, "damage": 13, "balance": 20, "reach": 3.2, "arc": 360, "step": 0, "cost": 0, "sure": true, "heavy": true, "unblock": true, "stun": 0.8, "floor": 1.4, "pose": "bash" },
+      "bell": { "wind": 0.5, "hit": 0, "rest": 0.4, "reach": 4, "arc": 0, "step": 0, "cost": 16, "cooldown": 16, "within": 9, "gap": 0.62, "time": 2.4, "force": 7, "taunt": 6, "stun": 0.7, "pose": "slam",
+        "tolls": [{ "reach": 3.8, "damage": 5, "balance": 6 }, { "reach": 5, "damage": 5, "balance": 6 }, { "reach": 6.4, "damage": 11, "balance": 18 }] },
+      "volley": { "wind": 0.3, "hit": 0, "rest": 0.22, "damage": 2.1, "balance": 3, "reach": 13, "arc": 0, "step": 0, "cost": 10, "first": 0.34, "gap": 0.07, "hold": 0.16, "last": 7, "lastBalance": 10, "lastStun": 0.4, "speed": 24, "pose": "point" },
+      "raven": { "swords": 2, "damage": 1.3, "balance": 0, "every": 1.3, "reach": 14, "fly": 0.3, "speed": 16, "glow": 0, "slow": 0 },
+      "grave": { "wind": 1.05, "hit": 0.14, "rest": 0.55, "damage": 22, "balance": 34, "reach": 3.6, "arc": 360, "step": 8, "from": 0.47, "leap": 2.6, "hang": true, "within": 11, "cost": 20, "cooldown": 14, "sure": true, "heavy": true, "unblock": true, "stun": 0.55, "pose": "over" },
+      "storm": { "wind": 0.65, "hit": 0, "rest": 0.3, "reach": 9, "arc": 0, "step": 0, "cost": 0, "sure": true, "strikes": 18, "gap": 0.13, "crash": 3.0, "end": 3.7, "radius": 5.5, "follow": 2.2, "damage": 2, "balance": 3, "last": 16, "lastBalance": 34, "lastStun": 0.9, "pose": "raise" },
+      "ward": { "time": 8, "range": 14, "cost": 12, "cooldown": 14, "alone": 30, "force": 15, "balance": 14 },
+      "wall": { "wind": 0.45, "hit": 0, "rest": 0.3, "reach": 12, "arc": 0, "step": 0, "cost": 0, "sure": true, "radius": 2.3, "half": 1.45, "time": 9, "tries": 3, "end": 0.6, "early": 0.8, "wear": 7, "last": 28, "more": 5, "most": 6, "lastBalance": 45, "lastStun": 1.2, "lastReach": 7, "pose": "slam" },
+      "slam": { "wind": 0.42, "hit": 0.14, "rest": 0.52, "damage": 6, "more": 28, "balance": 10, "moreBalance": 34, "reach": 3.0, "moreReach": 2.0, "arc": 360, "step": 0.2, "cost": 12, "leap": 0.6, "unblock": true, "heavy": true, "stun": 0.5, "moreStun": 0.9, "pose": "slam" }
+    }
+  },
+  "duellist": {
+    "hp": 420, "balance": 125, "balanceRegen": 5, "stagger": 2.3, "wake": 8.5, "walk": 1.5, "close": 4.2, "keep": 3.3,
+    "gap": [0.45, 1.05], "gapAngry": [0.2, 0.6], "deflect": 0.3, "guardLight": 0.5, "guardHeavy": 0.25, "leash": 26,
+    "slowRate": 0.2, "slip": 0.16, "hpEach": 1.15, "balanceEach": 0.8,
+    "moves": {
+      "cut": { "wind": 0.6, "hit": 0.12, "rest": 0.55, "damage": 14, "guard": 22, "reach": 3.0, "arc": 130, "step": 1.2, "then": "riposte", "odds": 0.35, "pose": "cutRight" },
+      "twin": { "wind": 0.5, "hit": 0.12, "rest": 0.1, "damage": 11, "guard": 18, "reach": 2.9, "arc": 130, "step": 1.0, "then": "twinBack", "pose": "cutRight" },
+      "twinBack": { "wind": 0.36, "hit": 0.12, "rest": 0.6, "damage": 12, "guard": 20, "reach": 3.0, "arc": 130, "step": 1.2, "pose": "cutLeft" },
+      "thrust": { "wind": 0.62, "hit": 0.16, "rest": 0.7, "damage": 15, "guard": 26, "reach": 2.9, "arc": 100, "step": 4.2, "pose": "thrust" },
+      "fall": { "wind": 0.84, "hit": 0.12, "rest": 0.5, "damage": 19, "guard": 46, "reach": 3.0, "arc": 160, "step": 1.6, "heavy": true, "launch": true, "then": "fallBack", "odds": 0.55, "pose": "over" },
+      "feint": { "wind": 0.5, "hit": 0, "rest": 0.3, "damage": 0, "reach": 0, "arc": 0, "step": 0.2, "then": "lateCut", "pose": "feint" },
+      "fallBack": { "wind": 0.44, "hit": 0.14, "rest": 0.7, "damage": 14, "guard": 28, "reach": 3.0, "arc": 200, "step": 1.4, "heavy": true, "pose": "spin" },
+      "lateCut": { "wind": 0.34, "hit": 0.12, "rest": 0.6, "damage": 14, "guard": 24, "reach": 3.0, "arc": 130, "step": 1.8, "pose": "cutRight" },
+      "riposte": { "wind": 0.38, "hit": 0.12, "rest": 0.55, "damage": 10, "guard": 18, "reach": 2.9, "arc": 120, "step": 1.2, "pose": "cutLeft" },
+      "show": { "wind": 1.05, "hit": 0.12, "rest": 0.75, "damage": 14, "guard": 16, "reach": 3.0, "arc": 130, "step": 1.2, "pose": "cutRight" },
+      "overreach": { "wind": 1.1, "hit": 0.12, "rest": 2.3, "damage": 16, "guard": 24, "reach": 2.1, "arc": 90, "step": 0.3, "heavy": true, "pose": "over" },
+      "slip": { "time": 0.4, "safeFrom": 0.0, "safeTo": 0.28, "distance": 2.7 },
+      "ignite": { "wind": 2.1, "hit": 0, "rest": 0.5, "roar": 0.95, "push": 5.2, "pushStun": 0.7, "damage": 0, "reach": 0, "arc": 0, "step": 0, "pose": "ignite" },
+      "sweep": { "wind": 0.78, "hit": 0.2, "rest": 0.7, "damage": 18, "guard": 0, "reach": 3.4, "arc": 360, "step": 1.0, "unblock": true, "heavy": true, "launch": true, "pose": "spin" },
+      "dive": { "wind": 0.95, "hit": 0.12, "rest": 0.85, "damage": 21, "guard": 48, "reach": 3.2, "arc": 360, "step": 6.0, "from": 0.45, "leap": 1.5, "heavy": true, "launch": true, "pose": "over" },
+      "flurry": { "wind": 0.5, "hit": 0.14, "rest": 0.16, "damage": 10, "guard": 15, "reach": 2.9, "arc": 120, "step": 1.0, "then": "flurry2", "pose": "cutRight" },
+      "flurry2": { "wind": 0.36, "hit": 0.12, "rest": 0.16, "damage": 10, "guard": 15, "reach": 2.9, "arc": 120, "step": 1.0, "then": "flurry3", "pose": "cutLeft" },
+      "flurry3": { "wind": 0.42, "hit": 0.14, "rest": 0.75, "damage": 14, "guard": 24, "reach": 3.0, "arc": 200, "step": 2.2, "pose": "thrust" }
+    }
+  }
+}
