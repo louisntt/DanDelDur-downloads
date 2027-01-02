@@ -1,0 +1,23 @@
+[
+ {
+  "tour": "tour=shop-lesson&place=corrow"
+ },
+ {
+  "tour": "place=clearing&tour=bag"
+ },
+ {
+  "tour": "place=clearing&tour=soulsea"
+ },
+ {
+  "tour": "tour=looks-stumpback"
+ },
+ {
+  "tour": "tour=looks-moves"
+ },
+ {
+  "tour": "place=underwood&calling=blade&q=medium&tour=fight&foe=hound"
+ },
+ {
+  "tour": "place=underwood&calling=oath&q=medium&tour=fight"
+ }
+]
