@@ -224,6 +224,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - Portraits: painted by the game from its own models
 - Pictures of items (`public/assets/items`): taken from our own models by `tools/build-item-pictures.mjs`; materials, trinkets and the purse are small models of our own in `tools/item-pictures.html`, some with the Poly Haven CC0 bark, moss, root and bone surfaces listed here
 - The three bottles of The Green Bottle (`public/assets/items/brew-*.webp`): our own, computed by `tools/build-bottle-pictures.mjs`
+- Leather, linen, strap, loop and tab of the roll (`public/assets/ui/roll/*.webp`): our own, computed from height fields and lit by one light; the grain comes from the leather and cloth textures already listed here
 - Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
 - Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
@@ -332,3 +333,7 @@ From the owner's own Underwood reference; its `CREDITS.md` and `EZ-TREE-LICENSE.
 - Dead wood of the forest kit (`public/assets/kit/`): dead_tree_trunk, dead_tree_trunk_02, tree_stump_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-deadwood.mjs`.
 - Old boards of the kit (`public/assets/kit/old_planks.webp`): old_planks_02, Poly Haven, CC0 (https://polyhaven.com/a/old_planks_02), 1k, as webp.
 - Fir boughs of the forest (`public/assets/lake/fir.webp`): laid together by `tools/fir-bough.py` from the 2k twig pictures (colour and mask) of the scanned fir (fir_sapling_medium, Poly Haven, CC0, https://polyhaven.com/a/fir_sapling_medium), which the city already uses. One spray fills the whole picture.
+
+Pictures of items: drawn by the game itself from its own models (`src/world/icons`), kept on each computer. Made in code for them alone, our own work: everything in `src/world/icons/things.js`, among it the strip of old hide, the iron rivets and the Stumpback Shell.
+
+Tables of the shops (`public/assets/ui/table/`): made by `tools/build-tables.py` from surfaces that are already in the game and listed above (ui/steel, city/wood_diff, kit/old_planks, leather_diff, lake/bark001, wood/root_diff, wood/moss_diff, wood/trunk_diff). The weave of linen and silk is computed, our own work.
