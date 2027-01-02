@@ -82,6 +82,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
   - "Creature Roar", Jofae, https://freesound.org/s/354182/
   - "Monster - deep growl", Aegersum, https://freesound.org/s/344903/
 - Places, calls, footsteps, the lift and the echoes of real rooms: cut by `tools/build-airs.mjs` from the list in `tools/sound-sources.json`. From Freesound unless named otherwise (preview quality; each page checked as CC0 on 2026-12-31):
+  - "Quill pen writing on hard paper various speed.wav", marcoman89, https://freesound.org/s/194905/ (page checked as CC0 on 2027-01-02)
   - "Multi-Swing Bamboo Staff Weapon Attack", qubodup, https://freesound.org/s/60010/
   - "Raven.mp3", Bidone, https://freesound.org/s/66763/
   - "tree_creak_06.wav", Department64, https://freesound.org/s/95264/
@@ -226,6 +227,7 @@ Cut and packed by `tools/build-sounds.mjs`. All CC0, from OpenGameArt and Freeso
 - The three bottles of The Green Bottle (`public/assets/items/brew-*.webp`): our own, computed by `tools/build-bottle-pictures.mjs`
 - Leather, linen, strap, loop and tab of the roll (`public/assets/ui/roll/*.webp`): our own, computed from height fields and lit by one light; the grain comes from the leather and cloth textures already listed here
 - Frames, gems and platform (`public/assets/ui`): our own, computed by `tools/art/`
+- The hand in which notes are written: Fondamento Italic (Astigmatic), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Lettering of headings: Grenze Gotisch (Omnibus-Type), SIL Open Font License 1.1 (npm `@fontsource`), in `src/ui/fonts`
 - Icons `grave`, `mirror`, `reap`, `wardwake` and `abilities`: our own drawings
 - The Bladesworn's seven swords: our own shapes, built in `src/world/swords.js`
@@ -261,6 +263,8 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - The showcase grove (`public/assets/grove/`): boulder_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, shrub_sorrel_01, celandine_01, Poly Haven, CC0 (https://polyhaven.com/a/ and the name). Prepared by `tools/build-grove.mjs`. The gate, its walls, the trees and the tall ferns: made in code (`src/world/showcase/`)
 - Creatures of the Underwood, and the wings of the Veilmoth (`veilmoth_wing.webp`, `veilmoth_mask.webp`): sculpted and painted in code (`tools/beasts.py`)
 - Barkhound, Reacher, Lampwick, the Hollow Hart: our own, sculpted by `tools/beasts.py` and packed by `tools/build-beasts.mjs`. All movement is made in code
+- The horse with its saddle and bridle (`public/assets/wood/horse.glb`): our own, sculpted by `tools/horse.py` and packed by `tools/build-beasts.mjs`. Its short hair (`shorthair.webp`): drawn by `tools/build-shorthair.py`. All movement is made in code
+- The Plumbneck (`public/assets/wood/plumbneck.glb`) and its bough (`plumbbough.glb`): our own, sculpted by `tools/plumbneck.py` and packed by `tools/build-beasts.mjs`
 - Sounds: cut and packed by `tools/build-wood-sounds.mjs`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
   - nickyg11p, https://freesound.org/s/390851/
   - abhisheky948, https://freesound.org/s/625501/
