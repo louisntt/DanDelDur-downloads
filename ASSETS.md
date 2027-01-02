@@ -264,7 +264,6 @@ A sample for the owner; not in the game yet. All CC0, each page or licence file 
 - Creatures of the Underwood, and the wings of the Veilmoth (`veilmoth_wing.webp`, `veilmoth_mask.webp`): sculpted and painted in code (`tools/beasts.py`)
 - Barkhound, Reacher, Lampwick, the Hollow Hart: our own, sculpted by `tools/beasts.py` and packed by `tools/build-beasts.mjs`. All movement is made in code
 - The horse with its saddle and bridle (`public/assets/wood/horse.glb`): our own, sculpted by `tools/horse.py` and packed by `tools/build-beasts.mjs`. Its short hair (`shorthair.webp`): drawn by `tools/build-shorthair.py`. All movement is made in code
-- The Plumbneck (`public/assets/wood/plumbneck.glb`) and its bough (`plumbbough.glb`): our own, sculpted by `tools/plumbneck.py` and packed by `tools/build-beasts.mjs`
 - Sounds: cut and packed by `tools/build-wood-sounds.mjs`. All from Freesound (preview quality; each page checked as CC0 on 2026-12-31):
   - nickyg11p, https://freesound.org/s/390851/
   - abhisheky948, https://freesound.org/s/625501/
